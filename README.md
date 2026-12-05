@@ -21,7 +21,8 @@ drives navigation and the application pages.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `PRICING_URL` | `https://app.liwanos.com/api/v1/public/pricing` | Product pricing endpoint, read at build time. If it fails, pages show "Contact us" instead of numbers. |
+| `PRICING_URL` | `https://app.liwanos.com/api/commercial/public/pricing` | Product pricing endpoint, read at build time. If it fails, the build fails. |
+| `PRICING_OPTIONAL` | empty | `1` lets a build without reachable prices finish, showing "Contact us" instead of numbers. Used by the CI build check only, never by a deploy. |
 
 ## Where decisions live
 
