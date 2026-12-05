@@ -24,8 +24,9 @@ Consult these guides before working on related tasks:
 ## Project rules
 
 - Arabic is the default locale and the layout is RTL-first. English is complete under `/en`.
-- Never hardcode a price. Prices come from the product's pricing endpoint (`src/lib/pricing.ts`);
-  on failure the page shows "contact us". For local design work only, the dev server reads
+- Never hardcode a price. Prices come from the product's pricing endpoint (`src/lib/pricing.ts`).
+  A production build that cannot read valid prices fails; only the dev server, or a build with
+  `PRICING_OPTIONAL=1` (the CI check), falls back to "contact us". For local design work only, the dev server reads
   `fixtures/pricing.sample.json` (the contract's seed shape) when `PRICING_FIXTURE` points at it;
   a production build never reads it.
 - Naming (owner, 2026-11-07), the single rule for every page:
@@ -43,7 +44,7 @@ Consult these guides before working on related tasks:
 - Never claim anything that is not `available` in `src/config/claims.ts`. A `soon` claim carries the
   word "soon" (قريبًا); a `hidden` claim appears nowhere. States change only when the product's claims register changes.
 - No personal data is stored on this site and no third-party form service is used. The only form
-  posts to the product's contact endpoint (`https://app.liwanos.com/api/v1/public/contact`).
+  posts to the product's contact endpoint (`https://app.liwanos.com/api/commercial/public/contact`).
 - The site is light only and uses no Sadu pattern (owner, 2026-11-08); see `docs/brand.md`.
 - Brand assets (`public/brand/sadu`, `src/brand/mark.ts`) are copies from the product repository.
   Never redraw or edit them here; see `src/brand/SOURCE.md`.

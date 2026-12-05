@@ -27,9 +27,9 @@ the site may say. Where this document disagrees, the contract wins:
   "private until the name is reserved"; the owner accepted that the name becomes public before
   the trademark check). The contract's §5 must be updated by the product session to match.
 - **One form: «تواصل معنا» on `/contact`,** posting straight to
-  `POST https://app.liwanos.com/api/v1/public/contact` with a Turnstile token; the site stores
+  `POST https://app.liwanos.com/api/commercial/public/contact` with a Turnstile token; the site stores
   nothing (replaces decision 4 "no forms"). A WhatsApp click-to-chat button may sit beside it.
-- **Prices from `GET https://app.liwanos.com/api/v1/public/pricing`** (schema_version 1),
+- **Prices from `GET https://app.liwanos.com/api/commercial/public/pricing`** (schema_version 1),
   rendered at request time with the site's own last-good cache, or hidden with «تواصل معنا» on
   failure; never hardcoded. Built by the product session (package P4c). This replaces §3, §4
   and the build-time/webhook design; the plan's PR1 and PR2 are dropped.
@@ -550,7 +550,7 @@ existing customers points to Liwan AI only. **A company email is required for ev
 field «بريد الشركة» is mandatory and free-mail domains (gmail, googlemail, hotmail, outlook,
 live, msn, yahoo, ymail, icloud, me, mac, aol, proton, yandex, mail.com, gmx, zoho …) are refused
 with «اكتب بريد شركتك، لا بريدًا شخصيًا». The product must enforce the same rule on
-`/api/v1/public/contact`: **contract §4.5 change** (email from optional to required business
+`/api/commercial/public/contact`: **contract §4.5 change** (email from optional to required business
 email), for the product session. **Owner confirmed 2026-11-07: sign-up too** — `/register` in
 the product must require a company email and refuse the same free-mail domains; the site's
 copy around «ابدأ تجربتك» may say «ببريد شركتك». This is product work for the product session.

@@ -14,4 +14,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # CI cannot reach the product, so this checks that the site builds; a deploy build has no
+      # PRICING_OPTIONAL and fails without prices.
       - run: npm run build
+        env:
+          PRICING_OPTIONAL: '1'

@@ -3,7 +3,7 @@
 // page URL travel with the message.
 import { checkEmail, MESSAGES, toE164, toLatinDigits } from './contact-validate';
 
-const ENDPOINT = 'https://app.liwanos.com/api/v1/public/contact';
+const ENDPOINT = 'https://app.liwanos.com/api/commercial/public/contact';
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=liwanTurnstileReady';
 
 // Product error codes -> Arabic. Anything unknown falls back to the generic message.
@@ -185,8 +185,11 @@ function init(form: HTMLFormElement): void {
 			}
 			const body = (await response.json().catch(() => null)) as { error?: string | { code?: string }; code?: string } | null;
 			const code = typeof body?.error === 'string' ? body.error : (body?.error?.code ?? body?.code ?? '');
+			// An unknown refusal (404, 5xx) means the endpoint itself is wrong or down: say so where it can be seen.
+			if (!ERROR_TEXT[code]) console.error(`[contact] ${ENDPOINT} answered HTTP ${response.status}`, body);
 			showFailure(code, response.status);
-		} catch {
+		} catch (error) {
+			console.error(`[contact] ${ENDPOINT} unreachable`, error);
 			status.textContent = NETWORK_ERROR;
 			status.dataset.kind = 'error';
 		} finally {
