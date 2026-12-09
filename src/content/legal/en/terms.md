@@ -85,16 +85,17 @@ Neither party is liable for delay or failure caused by events beyond its control
 
 ## E-invoicing (FATOORA)
 
-You are the taxpayer, and your company holds its own account on the ZATCA FATOORA portal. You alone are responsible for:
+If your company uses e-invoicing connected to FATOORA, your company is the taxpayer and holds its own account on the ZATCA FATOORA portal. Your company is responsible for:
 
-- Access to and management of the FATOORA portal.
+- Your access to the FATOORA portal and managing that access.
 - The one-time codes (OTPs) used for onboarding.
-- Revoking or renewing your devices and certificates.
+- Revoking your devices and certificates.
+- Starting the renewal of devices and certificates and providing the OTP it needs. The platform shows the expiry date, sends reminders and carries out the renewal request.
 - The correctness of your invoice data: seller and buyer details, document types, tax categories and amounts.
 
 We are the e-invoicing solution provider and are responsible for the technical behaviour of the e-invoicing unit: generating the XML, cryptographic signing, the invoice hash chain, and submitting documents to ZATCA.
 
-Passing ZATCA's simulation or compliance checks does not mean ZATCA has approved your tax position. Your company is responsible for its own onboarding and its tax treatment, and we advise you to consult a qualified tax adviser.
+Passing ZATCA's simulation or compliance checks does not mean ZATCA has approved your tax position. Your company is responsible for its own initial onboarding on the FATOORA portal and its tax treatment, and we advise you to consult a qualified tax adviser.
 
 Switching your company to ZATCA production is done by your authorized user and cannot be reversed once a production submission succeeds.
 
