@@ -2,8 +2,8 @@
 page: terms
 locale: en
 title: Terms and Conditions
-version: 0.1-draft
-updated: 2026-11-08
+version: 0.2-draft
+updated: 2026-12-09
 status: draft
 summary:
   - You use LiwanOS on behalf of your company, with your company email, and you are responsible for your account and your team.
@@ -82,6 +82,22 @@ Neither party is liable for delay or failure caused by events beyond its control
 - You can cancel at any time from inside the platform. The subscription runs until the end of the period you paid for. Cancelling stops renewal. It is different from a refund, which the [Refund Policy](/en/refund/) governs.
 - If you stop paying, your company moves to the free core within its limits. If your data exceeds those limits, we may ask you to reduce it.
 - On request we return your data in a common format and then delete it, as set out in the [Data Processing Agreement](/en/dpa/).
+
+## E-invoicing (FATOORA)
+
+If your company uses e-invoicing connected to FATOORA, your company is the taxpayer and holds its own account on the ZATCA FATOORA portal. Your company is responsible for:
+
+- Your access to the FATOORA portal and managing that access.
+- The one-time codes (OTPs) used for onboarding.
+- Revoking your devices and certificates.
+- Starting the renewal of devices and certificates and providing the OTP it needs. The platform shows the expiry date, sends reminders and carries out the renewal request.
+- The correctness of your invoice data: seller and buyer details, document types, tax categories and amounts.
+
+We are the e-invoicing solution provider and are responsible for the technical behaviour of the e-invoicing unit: generating the XML, cryptographic signing, the invoice hash chain, and submitting documents to ZATCA.
+
+Passing ZATCA's simulation or compliance checks does not mean ZATCA has approved your tax position. Your company is responsible for its own initial onboarding on the FATOORA portal and its tax treatment, and we advise you to consult a qualified tax adviser.
+
+Switching your company to ZATCA production is done by your authorized user and cannot be reversed once a production submission succeeds.
 
 ## Limits of liability
 
