@@ -2,8 +2,8 @@
 page: privacy
 locale: en
 title: Privacy Policy
-version: 0.1-draft
-updated: 2026-11-08
+version: 0.2-draft
+updated: 2026-12-19
 status: draft
 summary:
   - This website stores no personal data. The contact form sends your message straight to the LiwanOS platform.
@@ -22,13 +22,13 @@ What happens when you open the website:
 - It loads fonts from Google Fonts, so Google receives your IP address.
 - The contact form uses Cloudflare Turnstile to check that you are a person, so Cloudflare receives your IP address.
 - Your light or dark theme choice is kept only in your own browser and never reaches us.
-- If you open the sign-up link from an ad campaign, we pass the campaign details on to the sign-up link only, and this website does not keep them.
+- If you reach the website from an ad campaign, the campaign details in the page link are sent to the LiwanOS platform with the contact form when you submit it, or with the sign-in link when you open it. This website does not keep them.
 
 ## What we collect when you use the platform
 
 - Account data: your name, company email, company name and permissions.
 - Your company's data: what you and your team enter into the applications, such as customer records, messages, tasks and files.
-- Subscription data: your plan and payment dates. {{CONFIRM_CARD_DATA: card details are handled by the payment provider and we do not keep your card number}}.
+- Subscription data: the applications, users, storage, term and price we agreed, invoices, payment dates and bank transfer receipts. {{CONFIRM_CARD_DATA: card details are handled by the payment provider and we do not keep your card number}}.
 - Operational data: technical logs needed to run and protect the service and to fix faults.
 
 ## Why we use it, and on what basis
