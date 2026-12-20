@@ -1,6 +1,8 @@
 ---
 // Site footer (spec 2I): brand column, three link columns, bottom line.
 // No email address anywhere: the domain cannot receive mail.
+// Application names are read dynamically from src/content/apps.
+import { getCollection } from 'astro:content';
 import Mark from './Mark.astro';
 import { localePath, otherLocale, t, type DictKey, type Locale } from '../i18n';
 import { WHATSAPP_URL } from '../config/site';
@@ -16,10 +18,19 @@ const other = otherLocale(locale);
 type FooterLink = { href: string; label: string; app?: boolean };
 const page = (route: string, key: DictKey): FooterLink => ({ href: localePath(locale, route), label: t(locale, key) });
 
-const columns: { title: DictKey; links: FooterLink[] }[] = [
+const apps = await getCollection('apps', ({ data }) => data.status !== 'hidden');
+const appBySlug = new Map(apps.map((e) => [e.data.slug, e.data.name[locale]]));
+const featuredAppSlugs = ['crm', 'inbox', 'projects', 'finance', 'hr', 'sales', 'ai'] as const;
+const featuredAppLinks: FooterLink[] = featuredAppSlugs.flatMap((slug) => {
+	const label = appBySlug.get(slug);
+	return label ? [{ href: localePath(locale, `/apps/${slug}`), label }] : [];
+});
+
+const columns: { title: DictKey; links: FooterLink[]; twoCol?: boolean }[] = [
 	{
 		title: 'footer.product',
-		links: [page('/apps', 'page.apps'), page('/apps/ai', 'footer.ai'), page('/pricing', 'page.pricing')],
+		twoCol: true,
+		links: [page('/apps', 'page.apps'), ...featuredAppLinks],
 	},
 	{
 		title: 'footer.company',
@@ -49,7 +60,7 @@ const columns: { title: DictKey; links: FooterLink[] }[] = [
 			columns.map((col) => (
 				<nav aria-label={t(locale, col.title)}>
 					<h2>{t(locale, col.title)}</h2>
-					<ul>
+					<ul class:list={{ 'two-col': col.twoCol }}>
 						{col.links.map((l) => (
 							<li>
 								<a href={l.href} data-app-link={l.app ? '' : undefined}>
@@ -80,7 +91,7 @@ const columns: { title: DictKey; links: FooterLink[] }[] = [
 	}
 	.grid {
 		display: grid;
-		grid-template-columns: 1.6fr repeat(3, 1fr);
+		grid-template-columns: 1.35fr 1.55fr 0.85fr 0.95fr;
 		gap: var(--space-8);
 	}
 	.brand {
@@ -110,6 +121,10 @@ const columns: { title: DictKey; links: FooterLink[] }[] = [
 		display: grid;
 		gap: var(--space-2);
 	}
+	ul.two-col {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-2) var(--space-4);
+	}
 	a {
 		color: var(--text-muted);
 		text-decoration: none;
@@ -131,12 +146,23 @@ const columns: { title: DictKey; links: FooterLink[] }[] = [
 		display: flex;
 		gap: var(--space-6);
 	}
+	@media (max-width: 960px) {
+		.grid {
+			grid-template-columns: 1.2fr 1.3fr 1fr;
+		}
+		.brand-col {
+			grid-column: 1 / -1;
+		}
+	}
 	@media (max-width: 760px) {
 		.grid {
 			grid-template-columns: 1fr 1fr;
 		}
 		.brand-col {
 			grid-column: 1 / -1;
+		}
+		ul.two-col {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

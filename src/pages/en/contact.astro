@@ -1,5 +1,838 @@
 ---
-import SimplePage from '../../views/SimplePage.astro';
+// English Contact page (/en/contact/):
+// HeroMesh, engagement options aside, and Turnstile-protected English contact form
+// posting directly to the LiwanOS contact endpoint without storing any personal data
+// on the site or modifying src/scripts/contact-form.ts.
+import Base from '../../layouts/Base.astro';
+import HeroMesh from '../../components/HeroMesh.astro';
+import Section from '../../components/Section.astro';
+import Icon from '../../components/Icon.astro';
+import { APP_URL } from '../../config/site';
+import { localePath, t } from '../../i18n';
+import type { IconName } from '../../brand/icons';
+
+const platform = t('en', 'brand.platform');
+const title = t('en', 'page.contact');
+const description = `Contact the ${platform} sales team to agree the right applications, users, storage, and price for your company.`;
+
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const ready = Boolean(siteKey);
+const contactEndpoint = `${APP_URL}/api/commercial/public/contact`;
+
+const topics = [
+	'Tailored product demo',
+	'Choosing applications and users',
+	'Full setup with our team',
+	'Technical or security question',
+	'Question about the applications',
+];
+
+const engagements: { icon: IconName; title: string; detail: string }[] = [
+	{
+		icon: 'sparkles',
+		title: 'Tailored product demo',
+		detail: 'A focused walkthrough covering the apps, permissions, and workflows your departments need.',
+	},
+	{
+		icon: 'layers',
+		title: 'Applications and capacity',
+		detail: 'Agree the right applications, number of users, storage, and price for your company.',
+	},
+	{
+		icon: 'building',
+		title: 'Workspace setup',
+		detail: 'Get your isolated company workspace ready with the apps and permissions your team needs.',
+	},
+];
 ---
 
-<SimplePage locale="en" pageKey="contact" path="/contact/" />
+<Base locale="en" title={title} description={description} path="/contact/">
+	{/* 1. HERO */}
+	<section class="hero">
+		<HeroMesh variant="brand" />
+		<div class="container hero-inner">
+			<span class="eyebrow-pill" data-reveal>
+				<b>Direct team response</b> No bots or third-party form vendors
+			</span>
+			<h1 data-reveal style="--i: 1">Contact {platform} sales</h1>
+			<p class="hero-lead" data-reveal style="--i: 2">
+				Tell us about your company, the applications you need, and your team size. A member of our sales team will reply directly.
+			</p>
+		</div>
+	</section>
+
+	{/* 2. TWO-COLUMN ASIDE + FORM */}
+	<Section>
+		<div class="cols">
+			<aside class="aside">
+				<header class="aside-head" data-reveal>
+					<span class="eyebrow">How we can help</span>
+					<h2>Tell us what your team needs</h2>
+				</header>
+
+				<ul class="engagements">
+					{
+						engagements.map((item, i) => (
+							<li class="eng-card" data-reveal style={`--i: ${i + 1}`}>
+								<span class="ico"><Icon name={item.icon} size={20} /></span>
+								<div class="eng-body">
+									<h3>{item.title}</h3>
+									<p>{item.detail}</p>
+								</div>
+							</li>
+						))
+					}
+				</ul>
+
+				<div class="trust-box" data-reveal style="--i: 2">
+					<div class="trust-head">
+						<span class="trust-ico"><Icon name="shield-check" size={18} /></span>
+						<h3>How we handle your message</h3>
+					</div>
+					<p>
+						A member of our team replies directly to your work email or mobile—no automated call centers or third-party form processors. This website stores zero personal data; your submission posts directly to {platform}.
+					</p>
+				</div>
+
+				<p class="note" data-reveal style="--i: 3">
+					<Icon name="circle-help" size={18} />
+					<span>Already a customer? Ask Liwan AI inside your workspace first for instant guided answers.</span>
+				</p>
+			</aside>
+
+			<div class="card form-card">
+				<form
+					data-contact-en
+					method="post"
+					novalidate
+					data-sitekey={siteKey}
+					data-endpoint={contactEndpoint}
+				>
+					<!-- Disabled in HTML; enabled by client script once Turnstile is configured so personal data is never posted natively. -->
+					<fieldset disabled>
+						<noscript>
+							<p class="off">JavaScript is required to verify and submit this form.</p>
+						</noscript>
+						{
+							!ready && (
+								<p class="off">
+									{import.meta.env.DEV
+										? 'Security verification is not configured: set PUBLIC_TURNSTILE_SITE_KEY to enable the form.'
+										: 'The contact form is temporarily unavailable. Please try again shortly.'}
+								</p>
+							)
+						}
+
+						<div class="field">
+							<span class="field-label" id="en-topic-label">Reason for contact <span class="opt">Optional</span></span>
+							<div class="chips" role="group" aria-labelledby="en-topic-label" data-topic-group>
+								{
+									topics.map((topic) => (
+										<button type="button" class="chip" data-topic={topic} aria-pressed="false">
+											{topic}
+										</button>
+									))
+								}
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="field">
+								<label for="en-name">Full name</label>
+								<input id="en-name" name="name" autocomplete="name" required aria-describedby="en-e-name" />
+								<p class="error" id="en-e-name" data-error="name" role="alert"></p>
+							</div>
+							<div class="field">
+								<label for="en-company">Company name</label>
+								<input id="en-company" name="company" autocomplete="organization" required aria-describedby="en-e-company" />
+								<p class="error" id="en-e-company" data-error="company" role="alert"></p>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="field">
+								<label for="en-mobile">Saudi mobile number</label>
+								<div class="mobile">
+									<span class="prefix" aria-hidden="true">+966</span>
+									<input
+										id="en-mobile"
+										name="mobile"
+										type="tel"
+										inputmode="tel"
+										autocomplete="tel-national"
+										placeholder="5xxxxxxxx"
+										required
+										aria-describedby="en-e-mobile"
+									/>
+								</div>
+								<p class="error" id="en-e-mobile" data-error="mobile" role="alert"></p>
+							</div>
+							<div class="field">
+								<label for="en-email">Work email</label>
+								<input
+									id="en-email"
+									name="email"
+									type="email"
+									inputmode="email"
+									autocomplete="email"
+									placeholder="name@company.com"
+									required
+									aria-describedby="en-e-email"
+								/>
+								<p class="error" id="en-e-email" data-error="email" role="alert"></p>
+							</div>
+						</div>
+
+						<div class="field narrow">
+							<label for="en-users">Team size <span class="opt">Optional</span></label>
+							<input id="en-users" name="users" type="text" inputmode="numeric" placeholder="e.g. 25" aria-describedby="en-e-users" />
+							<p class="error" id="en-e-users" data-error="users" role="alert"></p>
+						</div>
+
+						<div class="field">
+							<label for="en-message">How can we help?</label>
+							<textarea
+								id="en-message"
+								name="message"
+								rows="5"
+								placeholder="Tell us about the apps you need, your team size, and your company requirements..."
+								required
+								aria-describedby="en-e-message"
+							></textarea>
+							<p class="error" id="en-e-message" data-error="message" role="alert"></p>
+						</div>
+
+						<div class="field">
+							<label class="consent">
+								<input type="checkbox" name="consent" aria-describedby="en-e-consent" />
+								<span>
+									I agree to the <a href={localePath('en', '/privacy/')} target="_blank" rel="noopener">Privacy Policy</a>
+								</span>
+							</label>
+							<p class="error" id="en-e-consent" data-error="consent" role="alert"></p>
+						</div>
+
+						<div class="field">
+							<div data-turnstile></div>
+							<p class="error" data-error="turnstile" role="alert"></p>
+						</div>
+
+						<p class="status" data-status role="status" aria-live="polite"></p>
+						<button class="button large" type="submit">
+							Send message
+							<Icon name="send" size={18} />
+						</button>
+					</fieldset>
+				</form>
+
+				<div class="success" data-success hidden tabindex="-1">
+					<span class="ok"><Icon name="check" size={28} strokeWidth={2.4} /></span>
+					<h2>Message received</h2>
+					<p>Thank you for reaching out. A member of our team will follow up directly on your work email or mobile.</p>
+				</div>
+			</div>
+		</div>
+	</Section>
+</Base>
+
+<script>
+	import { checkEmail, toE164, toLatinDigits } from '../../scripts/contact-validate';
+
+	const TURNSTILE_SRC =
+		'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=liwanTurnstileReadyEn';
+	const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+
+	const EN_MESSAGES = {
+		name: 'Please enter your name.',
+		company: 'Please enter your company name.',
+		mobile: 'Please enter a valid Saudi mobile number starting with 5.',
+		emailEmpty: 'Please enter your work email address.',
+		emailMalformed: 'Please enter a valid email address.',
+		emailPersonal: 'Please use your company work email rather than a personal mailbox.',
+		users: 'Please enter a whole number of 1 or more.',
+		message: 'Please enter your message.',
+		messageTooLong: 'Your message is too long. The limit is 2000 characters.',
+		consent: 'Please agree to the Privacy Policy to continue.',
+		turnstile: 'Please complete the security check.',
+	} as const;
+
+	const ERROR_TEXT: Record<string, string> = {
+		validation_failed: 'Please review your details and try again.',
+		invalid_email: EN_MESSAGES.emailMalformed,
+		business_email_required: EN_MESSAGES.emailPersonal,
+		invalid_mobile: EN_MESSAGES.mobile,
+		consent_required: EN_MESSAGES.consent,
+		turnstile_failed: 'Security verification failed. Please try again.',
+		turnstile_required: EN_MESSAGES.turnstile,
+		rate_limited: 'You have sent several messages recently. Please try again shortly.',
+		too_many_requests: 'You have sent several messages recently. Please try again shortly.',
+	};
+
+	const TURNSTILE_LOAD_ERROR = 'Unable to load the security check. Please reload the page.';
+	const GENERIC_ERROR = 'Unable to send your message right now. Please try again shortly.';
+	const NETWORK_ERROR = 'Could not reach the service. Please check your connection and try again.';
+
+	declare global {
+		interface Window {
+			turnstile?: {
+				render(el: HTMLElement, options: Record<string, unknown>): string;
+				reset(id?: string): void;
+			};
+			liwanTurnstileReadyEn?: () => void;
+		}
+	}
+
+	const form = document.querySelector<HTMLFormElement>('form[data-contact-en]');
+	if (form) {
+		const siteKey = form.dataset.sitekey ?? '';
+		const endpoint = form.dataset.endpoint ?? 'https://app.liwanos.com/api/commercial/public/contact';
+		const status = form.querySelector<HTMLElement>('[data-status]')!;
+		const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+		const widget = form.querySelector<HTMLElement>('[data-turnstile]');
+		const success = document.querySelector<HTMLElement>('[data-success]');
+		let token = '';
+		let widgetId: string | undefined;
+		let selectedTopic = '';
+
+		const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+		const errorEl = (name: string) => form.querySelector<HTMLElement>(`[data-error="${name}"]`)!;
+
+		const setError = (name: string, message: string) => {
+			const input = name === 'turnstile' ? null : field(name);
+			errorEl(name).textContent = message;
+			if (input) input.setAttribute('aria-invalid', message ? 'true' : 'false');
+		};
+
+		const clearErrors = () => {
+			for (const el of form.querySelectorAll<HTMLElement>('[data-error]')) {
+				setError(el.dataset.error!, '');
+			}
+			status.textContent = '';
+			status.dataset.kind = '';
+		};
+
+		const showLoadError = () => {
+			status.textContent = TURNSTILE_LOAD_ERROR;
+			status.dataset.kind = 'error';
+		};
+
+		if (siteKey && widget) {
+			window.liwanTurnstileReadyEn = () => {
+				widgetId = window.turnstile?.render(widget, {
+					sitekey: siteKey,
+					language: 'en',
+					theme: 'light',
+					callback: (value: string) => {
+						token = value;
+						setError('turnstile', '');
+					},
+					'expired-callback': () => {
+						token = '';
+					},
+					'error-callback': () => {
+						token = '';
+						showLoadError();
+					},
+				});
+			};
+			const script = document.createElement('script');
+			script.src = TURNSTILE_SRC;
+			script.onerror = showLoadError;
+			script.async = true;
+			script.defer = true;
+			document.head.append(script);
+		}
+
+		const validate = (name: string): boolean => {
+			let message = '';
+			const value = name === 'consent' || name === 'turnstile' ? '' : field(name).value.trim();
+			switch (name) {
+				case 'name':
+					if (!value) message = EN_MESSAGES.name;
+					break;
+				case 'company':
+					if (!value) message = EN_MESSAGES.company;
+					break;
+				case 'mobile':
+					if (!toE164(value)) message = EN_MESSAGES.mobile;
+					break;
+				case 'email': {
+					const res = checkEmail(value);
+					if (res === 'empty') message = EN_MESSAGES.emailEmpty;
+					else if (res === 'malformed') message = EN_MESSAGES.emailMalformed;
+					else if (res === 'personal') message = EN_MESSAGES.emailPersonal;
+					break;
+				}
+				case 'users':
+					if (value && (!/^\d{1,6}$/.test(toLatinDigits(value)) || Number(toLatinDigits(value)) < 1)) {
+						message = EN_MESSAGES.users;
+					}
+					break;
+				case 'message':
+					if (!value) message = EN_MESSAGES.message;
+					else if (Array.from(topicPrefix() + value).length > 2000) message = EN_MESSAGES.messageTooLong;
+					break;
+				case 'consent':
+					if (!(field('consent') as HTMLInputElement).checked) message = EN_MESSAGES.consent;
+					break;
+				case 'turnstile':
+					if (!token) message = EN_MESSAGES.turnstile;
+					break;
+			}
+			setError(name, message);
+			return !message;
+		};
+
+		const topicButtons = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-topic]'));
+		for (const button of topicButtons) {
+			button.addEventListener('click', () => {
+				const topic = button.dataset.topic ?? '';
+				selectedTopic = selectedTopic === topic ? '' : topic;
+				for (const other of topicButtons) {
+					other.setAttribute('aria-pressed', String(selectedTopic !== '' && (other.dataset.topic ?? '') === selectedTopic));
+				}
+				// The topic prefix shares the message limit, so re-check a message that was already flagged.
+				if (field('message').getAttribute('aria-invalid') === 'true') validate('message');
+			});
+		}
+		const topicPrefix = () => (selectedTopic ? `[Reason for contact: ${selectedTopic}]\n` : '');
+
+		form.addEventListener('focusout', (event) => {
+			const target = event.target as HTMLInputElement;
+			if (target.name && target.value !== '') validate(target.name);
+		});
+		form.addEventListener('input', (event) => {
+			const target = event.target as HTMLInputElement;
+			if (target.name && target.getAttribute('aria-invalid') === 'true') validate(target.name);
+		});
+
+		const showFailure = (code: string, httpStatus: number) => {
+			const fieldFor: Record<string, string> = {
+				invalid_email: 'email',
+				business_email_required: 'email',
+				invalid_mobile: 'mobile',
+				consent_required: 'consent',
+			};
+			const text = ERROR_TEXT[code] ?? (httpStatus === 429 ? ERROR_TEXT.rate_limited : GENERIC_ERROR);
+			if (fieldFor[code]) setError(fieldFor[code], text);
+			status.textContent = text;
+			status.dataset.kind = 'error';
+		};
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			clearErrors();
+			const names = ['name', 'company', 'mobile', 'email', 'users', 'message', 'consent', 'turnstile'];
+			if (names.map(validate).includes(false)) {
+				form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+				return;
+			}
+
+			const params = new URLSearchParams(window.location.search);
+			const payload: Record<string, unknown> = {
+				name: field('name').value.trim(),
+				company: field('company').value.trim(),
+				mobile: toE164(field('mobile').value),
+				email: field('email').value.trim(),
+				message: `${topicPrefix()}${field('message').value.trim()}`,
+				lang: 'en',
+				consent: true,
+				turnstile_token: token,
+			};
+			const users = toLatinDigits(field('users').value.trim());
+			if (users) payload.users = Number(users);
+			for (const key of UTM_KEYS) {
+				const value = params.get(key);
+				if (value) payload[key] = value.slice(0, 200);
+			}
+
+			submit.disabled = true;
+			status.textContent = 'Sending your message...';
+			status.dataset.kind = 'info';
+			try {
+				const response = await fetch(endpoint, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					signal: AbortSignal.timeout(15000),
+					body: JSON.stringify(payload),
+				});
+				if (response.ok) {
+					form.hidden = true;
+					if (success) {
+						success.hidden = false;
+						success.focus();
+					}
+					return;
+				}
+				const body = (await response.json().catch(() => null)) as {
+					error?: string | { code?: string };
+					code?: string;
+				} | null;
+				const code = typeof body?.error === 'string' ? body.error : (body?.error?.code ?? body?.code ?? '');
+				if (!ERROR_TEXT[code]) console.error(`[contact] ${endpoint} answered HTTP ${response.status}`, body);
+				showFailure(code, response.status);
+			} catch (error) {
+				console.error(`[contact] ${endpoint} unreachable`, error);
+				status.textContent = NETWORK_ERROR;
+				status.dataset.kind = 'error';
+			} finally {
+				submit.disabled = false;
+				token = '';
+				if (widgetId !== undefined) window.turnstile?.reset(widgetId);
+			}
+		});
+
+		if (siteKey) {
+			form.querySelector('fieldset')!.disabled = false;
+		}
+	}
+</script>
+
+<style>
+	.hero {
+		position: relative;
+		overflow: clip;
+		isolation: isolate;
+		padding-block: clamp(3rem, 2.25rem + 3vw, 4.75rem) clamp(2rem, 1.5rem + 2vw, 3rem);
+		text-align: center;
+		background: var(--bg);
+	}
+	.hero-inner {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		justify-items: center;
+		gap: var(--space-4);
+	}
+	.hero h1 {
+		font-size: clamp(2.125rem, 1.25rem + 3.4vw, 3.5rem);
+		line-height: 1.1;
+	}
+	.hero-lead {
+		max-width: 660px;
+		font-size: var(--text-lg);
+		color: var(--text-mid);
+	}
+
+	.cols {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+		gap: clamp(var(--space-8), 4vw, var(--space-12));
+		align-items: start;
+	}
+
+	/* Aside */
+	.aside {
+		display: grid;
+		align-content: start;
+		gap: var(--space-4);
+	}
+	.aside-head {
+		display: grid;
+		gap: var(--space-2);
+	}
+	.aside-head h2 {
+		font-size: var(--text-2xl);
+		line-height: 1.25;
+	}
+	.engagements {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.eng-card {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+		padding: var(--space-4);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-card);
+		background: var(--surface);
+		box-shadow: var(--shadow-sm);
+	}
+	.ico {
+		display: grid;
+		flex-shrink: 0;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border-radius: var(--radius);
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+	.eng-body {
+		display: grid;
+		gap: var(--space-1);
+	}
+	.eng-body h3 {
+		font-size: var(--text-base);
+	}
+	.eng-body p {
+		color: var(--text-muted);
+		font-size: var(--text-sm);
+		line-height: 1.6;
+	}
+	.trust-box {
+		display: grid;
+		gap: var(--space-2);
+		padding: var(--space-4) var(--space-6);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-card);
+		background: var(--surface-muted);
+	}
+	.trust-head {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+	}
+	.trust-ico {
+		display: grid;
+		flex-shrink: 0;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		color: var(--accent);
+		box-shadow: var(--shadow-sm);
+	}
+	.trust-box h3 {
+		font-size: var(--text-sm);
+		font-weight: 700;
+	}
+	.trust-box p {
+		color: var(--text-mid);
+		font-size: var(--text-sm);
+		line-height: 1.65;
+	}
+	.note {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+		padding: var(--space-4);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--surface-muted);
+		color: var(--text-mid);
+		font-size: var(--text-sm);
+		line-height: 1.65;
+	}
+	.note :global(svg) {
+		flex-shrink: 0;
+		margin-top: 0.2rem;
+		color: var(--accent);
+	}
+
+	/* Form */
+	.form-card {
+		padding: var(--space-8);
+		box-shadow: var(--shadow);
+	}
+	fieldset {
+		display: grid;
+		gap: var(--space-4);
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	fieldset:disabled {
+		opacity: 0.65;
+	}
+	.off {
+		padding: var(--space-3) var(--space-4);
+		border-radius: var(--radius);
+		background: var(--warning-bg);
+		color: var(--warning-text);
+		font-size: var(--text-sm);
+	}
+	.row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+	.field {
+		display: grid;
+		align-content: start;
+		gap: var(--space-2);
+		min-width: 0;
+	}
+	.narrow {
+		max-width: 16rem;
+	}
+	label {
+		font-weight: 600;
+		font-size: var(--text-sm);
+	}
+	.field-label {
+		font-weight: 600;
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		min-height: 36px;
+		padding: 0.35rem 0.85rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		color: var(--text-mid);
+		font: inherit;
+		font-size: var(--text-sm);
+		font-weight: 500;
+		line-height: 1.4;
+		cursor: pointer;
+		transition:
+			background var(--duration) var(--ease),
+			border-color var(--duration) var(--ease),
+			color var(--duration) var(--ease);
+	}
+	.chip:hover:not(:disabled) {
+		border-color: var(--accent);
+		background: var(--surface-muted);
+		color: var(--text);
+	}
+	.chip[aria-pressed='true'] {
+		border-color: var(--accent);
+		background: var(--accent);
+		color: var(--on-accent);
+		font-weight: 600;
+	}
+	.chip:focus-visible {
+		outline: 2px solid var(--focus);
+		outline-offset: 2px;
+	}
+	.opt {
+		color: var(--text-muted);
+		font-size: var(--text-xs);
+		font-weight: 400;
+	}
+	input:not([type='checkbox']),
+	textarea {
+		width: 100%;
+		min-height: 48px;
+		padding: 0.6rem 0.9rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius);
+		background: var(--surface);
+		color: var(--text);
+		font: inherit;
+		transition: border-color var(--duration) var(--ease);
+	}
+	textarea {
+		resize: vertical;
+	}
+	input:not([type='checkbox']):focus-visible,
+	textarea:focus-visible {
+		border-color: var(--accent);
+		outline: 2px solid var(--focus);
+		outline-offset: 1px;
+	}
+	[aria-invalid='true'] {
+		border-color: var(--warning) !important;
+	}
+	.mobile {
+		display: flex;
+		align-items: stretch;
+	}
+	.mobile .prefix {
+		display: grid;
+		place-items: center;
+		padding-inline: 0.9rem;
+		border: 1px solid var(--border-strong);
+		border-inline-end: 0;
+		border-radius: var(--radius) 0 0 var(--radius);
+		background: var(--surface-sunken);
+		color: var(--text-muted);
+		font-size: var(--text-sm);
+	}
+	.mobile input {
+		border-radius: 0 var(--radius) var(--radius) 0 !important;
+	}
+	.consent {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		font-weight: 400;
+		cursor: pointer;
+	}
+	.consent input {
+		flex-shrink: 0;
+		width: 20px;
+		height: 20px;
+		accent-color: var(--accent);
+	}
+	.error {
+		color: var(--warning-text);
+		font-size: var(--text-sm);
+	}
+	.error:empty,
+	.status:empty {
+		display: none;
+	}
+	.status {
+		font-size: var(--text-sm);
+	}
+	.status[data-kind='error'] {
+		color: var(--warning-text);
+		font-weight: 600;
+	}
+	.status[data-kind='info'] {
+		color: var(--text-muted);
+	}
+	button[type='submit'] {
+		justify-self: start;
+	}
+	button:disabled {
+		opacity: 0.6;
+		cursor: default;
+	}
+	.success {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-3);
+		padding: var(--space-8) var(--space-4);
+		text-align: center;
+	}
+	.success[hidden] {
+		display: none;
+	}
+	.ok {
+		display: grid;
+		place-items: center;
+		width: 64px;
+		height: 64px;
+		border-radius: 50%;
+		background: var(--success-bg);
+		color: var(--success-text);
+	}
+	.success p {
+		color: var(--text-muted);
+		max-width: 40ch;
+	}
+
+	@media (max-width: 940px) {
+		.cols {
+			grid-template-columns: 1fr;
+			gap: var(--space-8);
+		}
+	}
+	@media (max-width: 560px) {
+		.form-card {
+			padding: var(--space-6) var(--space-4);
+		}
+		.row {
+			grid-template-columns: 1fr;
+		}
+		button[type='submit'] {
+			justify-self: stretch;
+			flex: 1 1 100%;
+		}
+	}
+</style>

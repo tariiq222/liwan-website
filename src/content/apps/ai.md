@@ -1,9 +1,9 @@
 ---
 slug: ai
-order: 8
+order: 15
 icon: sparkles
 status: available
-plan: free
+group: team
 name:
   ar: "ليوان AI"
   en: "Liwan AI"

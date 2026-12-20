@@ -4,6 +4,10 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# Public Cloudflare Turnstile site key (never the secret). Astro reads it at build time, so Openship
+# must pass it as a build argument; without it the contact form is built disabled.
+ARG PUBLIC_TURNSTILE_SITE_KEY=""
+ENV PUBLIC_TURNSTILE_SITE_KEY=$PUBLIC_TURNSTILE_SITE_KEY
 RUN npm run build
 
 FROM nginx:1.27-alpine

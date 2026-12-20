@@ -1,5 +1,745 @@
 ---
-import SimplePage from '../../views/SimplePage.astro';
+// English Security & Governance page (/en/security/):
+// HeroMesh, 3 core pillars, scannable IT Security Checklist matrix, detailed governance topics,
+// 4 legal document cards (/en/privacy/, /en/dpa/, /en/terms/, /en/refund/), FAQ, and Closing CTA.
+// Strictly honors src/config/claims.ts: only available claims are displayed.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import HeroMesh from '../../components/HeroMesh.astro';
+import Section from '../../components/Section.astro';
+import Icon from '../../components/Icon.astro';
+import Mark from '../../components/Mark.astro';
+import FaqList from '../../components/FaqList.astro';
+import { claim } from '../../config/claims';
+import { loginUrl } from '../../lib/links';
+import { localePath, t, type DictKey } from '../../i18n';
+import type { IconName } from '../../brand/icons';
+
+const platform = t('en', 'brand.platform');
+const title = t('en', 'page.security');
+
+const hasSaudi = claim('saudiHosting') === 'available';
+const hasWhatsapp = claim('whatsapp') === 'available';
+const hasTiktok = claim('tiktok') === 'available';
+
+const apps = await getCollection('apps');
+const appName = (slug: string) => apps.find((e) => e.data.slug === slug)?.data.name.en;
+const opsName = appName('operations') ?? 'Operations';
+const docsName = appName('documents') ?? 'Documents';
+const inboxName = appName('inbox') ?? 'Customer messages';
+const aiName = appName('ai') ?? 'Liwan AI';
+
+const description = hasSaudi
+	? `${platform} security and data governance: hosted in Saudi Arabia, isolated company database, granular permissions, and strict ${aiName} controls.`
+	: `${platform} security and data governance: isolated company database, granular permissions, and strict ${aiName} controls.`;
+
+const pillars: { icon: IconName; tag: string; title: string; line: string; tone: string; show: boolean }[] = [
+	{
+		icon: 'map-pin',
+		tag: 'Data residency',
+		title: 'Hosted inside Saudi Arabia',
+		line: 'Your company databases and files are hosted locally on servers inside Saudi Arabia.',
+		tone: 'var(--app-inbox-action)',
+		show: hasSaudi,
+	},
+	{
+		icon: 'database',
+		tag: 'Architectural isolation',
+		title: 'Dedicated database per company',
+		line: 'Every company runs on its own isolated database—never shared with any other customer across any app.',
+		tone: 'var(--app-crm)',
+		show: true,
+	},
+	{
+		icon: 'shield-check',
+		tag: 'Access & AI governance',
+		title: `Granular roles & governed ${aiName}`,
+		line: `Each user sees only what their role allows, and ${aiName} stays off by default until formally activated.`,
+		tone: 'var(--ink)',
+		show: true,
+	},
+].filter((p) => p.show);
+
+const checklist: { area: string; control: string; status: string; show: boolean }[] = [
+	{
+		area: 'Data Hosting',
+		control: 'Databases and company files hosted on servers inside Saudi Arabia.',
+		status: 'Included',
+		show: hasSaudi,
+	},
+	{
+		area: 'Tenant Isolation',
+		control: 'Dedicated, isolated database provisioned per company—zero shared tenant tables.',
+		status: 'Included',
+		show: true,
+	},
+	{
+		area: 'Role-Based Access',
+		control: `Per-app permissions plus per-document “Read only” / “Read & edit” rights and edit locking in ${docsName}.`,
+		status: 'Included',
+		show: true,
+	},
+	{
+		area: `${aiName} Activation`,
+		control: 'Disabled by default until an authorized company representative signs revocable activation consent.',
+		status: 'Controlled',
+		show: true,
+	},
+	{
+		area: 'Sensitive-Data Masking',
+		control: 'Automated outbound screening masks national IDs, bank accounts, and salaries before any AI model call.',
+		status: 'Enforced',
+		show: true,
+	},
+	{
+		area: 'Approval Governance',
+		control: `No self-approval rule enforced automatically with a full decision audit trail in ${opsName}.`,
+		status: 'Enforced',
+		show: true,
+	},
+	{
+		area: 'Official Customer Channels',
+		control: [
+			hasWhatsapp ? 'Meta Cloud API (WhatsApp Business)' : '',
+			hasTiktok ? 'TikTok Business API (OAuth)' : '',
+		]
+			.filter(Boolean)
+			.join(' & '),
+		status: 'Official API',
+		show: hasWhatsapp || hasTiktok,
+	},
+	{
+		area: 'Marketing Site Privacy',
+		control: `Zero personal data stored on this marketing site; contact submissions post directly to ${platform} with no third-party form vendors.`,
+		status: 'Verified',
+		show: true,
+	},
+].filter((row) => row.show);
+
+const topics: { icon: IconName; tag: string; title: string; line: string; points: string[]; show: boolean }[] = [
+	{
+		icon: 'map-pin',
+		tag: 'Residency & transparency',
+		title: 'Where your company data lives',
+		line: 'Company databases and files are hosted in Saudi Arabia with clear boundaries on every external integration you choose to enable.',
+		points: [
+			'Databases and uploaded company files are hosted on infrastructure inside Saudi Arabia.',
+			`No workspace context is sent to any AI model provider unless an authorized admin explicitly activates ${aiName}—and only within permitted context.`,
+			`This marketing site stores zero personal data; the contact form submits straight to ${platform} with no third-party form processors.`,
+		],
+		show: hasSaudi,
+	},
+	{
+		icon: 'database',
+		tag: 'Architectural isolation',
+		title: 'Complete isolation between companies',
+		line: 'Each organization receives its own dedicated database so customer, employee, and financial data never mix across tenants.',
+		points: [
+			'Separate database per company—no shared customer tables across organizations.',
+			'Every enabled application operates against your single isolated database under the same security boundaries.',
+			'Your company owns its data outright; we never sell it or use it for advertising.',
+		],
+		show: true,
+	},
+	{
+		icon: 'lock',
+		tag: 'Permissions & access control',
+		title: 'Precise control over who sees what',
+		line: 'Fine-grained access rules at both the application and individual document level ensure staff see only what their job requires.',
+		points: [
+			'Configure permissions per employee and per application so sensitive modules stay restricted.',
+			`In ${docsName}, share files company-wide or restrict access to named people with “Read only” or “Read & edit” rights.`,
+			`Automatic version history and active edit locking in ${docsName} prevent accidental overwrites.`,
+		],
+		show: true,
+	},
+	{
+		icon: 'sparkles',
+		tag: 'AI governance',
+		title: `${aiName} guardrails & sensitive-data protection`,
+		line: 'Built-in technical and administrative controls give IT and leadership full oversight before activation and during daily operation.',
+		points: [
+			`Off by default until an authorized company representative signs activation consent—revocable anytime.`,
+			'Outbound screening automatically masks national IDs, bank account numbers, and salaries before sending context to a model provider.',
+			'Executes strictly within the asking user’s permissions and never modifies settings or records without explicit user confirmation.',
+			'Includes full action audit logs, individual agent and tool switches, and the option to connect your own model API key.',
+		],
+		show: true,
+	},
+	{
+		icon: 'clipboard-check',
+		tag: 'Auditability & accountability',
+		title: 'Complete audit trail for internal approvals',
+		line: `Every operational and administrative request in ${opsName} is governed by separation of duties and full traceability.`,
+		points: [
+			'Strict no self-approval rule: no employee or executive can approve their own submitted request.',
+			`Full audit log in ${opsName} capturing every approval, rejection, return, comment, and attachment.`,
+			'Named reviewers across up to 20 customizable workflow stages with safe versioning.',
+		],
+		show: true,
+	},
+	{
+		icon: 'shield',
+		tag: 'Official channels',
+		title: 'Official, ban-safe customer channel integrations',
+		line: `Direct connections via approved vendor APIs inside ${inboxName}—zero unofficial scrapers or bridge tools.`,
+		points: [
+			...(hasWhatsapp ? ['Direct WhatsApp Business integration via the official Meta Cloud API.'] : []),
+			...(hasTiktok ? ['Direct TikTok Business integration via the official TikTok Business API and OAuth.'] : []),
+			'You maintain direct account ownership with channel providers and payment gateways while conversation history stays in your isolated database.',
+		],
+		show: hasWhatsapp || hasTiktok,
+	},
+].filter((item) => item.show);
+
+const legalDocs: { icon: IconName; route: string; key: DictKey; summary: string }[] = [
+	{
+		icon: 'eye',
+		route: '/privacy/',
+		key: 'page.privacy',
+		summary: 'How we handle account data, workspace records, marketing site interactions, and your rights.',
+	},
+	{
+		icon: 'file-text',
+		route: '/dpa/',
+		key: 'page.dpa',
+		summary: 'Terms governing customer data processing, tenant isolation, hosting scope, and confidentiality.',
+	},
+	{
+		icon: 'book-marked',
+		route: '/terms/',
+		key: 'page.terms',
+		summary: `Subscription terms, acceptable use of ${platform} and its apps, and mutual responsibilities.`,
+	},
+	{
+		icon: 'receipt',
+		route: '/refund/',
+		key: 'page.refund',
+		summary: 'Full refund eligibility on first payment, subscription management, and cancellation rules.',
+	},
+];
+
+const faqs = [
+	{
+		q: 'Do multiple companies share one database?',
+		a: hasSaudi
+			? `No. Every company on ${platform} runs on its own isolated database hosted on servers inside Saudi Arabia, and all enabled apps operate within that exact isolation boundary.`
+			: `No. Every company on ${platform} runs on its own isolated database, and all enabled apps operate within that exact isolation boundary.`,
+	},
+	{
+		q: `What permissions does ${aiName} have, and how does it protect sensitive data?`,
+		a: `${aiName} runs strictly within the asking employee’s permissions—it cannot read records outside their role and never makes changes without explicit confirmation. Before any context leaves for a model provider, automated outbound screening masks national IDs, bank accounts, and salaries, while logging every action in an audit trail.`,
+	},
+	{
+		q: `Is ${aiName} turned on by default when we create an account?`,
+		a: `No. ${aiName} stays disabled by default until an authorized company representative reviews and signs the activation consent—and it can be disabled again at any time. Admins can also toggle individual agents/tools or connect their own model API key.`,
+	},
+	{
+		q: 'How can we restrict employee access across apps and documents?',
+		a: `Administrators assign granular role permissions per application so each user sees only their scope. In ${docsName}, files can be shared company-wide or locked to specific users as “Read only” or “Read & edit” with version history and edit locking. In ${opsName}, strict no self-approval rules and full audit logs govern every request.`,
+	},
+	{
+		q: 'Where can our legal and IT teams review the DPA and Privacy Policy?',
+		a: 'You can inspect our Privacy Policy, Data Processing Agreement (DPA), Terms of Service, and Refund Policy directly below. For company-specific compliance or technical questionnaires, contact our team directly.',
+	},
+];
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqs.map((item) => ({
+		'@type': 'Question',
+		name: item.q,
+		acceptedAnswer: { '@type': 'Answer', text: item.a },
+	})),
+};
 ---
 
-<SimplePage locale="en" pageKey="security" path="/security/" />
+<Base locale="en" title={title} description={description} path="/security/">
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+	{/* 1. HERO */}
+	<section class="hero">
+		<HeroMesh variant="brand" />
+		<div class="container hero-inner">
+			<span class="eyebrow-pill" data-reveal>
+				<b>Security & governance</b> Built for IT & executive review
+			</span>
+			<h1 data-reveal style="--i: 1">Your company data belongs to your company alone</h1>
+			<p class="hero-lead" data-reveal style="--i: 2">
+				{platform} is engineered around complete tenant database isolation, fine-grained permissions, and explicit {aiName} governance—earning IT and leadership trust from day one.
+			</p>
+			<div class="hero-actions" data-reveal style="--i: 3">
+				<a class="button" href={localePath('en', '/contact/')}>Contact sales</a>
+				<a class="button secondary" href="#legal-docs">Review legal documents</a>
+			</div>
+		</div>
+	</section>
+
+	{/* 2. THREE CORE PILLARS */}
+	<Section id="pillars">
+		<ul class="pillars-grid">
+			{
+				pillars.map((pillar, i) => (
+					<li class="pillar-card card" data-reveal style={`--i: ${i}; --p-tone: ${pillar.tone};`}>
+						<div class="pillar-top">
+							<span class="pillar-ic">
+								<Icon name={pillar.icon} size={22} />
+							</span>
+							<span class="pillar-tag">{pillar.tag}</span>
+						</div>
+						<h2>{pillar.title}</h2>
+						<p>{pillar.line}</p>
+					</li>
+				))
+			}
+		</ul>
+	</Section>
+
+	{/* 3. SCANNABLE IT SECURITY CHECKLIST MATRIX */}
+	<Section
+		id="checklist"
+		tone="sunken"
+		eyebrow="IT security overview"
+		title="Quick-scan security & governance checklist"
+		lead="Key architectural and operational controls verified across every workspace."
+	>
+		<div class="matrix-wrap card" data-reveal>
+			<table class="matrix">
+				<thead>
+					<tr>
+						<th scope="col">Control area</th>
+						<th scope="col">How {platform} implements it</th>
+						<th scope="col">Status</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						checklist.map((row) => (
+							<tr>
+								<th scope="row">{row.area}</th>
+								<td>{row.control}</td>
+								<td><span class="badge status-ok">{row.status}</span></td>
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
+	</Section>
+
+	{/* 4. DETAILED GOVERNANCE TOPICS */}
+	<Section
+		id="governance"
+		eyebrow="Architecture & controls"
+		title={`How ${platform} protects your data and operations`}
+		lead="Technical and organizational safeguards built directly into the platform—from database isolation to AI controls and official customer channels."
+	>
+		<div class="topics-grid">
+			{
+				topics.map((topic, i) => (
+					<article class="topic-card card" data-reveal style={`--i: ${i % 2}`}>
+						<div class="topic-head">
+							<span class="topic-ic">
+								<Icon name={topic.icon} size={20} />
+							</span>
+							<div>
+								<span class="topic-tag">{topic.tag}</span>
+								<h3>{topic.title}</h3>
+							</div>
+						</div>
+						<p class="topic-line">{topic.line}</p>
+						<ul class="topic-points">
+							{topic.points.map((pt) => (
+								<li>
+									<Icon name="check" size={16} strokeWidth={2.4} />
+									<span>{pt}</span>
+								</li>
+							))}
+						</ul>
+					</article>
+				))
+			}
+		</div>
+	</Section>
+
+	{/* 5. FOUR LEGAL DOCUMENT CARDS */}
+	<Section
+		id="legal-docs"
+		tone="sunken"
+		eyebrow="Legal & compliance"
+		title="Legal documents"
+		lead="Our service terms, privacy policy, data processing agreement and refund policy in one place. These are drafts under completion and may change before publication."
+	>
+		<ul class="legal-grid">
+			{
+				legalDocs.map((doc, i) => (
+					<li data-reveal style={`--i: ${i}`}>
+						<a class="legal-card lift" href={localePath('en', doc.route)}>
+							<span class="legal-ico"><Icon name={doc.icon} size={20} /></span>
+							<h3>{t('en', doc.key)}</h3>
+							<p>{doc.summary}</p>
+							<span class="legal-link">
+								Read document <Icon name="arrow-right" size={16} />
+							</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</Section>
+
+	{/* 6. FAQ */}
+	<Section id="faq" eyebrow="Technical & legal Q&A" title="Security & governance FAQ" align="center">
+		<FaqList items={faqs} group="en-security-faq" />
+		<div class="faq-contact" data-reveal>
+			<span>Have a security questionnaire or compliance question?</span>
+			<a class="button small secondary" href={localePath('en', '/contact/')}>Contact sales</a>
+		</div>
+	</Section>
+
+	{/* 7. CLOSING CTA */}
+	<section class="closing">
+		<div class="container closing-inner">
+			<Mark size={90} inverted animated />
+			<h2>Review {platform} security with our team</h2>
+			<p>
+				Contact our sales team to review your security requirements and agree the right setup for your company.
+			</p>
+			<div class="closing-actions">
+				<a class="button large white" href={localePath('en', '/contact/')}>Contact sales</a>
+				<a class="button large secondary outline" href={loginUrl('en')} data-app-link>Sign in</a>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.hero {
+		position: relative;
+		overflow: clip;
+		isolation: isolate;
+		padding-block: clamp(3rem, 2.25rem + 3vw, 4.75rem) clamp(2.5rem, 1.75rem + 2vw, 3.5rem);
+		text-align: center;
+		background: var(--bg);
+	}
+	.hero-inner {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		justify-items: center;
+		gap: var(--space-4);
+	}
+	.hero h1 {
+		font-size: clamp(2.125rem, 1.25rem + 3.5vw, 3.75rem);
+		line-height: 1.08;
+		max-width: 19ch;
+	}
+	.hero-lead {
+		max-width: 680px;
+		font-size: var(--text-lg);
+		color: var(--text-mid);
+	}
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+		margin-top: var(--space-2);
+	}
+
+	/* 3 Pillars */
+	.pillars-grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-6);
+	}
+	.pillar-card {
+		display: grid;
+		align-content: start;
+		gap: var(--space-3);
+		border-color: color-mix(in oklab, var(--p-tone) 20%, var(--border));
+	}
+	.pillar-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+	}
+	.pillar-ic {
+		width: 44px;
+		height: 44px;
+		display: grid;
+		place-items: center;
+		border-radius: var(--radius);
+		background: color-mix(in oklab, var(--p-tone) 14%, var(--surface));
+		color: var(--p-tone);
+	}
+	.pillar-tag {
+		font-size: var(--text-xs);
+		font-weight: 700;
+		color: var(--text-muted);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+	.pillar-card h2 {
+		font-size: var(--text-xl);
+		line-height: 1.25;
+	}
+	.pillar-card p {
+		color: var(--text-mid);
+		font-size: var(--text-sm);
+		line-height: 1.65;
+	}
+
+	/* Checklist matrix */
+	.matrix-wrap {
+		padding: 0;
+		overflow-x: auto;
+	}
+	.matrix {
+		width: 100%;
+		border-collapse: collapse;
+		text-align: start;
+		font-size: var(--text-sm);
+	}
+	.matrix th,
+	.matrix td {
+		padding: var(--space-4) var(--space-6);
+		border-bottom: 1px solid var(--border);
+		vertical-align: middle;
+	}
+	.matrix thead th {
+		background: var(--surface-muted);
+		font-size: var(--text-xs);
+		font-weight: 700;
+		color: var(--text-muted);
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+	.matrix tbody th {
+		font-weight: 700;
+		color: var(--text);
+		white-space: nowrap;
+	}
+	.matrix tbody td {
+		color: var(--text-mid);
+	}
+	.matrix tbody tr:last-child th,
+	.matrix tbody tr:last-child td {
+		border-bottom: 0;
+	}
+	.status-ok {
+		background: var(--success-bg);
+		color: var(--success-text);
+	}
+
+	/* Detailed topics */
+	.topics-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-6);
+	}
+	.topic-card {
+		display: grid;
+		align-content: start;
+		gap: var(--space-4);
+	}
+	.topic-head {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+	}
+	.topic-ic {
+		width: 42px;
+		height: 42px;
+		flex: none;
+		display: grid;
+		place-items: center;
+		border-radius: var(--radius);
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+	.topic-tag {
+		display: block;
+		font-size: var(--text-xs);
+		font-weight: 700;
+		color: var(--text-muted);
+		margin-bottom: 2px;
+	}
+	.topic-head h3 {
+		font-size: var(--text-xl);
+	}
+	.topic-line {
+		color: var(--text-mid);
+		font-size: var(--text-sm);
+		line-height: 1.65;
+	}
+	.topic-points {
+		list-style: none;
+		margin: 0;
+		padding: var(--space-4) 0 0;
+		border-top: 1px solid var(--border);
+		display: grid;
+		gap: var(--space-3);
+	}
+	.topic-points li {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		font-size: var(--text-sm);
+		color: var(--text);
+		line-height: 1.6;
+	}
+	.topic-points :global(svg) {
+		flex: none;
+		margin-top: 4px;
+		color: var(--success-text);
+	}
+
+	/* Legal cards */
+	.legal-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--space-6);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.legal-grid li {
+		display: flex;
+	}
+	.legal-card {
+		display: grid;
+		grid-template-rows: auto auto 1fr auto;
+		align-content: start;
+		gap: var(--space-3);
+		width: 100%;
+		padding: var(--space-6);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-card);
+		background: var(--surface);
+		color: var(--text);
+		text-decoration: none;
+		box-shadow: var(--shadow-sm);
+	}
+	.legal-ico {
+		display: grid;
+		place-items: center;
+		width: 42px;
+		height: 42px;
+		border-radius: var(--radius);
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+	.legal-card h3 {
+		font-size: var(--text-lg);
+	}
+	.legal-card p {
+		color: var(--text-muted);
+		font-size: var(--text-sm);
+		line-height: 1.65;
+	}
+	.legal-link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin-top: var(--space-2);
+		color: var(--accent);
+		font-size: var(--text-sm);
+		font-weight: 600;
+	}
+	.faq-contact {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-4);
+		margin-top: var(--space-8);
+		color: var(--text-mid);
+		font-size: var(--text-sm);
+		font-weight: 500;
+	}
+
+	/* Closing CTA */
+	.closing {
+		padding-block: clamp(4.5rem, 3rem + 5vw, 7rem);
+		background: var(--ink);
+		color: var(--on-accent);
+		text-align: center;
+	}
+	.closing-inner {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-4);
+	}
+	.closing h2 {
+		font-size: var(--text-display);
+		max-width: 24ch;
+	}
+	.closing p {
+		max-width: 38rem;
+		color: color-mix(in srgb, var(--on-accent) 85%, transparent);
+		font-size: var(--text-lg);
+	}
+	.closing-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-4);
+		margin-top: var(--space-3);
+	}
+	.button.white:not(.secondary):not(.ghost) {
+		background: var(--on-accent);
+		color: var(--ink);
+	}
+	.button.white:not(.secondary):not(.ghost):hover {
+		background: var(--surface-muted);
+	}
+	.button.outline {
+		background: transparent;
+		border-color: color-mix(in srgb, var(--on-accent) 68%, transparent);
+		color: var(--on-accent);
+	}
+	.button.outline:hover {
+		border-color: var(--on-accent);
+		background: color-mix(in srgb, var(--on-accent) 12%, transparent);
+	}
+
+	@media (max-width: 1024px) {
+		.legal-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.pillars-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 760px) {
+		.topics-grid {
+			grid-template-columns: 1fr;
+		}
+		.matrix th,
+		.matrix td {
+			padding: var(--space-3) var(--space-4);
+		}
+		.matrix tbody th {
+			white-space: normal;
+		}
+	}
+	@media (max-width: 580px) {
+		.legal-grid {
+			grid-template-columns: 1fr;
+		}
+		.hero-actions,
+		.closing-actions {
+			width: 100%;
+		}
+		.hero-actions .button,
+		.closing-actions .button {
+			flex: 1 1 100%;
+		}
+	}
+</style>

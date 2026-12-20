@@ -1,0 +1,497 @@
+---
+// Harmonic converging streams backdrop for hero sections.
+// Expresses LiwanOS's core idea ("تطبيقاتك كلها في ليوان واحد"): multiple system colours enter
+// gently from both edges along interwoven silk paths and merge seamlessly into ONE unified core.
+// Uses strictly official LiwanOS product tokens from src/styles/tokens.css (zero hardcoded hexes).
+interface Props {
+	variant?: 'brand' | 'app' | 'ai' | 'base';
+}
+
+const { variant = 'brand' } = Astro.props;
+const uid = `hm-${variant}-${Math.random().toString(36).slice(2, 7)}`;
+---
+
+<div class:list={['hero-mesh', `is-${variant}`]} aria-hidden="true">
+	<!-- Unified central convergence aura where all systems dissolve into one calm tone -->
+	<span class="core-glow"></span>
+	<span class="core-halo"></span>
+
+	<!-- Intertwined converging system streams anchored cleanly to the above-the-fold hero stage -->
+	<svg
+		class="streams-svg"
+		viewBox="0 0 1440 680"
+		preserveAspectRatio="xMidYMin slice"
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<defs>
+			<filter id={`${uid}-aurora`} x="-20%" y="-30%" width="140%" height="160%">
+				<feGaussianBlur stdDeviation="24" />
+			</filter>
+			<filter id={`${uid}-pulse`} x="-10%" y="-20%" width="120%" height="140%">
+				<feGaussianBlur stdDeviation="2.6" result="b" />
+				<feMerge>
+					<feMergeNode in="b" />
+					<feMergeNode in="SourceGraphic" />
+				</feMerge>
+			</filter>
+
+			<!-- Right streams converge LEFTWARD (x: 1460 -> 720) into ONE unified central colour -->
+			<linearGradient id={`${uid}-r1`} gradientUnits="userSpaceOnUse" x1="1460" y1="60" x2="700" y2="410">
+				<stop offset="0%" stop-color="var(--s-r1)" stop-opacity="0" />
+				<stop offset="18%" stop-color="var(--s-r1)" stop-opacity="0.96" />
+				<stop offset="56%" stop-color="var(--s-core)" stop-opacity="0.82" />
+				<stop offset="100%" stop-color="var(--s-core)" stop-opacity="0" />
+			</linearGradient>
+			<linearGradient id={`${uid}-r2`} gradientUnits="userSpaceOnUse" x1="1460" y1="220" x2="700" y2="415">
+				<stop offset="0%" stop-color="var(--s-r2)" stop-opacity="0" />
+				<stop offset="20%" stop-color="var(--s-r2)" stop-opacity="0.94" />
+				<stop offset="58%" stop-color="var(--s-core)" stop-opacity="0.78" />
+				<stop offset="100%" stop-color="var(--s-core)" stop-opacity="0" />
+			</linearGradient>
+			<linearGradient id={`${uid}-r3`} gradientUnits="userSpaceOnUse" x1="1460" y1="415" x2="700" y2="425">
+				<stop offset="0%" stop-color="var(--s-r3)" stop-opacity="0" />
+				<stop offset="22%" stop-color="var(--s-r3)" stop-opacity="0.88" />
+				<stop offset="60%" stop-color="var(--s-core)" stop-opacity="0.72" />
+				<stop offset="100%" stop-color="var(--s-core)" stop-opacity="0" />
+			</linearGradient>
+
+			<!-- Left streams converge RIGHTWARD (x: -20 -> 720) into the exact same unified central colour -->
+			<linearGradient id={`${uid}-l1`} gradientUnits="userSpaceOnUse" x1="-20" y1="65" x2="740" y2="410">
+				<stop offset="0%" stop-color="var(--s-l1)" stop-opacity="0" />
+				<stop offset="18%" stop-color="var(--s-l1)" stop-opacity="0.96" />
+				<stop offset="56%" stop-color="var(--s-core)" stop-opacity="0.82" />
+				<stop offset="100%" stop-color="var(--s-core)" stop-opacity="0" />
+			</linearGradient>
+			<linearGradient id={`${uid}-l2`} gradientUnits="userSpaceOnUse" x1="-20" y1="225" x2="740" y2="415">
+				<stop offset="0%" stop-color="var(--s-l2)" stop-opacity="0" />
+				<stop offset="20%" stop-color="var(--s-l2)" stop-opacity="0.92" />
+				<stop offset="58%" stop-color="var(--s-core)" stop-opacity="0.78" />
+				<stop offset="100%" stop-color="var(--s-core)" stop-opacity="0" />
+			</linearGradient>
+			<linearGradient id={`${uid}-l3`} gradientUnits="userSpaceOnUse" x1="-20" y1="420" x2="740" y2="425">
+				<stop offset="0%" stop-color="var(--s-l3)" stop-opacity="0" />
+				<stop offset="22%" stop-color="var(--s-l3)" stop-opacity="0.86" />
+				<stop offset="60%" stop-color="var(--s-core)" stop-opacity="0.72" />
+				<stop offset="100%" stop-color="var(--s-core)" stop-opacity="0" />
+			</linearGradient>
+
+			<!-- Unified central convergence aura feeding smoothly into the platform -->
+			<linearGradient id={`${uid}-merge`} gradientUnits="userSpaceOnUse" x1="720" y1="210" x2="720" y2="620">
+				<stop offset="0%" stop-color="var(--s-core)" stop-opacity="0" />
+				<stop offset="42%" stop-color="var(--s-core)" stop-opacity="0.85" />
+				<stop offset="76%" stop-color="var(--s-core-deep)" stop-opacity="0.45" />
+				<stop offset="100%" stop-color="var(--s-core)" stop-opacity="0" />
+			</linearGradient>
+		</defs>
+
+		<!-- Layer 1: Velvety blurred aurora ribbons weaving softly from both margins into one core -->
+		<g class="aurora-layer" filter={`url(#${uid}-aurora)`}>
+			<path
+				class="ribbon ribbon-a"
+				d="M 1480 48 C 1220 42, 1085 255, 885 335 C 795 372, 754 394, 720 425"
+				stroke={`url(#${uid}-r1)`}
+				stroke-width="68"
+				stroke-linecap="round"
+			/>
+			<path
+				class="ribbon ribbon-b"
+				d="M 1480 218 C 1235 280, 1065 182, 892 316 C 806 382, 756 402, 720 430"
+				stroke={`url(#${uid}-r2)`}
+				stroke-width="60"
+				stroke-linecap="round"
+			/>
+			<path
+				class="ribbon ribbon-c"
+				d="M 1480 425 C 1230 412, 1065 362, 895 376 C 808 384, 758 408, 720 434"
+				stroke={`url(#${uid}-r3)`}
+				stroke-width="56"
+				stroke-linecap="round"
+			/>
+
+			<path
+				class="ribbon ribbon-d"
+				d="M -40 54 C 220 48, 355 260, 555 338 C 645 374, 686 394, 720 425"
+				stroke={`url(#${uid}-l1)`}
+				stroke-width="68"
+				stroke-linecap="round"
+			/>
+			<path
+				class="ribbon ribbon-e"
+				d="M -40 226 C 205 286, 375 188, 548 318 C 634 384, 684 402, 720 430"
+				stroke={`url(#${uid}-l2)`}
+				stroke-width="60"
+				stroke-linecap="round"
+			/>
+			<path
+				class="ribbon ribbon-f"
+				d="M -40 430 C 210 416, 375 366, 545 378 C 632 386, 682 408, 720 434"
+				stroke={`url(#${uid}-l3)`}
+				stroke-width="56"
+				stroke-linecap="round"
+			/>
+
+			<path
+				class="ribbon-core"
+				d="M 720 250 C 720 350, 720 470, 720 595"
+				stroke={`url(#${uid}-merge)`}
+				stroke-width="210"
+				stroke-linecap="round"
+			/>
+		</g>
+
+		<!-- Layer 2: Delicate translucent silk guide tracks showing the intertwining geometry -->
+		<g class="silk-tracks">
+			<path
+				d="M 1480 48 C 1220 42, 1085 255, 885 335 C 795 372, 754 394, 720 425"
+				stroke={`url(#${uid}-r1)`}
+				stroke-width="1.45"
+			/>
+			<path
+				d="M 1480 218 C 1235 280, 1065 182, 892 316 C 806 382, 756 402, 720 430"
+				stroke={`url(#${uid}-r2)`}
+				stroke-width="1.4"
+			/>
+			<path
+				d="M 1480 425 C 1230 412, 1065 362, 895 376 C 808 384, 758 408, 720 434"
+				stroke={`url(#${uid}-r3)`}
+				stroke-width="1.35"
+			/>
+			<path
+				d="M -40 54 C 220 48, 355 260, 555 338 C 645 374, 686 394, 720 425"
+				stroke={`url(#${uid}-l1)`}
+				stroke-width="1.45"
+			/>
+			<path
+				d="M -40 226 C 205 286, 375 188, 548 318 C 634 384, 684 402, 720 430"
+				stroke={`url(#${uid}-l2)`}
+				stroke-width="1.4"
+			/>
+			<path
+				d="M -40 430 C 210 416, 375 366, 545 378 C 632 386, 682 408, 720 434"
+				stroke={`url(#${uid}-l3)`}
+				stroke-width="1.35"
+			/>
+		</g>
+
+		<!-- Layer 3: Continuous inward-gliding luminous pulses merging into the unified Liwan core -->
+		<g class="pulse-layer" filter={`url(#${uid}-pulse)`}>
+			<path
+				class="pulse p-1"
+				pathLength="100"
+				d="M 1480 48 C 1220 42, 1085 255, 885 335 C 795 372, 754 394, 720 425"
+				stroke={`url(#${uid}-r1)`}
+				stroke-width="2.9"
+				stroke-linecap="round"
+			/>
+			<path
+				class="pulse p-2"
+				pathLength="100"
+				d="M 1480 218 C 1235 280, 1065 182, 892 316 C 806 382, 756 402, 720 430"
+				stroke={`url(#${uid}-r2)`}
+				stroke-width="2.7"
+				stroke-linecap="round"
+			/>
+			<path
+				class="pulse p-3"
+				pathLength="100"
+				d="M 1480 425 C 1230 412, 1065 362, 895 376 C 808 384, 758 408, 720 434"
+				stroke={`url(#${uid}-r3)`}
+				stroke-width="2.6"
+				stroke-linecap="round"
+			/>
+			<path
+				class="pulse p-4"
+				pathLength="100"
+				d="M -40 54 C 220 48, 355 260, 555 338 C 645 374, 686 394, 720 425"
+				stroke={`url(#${uid}-l1)`}
+				stroke-width="2.9"
+				stroke-linecap="round"
+			/>
+			<path
+				class="pulse p-5"
+				pathLength="100"
+				d="M -40 226 C 205 286, 375 188, 548 318 C 634 384, 684 402, 720 430"
+				stroke={`url(#${uid}-l2)`}
+				stroke-width="2.7"
+				stroke-linecap="round"
+			/>
+			<path
+				class="pulse p-6"
+				pathLength="100"
+				d="M -40 430 C 210 416, 375 366, 545 378 C 632 386, 682 408, 720 434"
+				stroke={`url(#${uid}-l3)`}
+				stroke-width="2.6"
+				stroke-linecap="round"
+			/>
+		</g>
+	</svg>
+
+	<!-- Clean bottom dissolve into page background -->
+	<span class="mesh-veil"></span>
+</div>
+
+<style>
+	.hero-mesh {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+		pointer-events: none;
+		background: linear-gradient(
+			180deg,
+			color-mix(in oklab, var(--s-core) 6%, var(--bg)) 0%,
+			var(--bg) 78%
+		);
+	}
+
+	/* Harmonic brand palette: 6 official LiwanOS system hues calibrated in oklab so none dominates,
+	   entering clearly at the edges and converging seamlessly into ONE unified calm Liwan tone (--s-core). */
+	.is-brand {
+		--s-r1: color-mix(in oklab, var(--app-crm) 88%, var(--bg));
+		--s-r2: color-mix(in oklab, var(--app-inbox) 82%, var(--bg));
+		--s-r3: color-mix(in oklab, var(--app-sales) 74%, var(--bg));
+		--s-l1: color-mix(in oklab, var(--app-projects) 86%, var(--bg));
+		--s-l2: color-mix(in oklab, var(--app-telephony) 78%, var(--bg));
+		--s-l3: color-mix(in oklab, var(--app-hr) 74%, var(--bg));
+		--s-core: color-mix(in oklab, var(--app-crm) 56%, var(--app-projects));
+		--s-core-deep: color-mix(in oklab, var(--app-projects) 42%, var(--ink));
+	}
+
+	/* App page palette: monochromatic harmonic variations of the app's exact LiwanOS colour */
+	.is-app {
+		--s-r1: color-mix(in oklab, var(--app-tile) 90%, var(--bg));
+		--s-r2: color-mix(in oklab, var(--app-action) 80%, var(--bg));
+		--s-r3: color-mix(in oklab, var(--app-tile) 68%, var(--bg));
+		--s-l1: color-mix(in oklab, var(--app-tile) 86%, var(--bg));
+		--s-l2: color-mix(in oklab, var(--app-action) 76%, var(--bg));
+		--s-l3: color-mix(in oklab, var(--app-tile) 64%, var(--bg));
+		--s-core: var(--app-tile);
+		--s-core-deep: var(--app-action);
+	}
+
+	/* Liwan AI palette: cool analytical spectrum converging into calm Liwan blue-indigo */
+	.is-ai {
+		--s-r1: color-mix(in oklab, var(--app-crm) 88%, var(--bg));
+		--s-r2: color-mix(in oklab, var(--app-inbox) 76%, var(--bg));
+		--s-r3: color-mix(in oklab, var(--app-helpdesk) 78%, var(--bg));
+		--s-l1: color-mix(in oklab, var(--app-projects) 86%, var(--bg));
+		--s-l2: color-mix(in oklab, var(--app-telephony) 76%, var(--bg));
+		--s-l3: color-mix(in oklab, var(--app-finance) 72%, var(--bg));
+		--s-core: color-mix(in oklab, var(--app-crm) 65%, var(--app-projects));
+		--s-core-deep: var(--app-projects);
+	}
+
+	/* Free base apps: quiet slate & Liwan sky convergence */
+	.is-base {
+		--s-r1: color-mix(in oklab, var(--app-crm) 46%, var(--bg));
+		--s-r2: color-mix(in oklab, var(--app-inbox) 36%, var(--bg));
+		--s-r3: color-mix(in oklab, var(--ink) 22%, var(--bg));
+		--s-l1: color-mix(in oklab, var(--app-projects) 42%, var(--bg));
+		--s-l2: color-mix(in oklab, var(--app-helpdesk) 34%, var(--bg));
+		--s-l3: color-mix(in oklab, var(--ink) 20%, var(--bg));
+		--s-core: color-mix(in oklab, var(--app-crm) 42%, var(--ink));
+		--s-core-deep: var(--ink);
+	}
+
+	/* Unified calm convergence glow anchored dead-centre behind the hero */
+	.core-glow {
+		position: absolute;
+		top: -6%;
+		left: 50%;
+		width: clamp(460px, 56vw, 840px);
+		height: clamp(340px, 40vw, 560px);
+		transform: translateX(-50%);
+		border-radius: 50%;
+		background: radial-gradient(
+			ellipse at 50% 48%,
+			color-mix(in oklab, var(--s-core) 22%, transparent) 0%,
+			color-mix(in oklab, var(--s-core) 10%, transparent) 46%,
+			transparent 74%
+		);
+		filter: blur(42px);
+		will-change: transform, opacity;
+		animation: core-breathe 7.5s ease-in-out infinite alternate;
+	}
+
+	/* Soft luminous ring pulsing gently as the streams merge */
+	.core-halo {
+		position: absolute;
+		top: 12%;
+		left: 50%;
+		width: clamp(320px, 38vw, 540px);
+		height: clamp(220px, 24vw, 320px);
+		transform: translateX(-50%);
+		border-radius: 50%;
+		background: radial-gradient(
+			ellipse at 50% 50%,
+			color-mix(in oklab, var(--bg) 56%, transparent) 0%,
+			color-mix(in oklab, var(--s-core) 14%, transparent) 52%,
+			transparent 76%
+		);
+		filter: blur(28px);
+		animation: halo-breathe 9s ease-in-out infinite alternate;
+	}
+
+	/* Anchor streams to the top above-the-fold stage so they frame the headline and merge into the mockup */
+	.streams-svg {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: min(100%, 680px);
+		display: block;
+	}
+
+	/* Soft, balanced aurora opacity so colours weave harmonically without overpowering text */
+	.aurora-layer {
+		opacity: 0.44;
+	}
+	.is-app .aurora-layer {
+		opacity: 0.36;
+	}
+	.is-base .aurora-layer {
+		opacity: 0.3;
+	}
+
+	/* Subtle organic harmonic drift on the converging ribbons */
+	.ribbon {
+		transform-box: fill-box;
+		transform-origin: center;
+		will-change: transform, opacity;
+	}
+	.ribbon-a { animation: ribbon-sway-up 8.5s ease-in-out infinite alternate; }
+	.ribbon-b { animation: ribbon-sway-down 9.5s ease-in-out infinite alternate; }
+	.ribbon-c { animation: ribbon-sway-up 10.5s ease-in-out infinite alternate; }
+	.ribbon-d { animation: ribbon-sway-down 8.8s ease-in-out infinite alternate; }
+	.ribbon-e { animation: ribbon-sway-up 9.8s ease-in-out infinite alternate; }
+	.ribbon-f { animation: ribbon-sway-down 10.8s ease-in-out infinite alternate; }
+	.ribbon-core {
+		animation: core-ribbon-pulse 7.5s ease-in-out infinite alternate;
+	}
+
+	.silk-tracks {
+		opacity: 0.34;
+	}
+	.is-base .silk-tracks {
+		opacity: 0.24;
+	}
+
+	/* Smooth continuous luminous flow traveling INWARD from both edges into the unified centre */
+	.pulse {
+		stroke-dasharray: 24 100;
+		stroke-dashoffset: 24;
+		opacity: 0.88;
+		will-change: stroke-dashoffset;
+		animation: stream-converge 4.8s cubic-bezier(0.35, 0.05, 0.55, 0.95) infinite;
+	}
+	.p-1 { animation-duration: 4.5s; animation-delay: 0s; }
+	.p-2 { animation-duration: 5.1s; animation-delay: -1.6s; }
+	.p-3 { animation-duration: 5.7s; animation-delay: -3.1s; }
+	.p-4 { animation-duration: 4.7s; animation-delay: -0.8s; }
+	.p-5 { animation-duration: 5.3s; animation-delay: -2.4s; }
+	.p-6 { animation-duration: 5.9s; animation-delay: -3.9s; }
+
+	/* Seamless bottom fade so the hero mockup rests cleanly on white */
+	.mesh-veil {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			transparent 0%,
+			transparent 52%,
+			color-mix(in srgb, var(--bg) 78%, transparent) 82%,
+			var(--bg) 100%
+		);
+	}
+
+	@keyframes stream-converge {
+		0% {
+			stroke-dashoffset: 24;
+		}
+		100% {
+			stroke-dashoffset: -100;
+		}
+	}
+
+	@keyframes ribbon-sway-up {
+		0% {
+			transform: translate3d(0, -8px, 0);
+			opacity: 0.8;
+		}
+		100% {
+			transform: translate3d(0, 10px, 0);
+			opacity: 1;
+		}
+	}
+
+	@keyframes ribbon-sway-down {
+		0% {
+			transform: translate3d(0, 10px, 0);
+			opacity: 0.96;
+		}
+		100% {
+			transform: translate3d(0, -8px, 0);
+			opacity: 0.78;
+		}
+	}
+
+	@keyframes core-ribbon-pulse {
+		0% {
+			opacity: 0.58;
+		}
+		100% {
+			opacity: 0.95;
+		}
+	}
+
+	@keyframes core-breathe {
+		0% {
+			transform: translateX(-50%) scale(0.95);
+			opacity: 0.8;
+		}
+		100% {
+			transform: translateX(-50%) scale(1.07);
+			opacity: 1;
+		}
+	}
+
+	@keyframes halo-breathe {
+		0% {
+			transform: translateX(-50%) scale(1.04);
+			opacity: 0.86;
+		}
+		100% {
+			transform: translateX(-50%) scale(0.95);
+			opacity: 1;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.streams-svg {
+			height: min(100%, 540px);
+		}
+		.aurora-layer {
+			opacity: 0.34;
+		}
+		.silk-tracks {
+			opacity: 0.24;
+		}
+		.pulse {
+			opacity: 0.68;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.core-glow,
+		.core-halo,
+		.ribbon,
+		.ribbon-core,
+		.pulse {
+			animation: none;
+		}
+		.pulse {
+			stroke-dashoffset: 38;
+		}
+	}
+</style>

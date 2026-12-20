@@ -2,51 +2,109 @@
 page: terms
 locale: en
 title: Terms and Conditions
-version: 0.2-draft
-updated: 2026-12-09
+version: 0.4-draft
+updated: 2026-12-20
 status: draft
 summary:
-  - You use LiwanOS on behalf of your company, with your company email, and you are responsible for your account and your team.
-  - Your data is yours. Each company has its own separate database, and we do not sell your data.
-  - A 14-day free trial, then a monthly or annual subscription. A full refund applies only within 14 days of the first payment you make to LiwanOS.
+  - We set out the applications, users, storage, term and price in a written quote we send you, then issue your invoice.
+  - The subscription renews for the same term and amount unless you cancel before the period ends or we agree otherwise. If an amount due is not paid, your account becomes read-only and you can still export your data.
+  - Your data is yours, and each company has its own separate database hosted in Saudi Arabia. A full refund is available within 14 days of the first payment under the Refund Policy.
 ---
 
-These terms are the agreement between you and {{LEGAL_ENTITY_NAME}} (commercial registration no. {{COMMERCIAL_REGISTRATION_NUMBER}}, registered address: {{REGISTERED_ADDRESS}}), called "LiwanOS" or "we" below. By creating an account or using the platform you accept these terms. If you sign up for a company, you confirm that you are authorized to accept them on its behalf.
+These terms govern the relationship between you and the Liwan platform, referred to in this document as "we" or "us".
+
+## Definitions
+
+- **You or the customer:** the company or professional organization that subscribes to the platform.
+- **The platform:** LiwanOS, including its applications and the assistant Liwan AI.
+- **The quote:** the written quote we send you, with any change to it that we confirm in writing. It sets out the applications, number of users, storage, term, price and any setup fee or trial period.
+- **The account:** your company's account on the platform.
+- **The period:** the month or year your subscription covers under the quote.
+- **Read-only:** a state in which you can still sign in to the account, view data and export it, while adding, editing and sending from the platform stop.
 
 ## Who can use LiwanOS
 
-LiwanOS is for companies and professional organizations. To sign up or contact us we ask for a company email address, not a general personal one. The account owner is responsible for the accuracy of the sign-up details and for everyone they add to the account, including staff and users.
+The platform is for companies and professional organizations that use it for their work. To contact us and to open the account we ask for a company email address, and we do not accept general personal addresses.
+
+You are responsible for the accuracy of the details you give us, for everyone you add to your account, including staff and users, and for protecting sign-in details. Tell us immediately if you learn of unauthorized access to your account.
+
+## When these terms apply
+
+These terms apply to you at the first of the following:
+
+- you accept the quote;
+- you pay the invoice;
+- you start using the account.
+
+This must be done by a person authorized to contract on your company's behalf. Whoever accepts the quote, pays the invoice or starts using the account confirms that they have this authority, and we may ask for proof of it.
+
+## Order of documents in a conflict
+
+If the documents that govern our relationship conflict, the following applies:
+
+1. The quote, on commercial matters, which are the applications, number of users, storage, term, price, setup fee, trial and payment dates.
+2. The [Data Processing Agreement](/en/dpa/), on the processing of personal data.
+3. The [Refund Policy](/en/refund/), on refunds.
+4. These terms, on everything else.
+
+The Refund Policy and the Data Processing Agreement are part of these terms.
 
 ## What the platform provides
 
-LiwanOS is a set of applications that work together in one place, with the assistant Liwan AI built in.
+The platform is a set of applications that work together in one place, with the assistant Liwan AI. Your right of use is limited to the applications, number of users and storage set out in the quote. If you need more, ask for a change to the quote.
 
-- Free core applications: available to your company at no cost for up to 3 users and 20 GB of storage.
-- Paid applications: the paid applications listed on the pricing page. Their prices appear on that page and inside the platform when you subscribe, and the price shown at purchase is the one that applies.
+We may add applications or change features. If a change materially reduces what we agreed, we tell you a reasonable time before it takes effect.
 
-We may add applications or change features. We will not change the price of an existing subscription without notice before the next period begins.
+## Price, invoices and tax
+
+- The price is the amount set out in the quote, plus the setup fee if the quote provides for one.
+- After you accept the quote we issue you an invoice with the amount and the due date.
+- Prices and tax are as shown on the invoice. If a tax becomes due by law on our services, it applies from the date it becomes due and is shown on the invoice.
+
+## Trial period
+
+A trial period is optional. It is granted only if the quote provides for it, and for the period stated there. If it is granted, the following applies:
+
+- Your account is active from the start of the trial.
+- We issue the invoice 7 days before the trial ends, or at its start if the trial is shorter than that. It is due on the day the trial ends.
+- The trial is extended only with our written approval.
+- If you have not paid the invoice by the end of the trial, your account becomes read-only.
+
+## Payment methods
+
+- You pay by card, or by bank transfer and send us the transfer receipt.
+- A transfer counts as payment only once we have confirmed that the amount reached our account. If we activate your account on receiving the receipt and before that confirmation, this is not an acknowledgement of payment.
+- If we reject the receipt, we tell you, and you have 3 days from the date of rejection to pay the amount, with your account active during that time. If you are in a trial period, the time allowed runs to the end of the trial or the end of the 3 days, whichever is later.
+- This extra time is given once, and the rejection of another receipt does not extend it. If it ends without payment, your account becomes read-only.
+
+## Renewal
+
+- The subscription renews automatically at the end of each period for the same term and amount, unless you accept a new quote from us or you cancel the subscription before the period ends.
+- We tell you the renewal date before it arrives.
+- The price changes only by prior notice before the next period begins, and you may cancel the subscription before it begins if the new price does not suit you.
+- We charge the renewal amount to your card automatically only if you saved the card and agreed to automatic charging. Otherwise we issue an invoice that you pay by card or bank transfer.
+
+## Changing the subscription
+
+- Added applications, users or storage take effect after you pay for them.
+- Removals or reductions take effect from the next renewal, and no amount is returned for the current period because of them.
+
+## Non-payment
+
+- If you do not pay a renewal invoice on time, we tell you and allow a reasonable period, which is stated on the invoice. If that period ends without payment, your account becomes read-only.
+- The first invoice after a trial and the rejection of a transfer receipt follow the dates in the "Trial period" and "Payment methods" sections.
+- Your account is reopened after you pay the amount due.
+- If the first invoice remains unpaid 30 days after the trial ends, the invoice is cancelled, the quote lapses and the subscription ends.
 
 ## Intellectual property and licence
 
-The platform, its design, logos and software belong to us or are licensed to us. We grant you a limited, non-exclusive, non-transferable licence to use the platform for your business for as long as your subscription lasts. You may not copy, resell or reverse-engineer the platform.
-
-## Free trial, subscription and payment
-
-- Paid applications start with a 14-day free trial.
-- After the trial you can subscribe monthly or annually.
-- You can pay by card or by bank transfer.
-- Renewal: {{CONFIRM_RENEWAL_BEHAVIOUR: how a subscription renews and how the renewal payment is collected for card and for bank transfer}}. We tell you the renewal date before it arrives.
-- Refunds are covered by the [Refund Policy](/en/refund/), which is part of these terms.
-
-## Suspension for non-payment
-
-If a payment due does not reach us, we tell you first and allow a reasonable period. If it is still unpaid, we may suspend the paid applications in your account, and your company moves to the free core within its limits.
+The platform, its design, logos and software belong to us or are licensed to us. We grant you a limited, non-exclusive, non-transferable licence to use the platform for your business, within the limits of the quote and for as long as your subscription or trial lasts. You may not copy, resell or reverse-engineer the platform.
 
 ## Third-party fees and payment gateways
 
-Some services you connect to LiwanOS belong to other companies, such as Meta, TikTok and payment gateways. You pay these companies' fees to them directly. They are not part of your subscription, and we do not collect, refund or control them.
+Some services you connect to the platform belong to other companies, such as Meta, TikTok and payment gateways. You pay these companies' fees to them directly. They are not part of your subscription, and we do not collect, refund or control them.
 
-Each customer connects its own payment gateway account. What your customers pay you moves directly between you and your gateway, and LiwanOS does not receive or hold it.
+Each customer connects its own payment gateway account. What your customers pay you moves directly between you and your gateway, and we do not receive or hold it.
 
 ## Your data and who owns it
 
@@ -67,9 +125,15 @@ You may not use the platform to:
 - try to reach another company's data, disrupt the service, or test it in ways that harm it;
 - share sign-in details with anyone who is not an authorized user of your account.
 
-For a serious breach we may suspend the account, and we will tell you first when we can.
+## Suspension for breach
 
-## Availability and changes
+If you materially breach these terms, we send you a notice that describes the breach and allows a reasonable period to remedy it. If it is not remedied within that period, we may suspend the account or end the subscription.
+
+We may suspend the account immediately, only to the extent needed, if waiting would expose the platform or other customers to harm or if the law requires the suspension. We tell you the reason as soon as possible unless the law prevents us.
+
+Suspension for breach may block access to the account entirely. It does not remove your ownership of your data or your right to ask for a copy of it, unless the law prevents this.
+
+## Availability and maintenance
 
 We work to keep the platform available and stable, but we do not promise it will be free of interruptions or errors. We may carry out maintenance or improvements, and we try to warn you ahead of scheduled maintenance that affects your work.
 
@@ -79,9 +143,14 @@ Neither party is liable for delay or failure caused by events beyond its control
 
 ## Cancelling and ending the subscription
 
-- You can cancel at any time from inside the platform. The subscription runs until the end of the period you paid for. Cancelling stops renewal. It is different from a refund, which the [Refund Policy](/en/refund/) governs.
-- If you stop paying, your company moves to the free core within its limits. If your data exceeds those limits, we may ask you to reduce it.
-- On request we return your data in a common format and then delete it, as set out in the [Data Processing Agreement](/en/dpa/).
+- You may cancel your subscription at any time from inside the platform or by a request from the [contact page](/en/contact/). Cancelling stops renewal, and the subscription continues until the end of the paid period.
+- Cancelling is different from a refund. The [Refund Policy](/en/refund/) governs the cases in which an amount is returned.
+- If you do not want to subscribe after the trial, tell us or leave the invoice unpaid, and the "Non-payment" section then applies.
+- When the subscription ends, your account becomes read-only.
+
+## Your data after the subscription ends
+
+After the subscription ends you can view and export your data for as long as your account is read-only. On request we return your data in a common format. We then delete it after the retention period set out in the [Data Processing Agreement](/en/dpa/), except what the law requires us to keep. You may ask in writing for it to be deleted sooner.
 
 ## E-invoicing (FATOORA)
 
@@ -101,15 +170,27 @@ Switching your company to ZATCA production is done by your authorized user and c
 
 ## Limits of liability
 
-The service is provided as is, to the extent the law allows. We are not liable for indirect losses such as lost profit or lost opportunity. Our total liability for any claim is limited to what you paid us in the twelve months before the claim. This does not limit any liability that the law does not allow to be limited.
+To the extent the law allows:
+
+- The platform is provided as is.
+- We are not liable for indirect losses, such as lost profit or lost opportunity.
+- Our total liability to you for any claim does not exceed what you paid us in the twelve months before the claim.
+
+These terms do not limit liability for fraud or gross negligence, any liability or right that the law does not allow to be limited or waived, or your right to a refund under the [Refund Policy](/en/refund/).
 
 ## Notices
 
-We send service notices and changes to your account email and inside the platform. You can reach us through the [contact page](/en/contact/).
+We send our notices to your account email, and we may also show them inside the platform. Our notices sent to that email are written notices. Keep the account email correct, and tell us if it changes. You send your notices to us from the [contact page](/en/contact/).
 
 ## Changes to these terms
 
-We may update these terms. For a material change we will tell you inside the platform or at your account email, a reasonable time before it takes effect. If you keep using the platform after that, you accept the change.
+We may update these terms. When we make a material change, we send you a notice a reasonable time before it takes effect. An update does not change the price or term agreed for the current period. If you do not agree to the change, you may cancel your subscription under the "Cancelling and ending the subscription" section. If you keep using the platform after the change takes effect, you accept it.
+
+## General provisions
+
+- If any section becomes void or unenforceable, the other sections remain in force.
+- If you or we delay in claiming a right, this is not a waiver of it.
+- Sections that by their nature should continue after the subscription ends remain in force, including intellectual property, amounts due, data after the end, limits of liability and governing law.
 
 ## Language
 
@@ -117,7 +198,7 @@ If the Arabic text and the English translation differ, the Arabic text prevails.
 
 ## Governing law and court
 
-These terms are governed by the laws of the Kingdom of Saudi Arabia. Any dispute goes to the competent court: {{GOVERNING_COURT}}.
+These terms are governed by the laws of the Kingdom of Saudi Arabia. Any dispute goes to the competent court: <mark class="legal-gap">To be completed before publication: the competent court</mark>.
 
 ## Contact
 

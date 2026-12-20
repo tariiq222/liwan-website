@@ -1,0 +1,231 @@
+---
+// Luminous light spotlight for Liwan AI on the home page.
+// Harmonized with --card-ai-from / --card-mint-from and crisp white cards (zero dark walls, zero hardcoded hexes).
+import { getCollection } from 'astro:content';
+import Icon from '../Icon.astro';
+import SystemFrame from '../apps/SystemFrame.astro';
+import type { IconName } from '../../brand/icons';
+import { localePath, t } from '../../i18n';
+
+const platform = t('ar', 'brand.platform');
+const entries = await getCollection('apps', ({ data }) => data.status === 'available');
+const aiName = entries.find((e) => e.data.slug === 'ai')?.data.name.ar ?? 'ليوان AI';
+
+const capabilities: { icon: IconName; title: string; detail: string; accent: string }[] = [
+	{
+		icon: 'layers',
+		title: 'وكلاء لكل تطبيق مفعّل',
+		detail: 'المبيعات، المشاريع، المالية، الموارد البشرية، الدعم، المهام، الاجتماعات، والعمليات.',
+		accent: 'var(--app-crm)',
+	},
+	{
+		icon: 'settings',
+		title: 'مساعد الإعداد والدليل',
+		detail: 'يفحص الجاهزية ويشرح النظام بموافقتك.',
+		accent: 'var(--ink)',
+	},
+	{
+		icon: 'shield-check',
+		title: 'بصلاحياتك أنت فقط',
+		detail: 'لا يرى غير ما تراه ويحجب البيانات الحساسة.',
+		accent: 'var(--app-inbox-action)',
+	},
+	{
+		icon: 'check-circle',
+		title: 'موافقتك قبل التنفيذ',
+		detail: 'يعرض الإجابة بالمصدر ولا يغيّر إعدادًا دون تأكيدك.',
+		accent: 'var(--info)',
+	},
+];
+---
+
+<section class="ai-spotlight" id="ai">
+	<div class="container">
+		<div class="ai-grid">
+			<div class="ai-content">
+				<div class="ai-head-row" data-reveal>
+					<span class="ai-tile" aria-hidden="true">
+						<Icon name="sparkles" size={18} />
+					</span>
+					<span class="ai-label">{aiName}</span>
+				</div>
+
+				<h2 data-reveal style="--i: 1">يعمل مع كل موظف في شركتك، بصلاحياته</h2>
+
+				<p class="ai-lead" data-reveal style="--i: 2">
+					يفهم بيانات تطبيقاتك بالعربية، يجيب بالمصدر، ويضبط إعداداتك بموافقتك.
+				</p>
+
+				<ul class="cap-grid">
+					{
+						capabilities.map((cap, i) => (
+							<li class="cap-card" data-reveal style={`--i: ${i + 1}; --cap-accent: ${cap.accent}`}>
+								<span class="cap-ic" aria-hidden="true">
+									<Icon name={cap.icon} size={18} />
+								</span>
+								<div class="cap-body">
+									<h3>{cap.title}</h3>
+									<p>{cap.detail}</p>
+								</div>
+							</li>
+						))
+					}
+				</ul>
+
+				<div class="ai-actions">
+					<a class="button large" href={localePath('ar', '/apps/ai/')}>
+						<span>اكتشف {aiName}</span>
+						<Icon name="arrow-left" size={18} />
+					</a>
+				</div>
+			</div>
+
+			<div class="ai-screen">
+				<SystemFrame
+					src="/screens/ai-hero.webp"
+					label={aiName}
+					alt={`واجهة محادثة ${aiName} داخل ${platform} تعرض إجابة مع مصادرها`}
+					id="home-ai-screen"
+				/>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.ai-spotlight {
+		position: relative;
+		overflow: clip;
+		padding-block: clamp(4rem, 3rem + 4vw, 6rem);
+		background: linear-gradient(155deg, var(--card-ai-from) 0%, var(--surface) 52%, var(--card-mint-from) 100%);
+		border-top: 1px solid var(--border);
+		border-bottom: 1px solid var(--border);
+	}
+	.ai-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		gap: clamp(2rem, 1.25rem + 2.5vw, 3.5rem);
+		align-items: center;
+	}
+	.ai-content {
+		display: grid;
+		gap: var(--space-4);
+		justify-items: start;
+		min-width: 0;
+	}
+	.ai-head-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px;
+	}
+	.ai-tile {
+		width: 36px;
+		height: 36px;
+		border-radius: var(--radius-sm);
+		background: var(--ink);
+		color: var(--on-accent);
+		display: grid;
+		place-items: center;
+		flex: none;
+		box-shadow: var(--shadow-sm);
+	}
+	.ai-label {
+		font-size: var(--text-base);
+		font-weight: 700;
+		color: var(--text);
+	}
+	.ai-content h2 {
+		font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+		line-height: 1.2;
+		color: var(--text);
+	}
+	.ai-lead {
+		font-size: var(--text-lg);
+		color: var(--text-mid);
+		line-height: 1.65;
+		max-width: 560px;
+	}
+
+	.cap-grid {
+		list-style: none;
+		margin: var(--space-1) 0 0;
+		padding: 0;
+		width: 100%;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-3);
+	}
+	.cap-card {
+		display: flex;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 16px;
+		border-radius: var(--radius-card);
+		border: 1px solid var(--border);
+		background: var(--surface);
+		box-shadow: var(--shadow-sm);
+		min-width: 0;
+		transition:
+			border-color var(--duration) var(--ease),
+			transform var(--duration) var(--ease),
+			box-shadow var(--duration) var(--ease);
+	}
+	.cap-card:hover {
+		transform: translateY(-2px);
+		border-color: color-mix(in oklab, var(--cap-accent, var(--ink)) 36%, var(--border));
+		box-shadow: var(--shadow);
+	}
+	.cap-ic {
+		width: 36px;
+		height: 36px;
+		flex: none;
+		display: grid;
+		place-items: center;
+		border-radius: var(--radius-sm);
+		background: color-mix(in oklab, var(--cap-accent, var(--ink)) 11%, var(--surface));
+		color: var(--cap-accent, var(--ink));
+	}
+	.cap-body {
+		min-width: 0;
+	}
+	.cap-card h3 {
+		font-family: var(--font-ar);
+		font-size: var(--text-sm);
+		font-weight: 700;
+		color: var(--text);
+		margin-bottom: 3px;
+	}
+	.cap-card p {
+		font-size: var(--text-xs);
+		color: var(--text-mid);
+		line-height: 1.55;
+	}
+
+	.ai-actions {
+		margin-top: var(--space-2);
+	}
+	.ai-screen {
+		min-width: 0;
+	}
+
+	@media (max-width: 900px) {
+		.ai-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 560px) {
+		.cap-grid {
+			grid-template-columns: 1fr;
+		}
+		.ai-actions,
+		.ai-actions .button {
+			width: 100%;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.cap-card:hover {
+			transform: none;
+		}
+	}
+</style>

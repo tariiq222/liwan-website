@@ -24,11 +24,7 @@ Consult these guides before working on related tasks:
 ## Project rules
 
 - Arabic is the default locale and the layout is RTL-first. English is complete under `/en`.
-- Never hardcode a price. Prices come from the product's pricing endpoint (`src/lib/pricing.ts`).
-  A production build that cannot read valid prices fails; only the dev server, or a build with
-  `PRICING_OPTIONAL=1` (the CI check), falls back to "contact us". For local design work only, the dev server reads
-  `fixtures/pricing.sample.json` (the contract's seed shape) when `PRICING_FIXTURE` points at it;
-  a production build never reads it.
+- The site shows no prices, plans, free tier or trial, and has no sign-up link (owner decision 2026-12-19). Every main call to action goes to the contact page; sales agree the applications, users, storage and price with each customer.
 - Naming (owner, 2026-11-07), the single rule for every page:
   - The product is «منصة ليوان» everywhere it is named: the header, the footer, page titles,
     sharing cards and sentences (`brand.platform` in `src/i18n`). Only the copyright line keeps

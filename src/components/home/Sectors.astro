@@ -1,0 +1,191 @@
+---
+// «Who is it for» sector cards on the home page, in both languages.
+import { getCollection } from 'astro:content';
+import Icon from '../Icon.astro';
+import type { IconName } from '../../brand/icons';
+import { t, type Locale } from '../../i18n';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const platform = t(locale, 'brand.platform');
+const entries = await getCollection('apps', ({ data }) => data.status === 'available');
+const bySlug = new Map(entries.map((e) => [e.data.slug, e.data.name[locale]]));
+const appName = (slug: string) => bySlug.get(slug) ?? slug;
+
+interface Sector {
+	title: string;
+	line: string;
+	icon: IconName;
+	accent: string;
+}
+
+const sectorsByLocale: Record<Locale, Sector[]> = {
+	ar: [
+		{
+			title: 'شركات الخدمات والمقاولات',
+			line: `اجمع ${appName('projects')} و${appName('sales')} و${appName('finance')} و${appName('operations')} لمتابعة التنفيذ والفواتير في مكان واحد.`,
+			icon: 'folder-kanban',
+			accent: 'var(--app-projects)',
+		},
+		{
+			title: 'التجارة والتوريد',
+			line: `اربط ${appName('crm')} و${appName('sales')} و${appName('inbox')} و${appName('finance')} من أول استفسار حتى التحصيل.`,
+			icon: 'receipt',
+			accent: 'var(--app-sales)',
+		},
+		{
+			title: 'العيادات والمراكز',
+			line: `نظّم الحجوزات والردود بـ ${appName('appointments')} و${appName('inbox')} و${appName('telephony')} مع ${appName('hr')} للمناوبات.`,
+			icon: 'calendar-clock',
+			accent: 'var(--app-appointments-action)',
+		},
+		{
+			title: 'الفرق النامية والمتوسطة',
+			line: `ابدأ بـ ${appName('tasks')} و${appName('chat')} و${appName('documents')}، وأضف ${appName('hr')} و${appName('helpdesk')} مع توسّعك.`,
+			icon: 'building',
+			accent: 'var(--app-hr)',
+		},
+	],
+	en: [
+		{
+			title: 'Service and contracting companies',
+			line: `Combine ${appName('projects')}, ${appName('sales')}, ${appName('finance')} and ${appName('operations')} to follow delivery and invoices in one place.`,
+			icon: 'folder-kanban',
+			accent: 'var(--app-projects)',
+		},
+		{
+			title: 'Trade and supply',
+			line: `Connect ${appName('crm')}, ${appName('sales')}, ${appName('inbox')} and ${appName('finance')} from the first enquiry to collection.`,
+			icon: 'receipt',
+			accent: 'var(--app-sales)',
+		},
+		{
+			title: 'Clinics and service centers',
+			line: `Organize bookings and replies with ${appName('appointments')}, ${appName('inbox')} and ${appName('telephony')}, and use ${appName('hr')} for shifts.`,
+			icon: 'calendar-clock',
+			accent: 'var(--app-appointments-action)',
+		},
+		{
+			title: 'Growing and mid-sized teams',
+			line: `Start with ${appName('tasks')}, ${appName('chat')} and ${appName('documents')}, then add ${appName('hr')} and ${appName('helpdesk')} as you grow.`,
+			icon: 'building',
+			accent: 'var(--app-hr)',
+		},
+	],
+};
+const sectors = sectorsByLocale[locale];
+const copy = {
+	ar: { eyebrow: 'القطاعات والفرق', title: `لمن صُمّمت ${platform}؟` },
+	en: { eyebrow: 'Sectors and teams', title: `Who is ${platform} built for?` },
+}[locale];
+---
+
+<section class="sectors" id="sectors" aria-labelledby="sectors-heading">
+	<div class="container">
+		<div class="sectors-head" data-reveal>
+			<span class="eyebrow">{copy.eyebrow}</span>
+			<h2 id="sectors-heading" class="sec">{copy.title}</h2>
+		</div>
+
+		<ul class="sectors-grid">
+			{
+				sectors.map((sector, i) => (
+					<li class="sector-card" data-reveal style={`--i: ${i}; --sec-accent: ${sector.accent}`}>
+						<span class="sector-ic" aria-hidden="true">
+							<Icon name={sector.icon} size={18} />
+						</span>
+						<h3>{sector.title}</h3>
+						<p>{sector.line}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.sectors {
+		padding-block: clamp(2.75rem, 2rem + 2.5vw, 4.25rem);
+		background: var(--bg);
+		border-top: 1px solid var(--border);
+	}
+	.sectors-head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		gap: var(--space-2);
+	}
+	.sectors-head h2.sec {
+		margin-bottom: 0;
+	}
+	.sectors-grid {
+		list-style: none;
+		margin: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem) 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 16px;
+	}
+	.sector-card {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-3);
+		padding: var(--space-6);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-card);
+		background: var(--surface);
+		box-shadow: var(--shadow-sm);
+		min-width: 0;
+		transition:
+			transform var(--duration) var(--ease),
+			border-color var(--duration) var(--ease),
+			box-shadow var(--duration) var(--ease);
+	}
+	.sector-card:hover {
+		transform: translateY(-2px);
+		border-color: color-mix(in oklab, var(--sec-accent, var(--ink)) 36%, var(--border));
+		box-shadow: var(--shadow);
+	}
+	.sector-ic {
+		width: 38px;
+		height: 38px;
+		border-radius: var(--radius);
+		display: grid;
+		place-items: center;
+		flex: none;
+		background: color-mix(in oklab, var(--sec-accent, var(--ink)) 12%, var(--surface));
+		color: var(--sec-accent, var(--ink));
+		border: 1px solid color-mix(in oklab, var(--sec-accent, var(--ink)) 20%, transparent);
+	}
+	.sector-card h3 {
+		font-family: var(--font-display);
+		font-size: var(--text-lg);
+		line-height: 1.3;
+		color: var(--text);
+	}
+	.sector-card p {
+		font-size: var(--text-sm);
+		color: var(--text-mid);
+		line-height: 1.65;
+	}
+
+	@media (max-width: 1020px) {
+		.sectors-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 560px) {
+		.sectors-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.sector-card:hover {
+			transform: none;
+		}
+	}
+</style>

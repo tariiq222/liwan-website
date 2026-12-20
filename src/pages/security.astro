@@ -1,27 +1,321 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import PageHero from '../components/pricing/PageHero.astro';
-import FaqList from '../components/pricing/FaqList.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
 import Pillars from '../components/security/Pillars.astro';
 import TopicList from '../components/security/TopicList.astro';
 import ClosingCta from '../components/home/ClosingCta.astro';
-import { faq } from '../components/security/topics';
-import { t } from '../i18n';
+import { getFaq, getSummaryMatrix, legalDocs } from '../components/security/topics';
+import { claim } from '../config/claims';
+import { localePath, t } from '../i18n';
 
 const title = t('ar', 'page.security');
+const description =
+	claim('saudiHosting') === 'available'
+		? 'الأمان وحماية البيانات في منصة ليوان: استضافة داخل المملكة العربية السعودية، قاعدة بيانات معزولة لكل شركة، صلاحيات دقيقة، وحوكمة كاملة لـ ليوان AI.'
+		: 'الأمان وحماية البيانات في منصة ليوان: قاعدة بيانات معزولة لكل شركة، صلاحيات دقيقة، وحوكمة كاملة لـ ليوان AI.';
+
+const summaryRows = await getSummaryMatrix();
+const faqItems = await getFaq();
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqItems.map((item) => ({
+		'@type': 'Question',
+		name: item.q,
+		acceptedAnswer: { '@type': 'Answer', text: item.a },
+	})),
+};
 ---
 
-<Base locale="ar" title={title} path="/security/">
-	<PageHero title="بيانات شركتك لشركتك وحدها" lead="نبني منصة ليوان على أن تبقى بياناتك عندك، ويراها من تسمح له فقط." />
+<Base locale="ar" title={title} description={description} path="/security/">
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+	<PageHero
+		title="بيانات شركتك لشركتك وحدها"
+		lead="عزل كامل، صلاحيات دقيقة، وحوكمة شفافة تمنح فريق التقنية والإدارة ثقة فورية."
+	/>
+
 	<Section>
 		<Pillars />
 	</Section>
-	<Section tone="sunken" eyebrow="التفاصيل" title="كيف نحمي بياناتك">
+
+	<Section
+		id="it-summary"
+		tone="sunken"
+		eyebrow="ملخص مراجعة مدير التقنية"
+		title="نظرة سريعة على الضوابط المفعّلة"
+		lead="بطاقة مراجعة فورية لأهم معايير الأمان والامتثال في منصة ليوان."
+	>
+		<div class="matrix" data-reveal>
+			<div class="matrix-bar">
+				<span class="matrix-bar-title">
+					<Icon name="shield-check" size={18} />
+					مصفوفة الضوابط التقنية
+				</span>
+				<span class="matrix-count">{summaryRows.length} مجالات موثّقة</span>
+			</div>
+			<dl class="matrix-grid">
+				{
+					summaryRows.map((row) => (
+						<div class="matrix-item">
+							<dt class="matrix-head">
+								<span class="matrix-domain">
+									<span class="matrix-ico" aria-hidden="true">
+										<Icon name={row.icon} size={18} />
+									</span>
+									<span>{row.domain}</span>
+								</span>
+								<span class:list={['matrix-status', `tone-${row.tone}`]}>
+									<Icon name="check" size={13} strokeWidth={2.8} />
+									{row.status}
+								</span>
+							</dt>
+							<dd class="matrix-desc">{row.mechanism}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</Section>
+
+	<Section
+		eyebrow="البنية والحوكمة"
+		title="تفاصيل الحماية والضوابط"
+		lead="الآليات المدمجة داخل المنصة لحماية بياناتك وعملياتك."
+	>
 		<TopicList />
 	</Section>
-	<Section eyebrow="أسئلة شائعة" title="أسئلة عن بياناتك" align="center">
-		<FaqList items={faq} group="security-faq" />
+
+	<Section
+		id="legal-docs"
+		tone="sunken"
+		eyebrow="الوثائق القانونية والامتثال"
+		title="الوثائق القانونية"
+		lead="شروط الخدمة والخصوصية ومعالجة البيانات والاسترداد في مكان واحد. هذه مسودات قيد الاستكمال، وقد تتغير قبل النشر."
+	>
+		<ul class="legal-grid">
+			{
+				legalDocs.map((doc, i) => (
+					<li data-reveal style={`--i: ${i}`}>
+						<a class="legal-card lift" href={localePath('ar', doc.route)}>
+							<span class="legal-ico"><Icon name={doc.icon} size={20} /></span>
+							<h3>{t('ar', doc.key)}</h3>
+							<p>{doc.summary}</p>
+							<span class="legal-link">
+								اطّلع على الوثيقة
+								<Icon name="arrow-left" size={16} />
+							</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
 	</Section>
-	<ClosingCta />
+
+	<Section eyebrow="أسئلة تقنية وإدارية" title="أسئلة شائعة حول الأمان" align="center">
+		<FaqList items={faqItems} group="security-faq" />
+		<div class="faq-contact" data-reveal>
+			<span>لدى فريقك استفسار أمني خاص؟</span>
+			<a class="button small secondary" href={localePath('ar', '/contact/')}>تواصل مع المبيعات</a>
+		</div>
+	</Section>
+
+	<ClosingCta
+		title="لدى فريقك متطلبات أمان خاصة؟"
+		line="تواصل مع فريق المبيعات لمراجعة متطلبات الأمان والتفاصيل الخاصة بشركتك."
+		button="تواصل مع المبيعات"
+	/>
 </Base>
+
+<style>
+	.matrix {
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		background: var(--surface);
+		box-shadow: var(--shadow);
+		overflow: hidden;
+	}
+	.matrix-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		padding: var(--space-4) var(--space-6);
+		border-bottom: 1px solid var(--border);
+		background: var(--surface-muted);
+	}
+	.matrix-bar-title {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		color: var(--text);
+		font-size: var(--text-sm);
+		font-weight: 700;
+	}
+	.matrix-count {
+		padding: 0.2rem 0.65rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		color: var(--text-mid);
+		font-size: var(--text-xs);
+		font-weight: 600;
+	}
+	.matrix-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin: 0;
+		background: var(--border);
+		gap: 1px;
+	}
+	.matrix-item {
+		display: grid;
+		align-content: start;
+		gap: var(--space-2);
+		padding: var(--space-6);
+		background: var(--surface);
+	}
+	.matrix-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+	}
+	.matrix-domain {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		color: var(--text);
+		font-size: var(--text-base);
+		font-weight: 700;
+	}
+	.matrix-ico {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 32px;
+		height: 32px;
+		border-radius: var(--radius-sm);
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+	.matrix-status {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.2rem 0.65rem;
+		border-radius: var(--radius-sm);
+		font-size: var(--text-xs);
+		font-weight: 600;
+		line-height: 1.5;
+		white-space: nowrap;
+	}
+	.matrix-status.tone-active {
+		background: var(--success-bg);
+		color: var(--success-text);
+	}
+	.matrix-status.tone-consent {
+		background: var(--info-bg);
+		color: var(--info-text);
+	}
+	.matrix-desc {
+		margin: 0;
+		color: var(--text-mid);
+		font-size: var(--text-sm);
+		line-height: 1.65;
+	}
+	.legal-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--space-6);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.legal-grid li {
+		display: flex;
+	}
+	.legal-card {
+		display: grid;
+		grid-template-rows: auto auto 1fr auto;
+		align-content: start;
+		gap: var(--space-3);
+		width: 100%;
+		padding: var(--space-6);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-card);
+		background: var(--surface);
+		color: var(--text);
+		text-decoration: none;
+		box-shadow: var(--shadow-sm);
+		transition:
+			border-color var(--duration) var(--ease),
+			transform var(--duration) var(--ease),
+			box-shadow var(--duration) var(--ease);
+	}
+	.legal-card:hover {
+		border-color: var(--border-strong);
+	}
+	.legal-ico {
+		display: grid;
+		place-items: center;
+		width: 42px;
+		height: 42px;
+		border-radius: var(--radius);
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+	.legal-card h3 {
+		font-size: var(--text-lg);
+		line-height: 1.35;
+	}
+	.legal-card p {
+		color: var(--text-muted);
+		font-size: var(--text-sm);
+		line-height: 1.65;
+	}
+	.legal-link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin-top: var(--space-2);
+		color: var(--accent);
+		font-size: var(--text-sm);
+		font-weight: 600;
+	}
+	.faq-contact {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-4);
+		margin-top: var(--space-8);
+		color: var(--text-mid);
+		font-size: var(--text-sm);
+		font-weight: 500;
+	}
+	@media (max-width: 1024px) {
+		.legal-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 820px) {
+		.matrix-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.matrix-bar,
+		.matrix-item {
+			padding: var(--space-4);
+		}
+	}
+	@media (max-width: 580px) {
+		.legal-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

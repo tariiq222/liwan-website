@@ -1,9 +1,9 @@
 ---
 slug: chat
-order: 4
+order: 11
 icon: messages-square
 status: available
-plan: free
+group: team
 name:
   ar: "تطبيق المحادثات"
   en: "Team chat"

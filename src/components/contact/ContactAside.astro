@@ -1,29 +1,68 @@
 ---
-// Right column: three reasons to write, and the note for existing customers.
+// Sales & assisted-onboarding engagement options, direct follow-up trust box,
+// and existing-customer helper note.
 import Icon from '../Icon.astro';
 import type { IconName } from '../../brand/icons';
 
-const reasons: { icon: IconName; text: string }[] = [
-	{ icon: 'sparkles', text: 'عرض يناسب شركتك' },
-	{ icon: 'users', text: 'سعر لفريق كبير' },
-	{ icon: 'building', text: 'إعداد مع فريقنا' },
+interface Engagement {
+	icon: IconName;
+	title: string;
+	detail: string;
+}
+
+const engagements: Engagement[] = [
+	{
+		icon: 'sparkles',
+		title: 'عرض يناسب طبيعة شركتك',
+		detail: 'جلسة عملية نستعرض فيها التطبيقات الأنسب لفريقك ومسارات عملك.',
+	},
+	{
+		icon: 'users',
+		title: 'تحديد التطبيقات والمستخدمين والسعر',
+		detail: 'نتفق معك على التطبيقات المناسبة وعدد المستخدمين والمساحة والسعر الملائم لشركتك.',
+	},
+	{
+		icon: 'building',
+		title: 'إعداد كامل مع فريقنا',
+		detail: 'تجهيز المنصة ومسارات العمل مع فريقك خلال شهر عبر اجتماعات أو زيارات لمقرّك.',
+	},
 ];
 ---
 
 <aside class="aside">
-	<h2 data-reveal>تكلّم معنا</h2>
-	<p class="promise" data-reveal style="--i: 1">نتواصل معك بأنفسنا.</p>
-	<ul class="reasons">
+	<header class="aside-head" data-reveal>
+		<span class="eyebrow">كيف نساعد شركتك؟</span>
+		<h2>اختر ما يناسب فريقك واكتب لنا</h2>
+	</header>
+
+	<ul class="engagements">
 		{
-			reasons.map((r, i) => (
-				<li data-reveal style={`--i: ${i + 1}`}>
-					<span class="ico"><Icon name={r.icon} size={20} /></span>
-					{r.text}
+			engagements.map((item, i) => (
+				<li class="eng-card" data-reveal style={`--i: ${i + 1}`}>
+					<span class="ico"><Icon name={item.icon} size={20} /></span>
+					<div class="eng-body">
+						<h3>{item.title}</h3>
+						<p>{item.detail}</p>
+					</div>
 				</li>
 			))
 		}
 	</ul>
-	<p class="note" data-reveal>عميل حالي؟ اسأل ليوان AI داخل المنصة أولًا.</p>
+
+	<div class="trust-box" data-reveal style="--i: 2">
+		<div class="trust-head">
+			<span class="trust-ico"><Icon name="shield-check" size={18} /></span>
+			<h3>كيف نتابع رسالتك؟</h3>
+		</div>
+		<p>
+			يرد عليك عضو من فريقنا مباشرة على بريد شركتك أو جوالك — بلا نماذج آلية، وتصل رسالتك مباشرة إلى فريق منصة ليوان.
+		</p>
+	</div>
+
+	<p class="note" data-reveal style="--i: 3">
+		<Icon name="circle-help" size={18} />
+		<span>عميل حالي؟ يمكنك سؤال ليوان AI داخل المنصة أولًا للحصول على إجابة فورية.</span>
+	</p>
 </aside>
 
 <style>
@@ -32,25 +71,30 @@ const reasons: { icon: IconName; text: string }[] = [
 		align-content: start;
 		gap: var(--space-4);
 	}
-	h2 {
-		font-size: var(--text-3xl);
+	.aside-head {
+		display: grid;
+		gap: var(--space-2);
 	}
-	.promise {
-		color: var(--text-muted);
-		font-size: var(--text-lg);
+	.aside-head h2 {
+		font-size: var(--text-2xl);
+		line-height: 1.25;
 	}
-	.reasons {
+	.engagements {
 		display: grid;
 		gap: var(--space-3);
-		margin: var(--space-2) 0 0;
+		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	.reasons li {
+	.eng-card {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--space-3);
-		font-weight: 600;
+		padding: var(--space-4);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-card);
+		background: var(--surface);
+		box-shadow: var(--shadow-sm);
 	}
 	.ico {
 		display: grid;
@@ -58,16 +102,77 @@ const reasons: { icon: IconName; text: string }[] = [
 		place-items: center;
 		width: 40px;
 		height: 40px;
-		border-radius: 50%;
+		border-radius: var(--radius);
 		background: var(--accent-soft);
 		color: var(--accent);
 	}
-	.note {
-		margin-top: var(--space-4);
+	.eng-body {
+		display: grid;
+		gap: var(--space-1);
+		min-width: 0;
+	}
+	.eng-body h3 {
+		font-size: var(--text-base);
+		line-height: 1.4;
+	}
+	.eng-body p {
+		color: var(--text-muted);
+		font-size: var(--text-sm);
+		line-height: 1.65;
+	}
+	.trust-box {
+		display: grid;
+		gap: var(--space-2);
 		padding: var(--space-4) var(--space-6);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-card);
+		background: var(--surface-muted);
+	}
+	.trust-head {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+	}
+	.trust-ico {
+		display: grid;
+		flex-shrink: 0;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		color: var(--accent);
+		box-shadow: var(--shadow-sm);
+	}
+	.trust-box h3 {
+		font-size: var(--text-sm);
+		font-weight: 700;
+	}
+	.trust-box p {
+		color: var(--text-mid);
+		font-size: var(--text-sm);
+		line-height: 1.65;
+	}
+	.note {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+		padding: var(--space-4);
+		border: 1px solid var(--border);
 		border-radius: var(--radius);
 		background: var(--surface-muted);
-		border: 1px solid var(--border);
+		color: var(--text-mid);
 		font-size: var(--text-sm);
+		line-height: 1.65;
+	}
+	.note :global(svg) {
+		flex-shrink: 0;
+		margin-top: 0.2rem;
+		color: var(--accent);
+	}
+	@media (max-width: 560px) {
+		.trust-box {
+			padding: var(--space-4);
+		}
 	}
 </style>

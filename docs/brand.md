@@ -23,7 +23,7 @@ lavender, sand backgrounds or gradients, this guide wins.
   `--text-mid`, `--text-muted`, `--border`, the status tokens, `--font-display` and the radius
   tokens `--radius-sm` (8), `--radius` (12), `--radius-card` (18), `--radius-lg` (24).
 - `src/lib/app-color.ts` gives an application's tile, text-on-tile and button colours from its
-  `slug` and `plan`. Use it for every application icon, dot and button.
+  `slug` and `group`. Use it for every application icon, dot and button.
 - `/brand-kit/` (not linked, noindex) shows all of this.
 
 ## Mark and pattern
@@ -120,7 +120,7 @@ These come from `.mocks/home-v4.html` and apply to the site only, not the produc
   white patches:
   `linear-gradient(180deg, #d4e9fb 0%, #e2f0fc 35%, #eff7fe 68%, #f8fbff 88%, #fff 100%)`.
   The headline and buttons on it stay ink. The same sky (`--hero-sky`) sits behind the top of the
-  application pages and the pricing page.
+  application pages.
 - **Buttons.** The primary button is solid ink with white text. The secondary button is white
   with a 1.5px ink border. Buttons are 52px tall, or 38px in the small size.
 - **Application icon strip.** Each tile uses its application colour from the table above. The
@@ -138,15 +138,10 @@ These come from `.mocks/home-v4.html` and apply to the site only, not the produc
 
 ## Currency
 
-Prices show the new Saudi riyal sign (SAMA, 2025; Unicode U+20C1), never «ر.س.» or «SAR».
-
-- The sign is SAMA's official symbol, copied unchanged to `public/brand/currency/sar.svg`
-  (source in `public/brand/currency/SOURCE.md`).
-- Fonts rarely carry U+20C1 yet, so the site loads `public/fonts/saudi-riyal.woff2`, a one-glyph
-  font built from that SVG, first in every font stack for that code point only.
-- Format every amount with `moneyFormatter` or `formatMoney` (`src/lib/numbers.ts`,
-  `src/lib/pricing.ts`). In Arabic the sign follows the number («99 ⃁», shown left of the number);
-  in English it comes first.
+The site shows no prices. Sales are led by contact or demo (owner decision 2026-12-19), so no
+page carries an amount or a currency sign. If an amount ever returns, it uses the new Saudi
+riyal sign (SAMA, 2025; Unicode U+20C1), never «ر.س.» or «SAR», and that change needs its own
+decision.
 
 ## Language and naming
 

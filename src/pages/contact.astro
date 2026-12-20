@@ -1,16 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import PageHero from '../components/pricing/PageHero.astro';
+import PageHero from '../components/PageHero.astro';
 import ContactAside from '../components/contact/ContactAside.astro';
 import ContactForm from '../components/contact/ContactForm.astro';
 import { t } from '../i18n';
 
 const title = t('ar', 'page.contact');
+const description =
+	'تواصل مع فريق المبيعات في منصة ليوان لتحديد التطبيقات وعدد المستخدمين والمساحة والسعر المناسب لشركتك، أو لطلب عرض وإعداد مع فريقنا.';
 ---
 
-<Base locale="ar" title={title} path="/contact/">
-	<PageHero title="تواصل معنا" />
+<Base locale="ar" title={title} description={description} path="/contact/">
+	<PageHero
+		title="تواصل مع فريق المبيعات"
+		lead="أخبرنا عن طبيعة عمل شركتك وعدد المستخدمين والتطبيقات التي تحتاجها، وسيتواصل معك فريق منصة ليوان مباشرة."
+	/>
 	<Section>
 		<div class="cols">
 			<ContactAside />
@@ -22,11 +27,11 @@ const title = t('ar', 'page.contact');
 <style>
 	.cols {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-		gap: var(--space-12);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+		gap: clamp(var(--space-8), 4vw, var(--space-12));
 		align-items: start;
 	}
-	@media (max-width: 900px) {
+	@media (max-width: 940px) {
 		.cols {
 			grid-template-columns: minmax(0, 1fr);
 			gap: var(--space-8);

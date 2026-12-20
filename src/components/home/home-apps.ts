@@ -1,130 +1,154 @@
-// Home page copy for the application cards rail, the laptop screen and the glass app grid.
-// Application names, icons, plans and statuses come from src/content/apps; this file only holds
-// the short card copy and the illustrative screen rows (sample data, not customer data).
-//
-// Tints: the home rail and the glass app grid give every application its own tint (owner,
-// 2026-11-08, docs/brand.md "Website-specific choices"). crm and inbox keep their paid colours.
-// Everywhere else free applications are ink; use src/lib/app-color.ts there.
+// Home page copy for the application cards rail.
+// Application names, icons, plans, colours and statuses come from src/content/apps and
+// src/lib/app-color.ts; this file only holds the category definitions, display order,
+// target persona label, verified concise description and screenshot alt text.
 
-export type Category = 'all' | 'sales' | 'team';
-
-export type ShotLine =
-	| { kind: 'row'; dot: string; text: string; tag?: string; done?: boolean; app?: string }
-	| { kind: 'bubble'; text: string; me?: boolean }
-	| { kind: 'kpi'; items: { value: string; label: string }[] };
+export type Category = 'all' | 'sales' | 'business' | 'team' | 'ai';
 
 export interface HomeApp {
-	tag: string;
+	persona: string;
 	desc: string;
 	cats: Category[];
-	shot: ShotLine[];
+	screenAlt: string;
 }
 
-export const HOME_TINT: Record<string, string> = {
-	crm: '#5b8def',
-	inbox: '#2ad67a',
-	tasks: '#ff8a3d',
-	meetings: '#0bb4c4',
-	documents: '#f5b82e',
-	chat: '#ff4fa3',
-	operations: '#9b5cf6',
-	ai: '#7c3aed',
-};
-
-// Liwan AI's glass tile and dark card run from its violet to this pink.
-export const HOME_AI_END = '#ec4899';
-
-export const CATEGORIES: { key: Category; label: string }[] = [
-	{ key: 'all', label: 'الأساسيات' },
-	{ key: 'sales', label: 'المبيعات والعملاء' },
-	{ key: 'team', label: 'الفريق والتشغيل' },
+export const CATEGORIES: { key: Category; label: string; tone: string }[] = [
+	{ key: 'all', label: 'الكل', tone: 'var(--accent)' },
+	{ key: 'sales', label: 'المبيعات والعملاء', tone: 'var(--app-crm)' },
+	{ key: 'business', label: 'إدارة الشركة', tone: 'var(--app-finance)' },
+	{ key: 'team', label: 'تطبيقات الفريق', tone: 'var(--app-inbox-action)' },
+	{ key: 'ai', label: 'ليوان AI', tone: 'var(--info)' },
 ];
 
-// Display order on the home page (Liwan AI leads the rail).
-export const HOME_ORDER = ['ai', 'crm', 'inbox', 'tasks', 'meetings', 'documents', 'chat', 'operations'];
+// Display order showcases the specialized apps, then Liwan AI, then the daily team apps.
+export const HOME_ORDER = [
+	'crm',
+	'inbox',
+	'projects',
+	'hr',
+	'finance',
+	'sales',
+	'appointments',
+	'helpdesk',
+	'telephony',
+	'ai',
+	'tasks',
+	'meetings',
+	'documents',
+	'chat',
+	'operations',
+];
 
 export const HOME_APPS: Record<string, HomeApp> = {
-	ai: {
-		tag: 'يجاوبك من بيانات شركتك',
-		desc: 'مساعد بالعربي يقرأ عملاءك ومهامك واجتماعاتك، ويرد عليك ويقترح، ولا يغيّر شيئًا إلا بموافقتك.',
-		cats: ['all'],
-		shot: [
-			{ kind: 'bubble', me: true, text: 'وش وضع صفقات هذا الأسبوع؟' },
-			{ kind: 'bubble', text: 'عندك 6 صفقات تحتاج متابعة، أهمها شركة الندى (عرض سعر منذ 3 أيام).' },
-			// `app`: the row ends with that application's name from src/content/apps.
-			{ kind: 'row', dot: 'crm', text: 'المصدر:', app: 'crm', tag: 'الآن' },
-		],
-	},
 	crm: {
-		tag: 'لا تضيع صفقة بعد اليوم',
-		desc: 'كل فرصة بمرحلتها ومسؤولها، أمام عينك. من أول رسالة إلى إغلاق الصفقة.',
+		persona: 'لفريق المبيعات',
+		desc: 'فرص البيع بمراحلها وسجل المكالمات وضوابط الخصم.',
 		cats: ['all', 'sales'],
-		shot: [
-			{ kind: 'kpi', items: [{ value: '24', label: 'فرصة مفتوحة' }, { value: '6', label: 'تحتاج متابعة' }] },
-			{ kind: 'row', dot: 'inbox', text: 'شركة الندى · عرض سعر', tag: 'سارة' },
-			{ kind: 'row', dot: 'documents', text: 'مؤسسة البيان · تفاوض', tag: 'محمد' },
-			{ kind: 'row', dot: 'crm', text: 'متجر وردة · أول تواصل', tag: 'نورة' },
-		],
+		screenAlt: 'لوحة الفرص والمراحل في تطبيق إدارة العملاء ضمن منصة ليوان',
 	},
 	inbox: {
-		tag: 'كل القنوات في صندوق واحد',
-		desc: 'واتساب وتيك توك في مكان واحد، وفريقك يرد من صندوق مشترك بلا تكرار ولا ضياع.',
+		persona: 'لخدمة العملاء والمبيعات',
+		desc: 'صندوق مشترك لواتساب وتيك توك بربط رسمي معتمد.',
 		cats: ['all', 'sales'],
-		shot: [
-			{ kind: 'bubble', text: 'السلام عليكم، أبي عرض سعر لـ 50 وحدة' },
-			{ kind: 'bubble', me: true, text: 'وعليكم السلام نورة، أبشري. أرسل لك العرض خلال ساعة ✓' },
-			{ kind: 'row', dot: 'inbox', text: 'واتساب · قبل دقيقة', tag: 'مسند لسارة' },
-		],
+		screenAlt: 'صندوق رسائل العملاء المشترك في منصة ليوان يعرض محادثة واتساب وملاحظة داخلية للفريق',
+	},
+	projects: {
+		persona: 'لإدارة المشاريع وPMO',
+		desc: 'مشاريعك ومهامها والمخاطر وطلبات التغيير وخطوط الأساس.',
+		cats: ['all', 'business'],
+		screenAlt: 'لوحة المشاريع والمهام والمخاطر وطلبات التغيير في تطبيق المشاريع ضمن منصة ليوان',
+	},
+	hr: {
+		persona: 'للموارد البشرية والموظفين',
+		desc: 'التوظيف، الورديات، الإجازات، العهد، التأمين ومسيّرات الرواتب.',
+		cats: ['all', 'business'],
+		screenAlt: 'لوحة شؤون الموظفين والإجازات ومسيّرات الرواتب في تطبيق الموارد البشرية ضمن منصة ليوان',
+	},
+	finance: {
+		persona: 'للمالية والمحاسبة',
+		desc: 'الفواتير والمشتريات والبنوك والشيكات والميزانيات والتقارير المالية.',
+		cats: ['all', 'business'],
+		screenAlt: 'فواتير المبيعات وحالات الدفع والترحيل في تطبيق المالية ضمن منصة ليوان',
+	},
+	sales: {
+		persona: 'لفريق المبيعات',
+		desc: 'عروض أسعار بروابط دفع وأوامر بيع وتقارير مندوبين.',
+		cats: ['all', 'sales'],
+		screenAlt: 'شاشة عروض الأسعار وأوامر البيع في تطبيق المبيعات ضمن منصة ليوان',
+	},
+	appointments: {
+		persona: 'للحجوزات والمواعيد',
+		desc: 'صفحة حجز للعملاء وتقويم الموارد ومتابعة الحضور.',
+		cats: ['all', 'sales'],
+		screenAlt: 'تقويم الحجوزات والموارد وصفحة حجز العملاء في تطبيق المواعيد ضمن منصة ليوان',
+	},
+	helpdesk: {
+		persona: 'للدعم الفني وخدمة العملاء',
+		desc: 'تذاكر الدعم وبوابة العميل ومواعيد الاستجابة وتقارير الفريق.',
+		cats: ['all', 'sales'],
+		screenAlt: 'قائمة التذاكر المفتوحة مع المرحلة والأولوية والمسند إليه في تطبيق الدعم الفني ضمن منصة ليوان',
+	},
+	telephony: {
+		persona: 'لمراكز الاتصال والمبيعات',
+		desc: 'الخطوط والتحويلات والرد الآلي IVR وطوابير الانتظار والتسجيل.',
+		cats: ['all', 'sales'],
+		screenAlt: 'سجل المكالمات الواردة والصادرة مع الموظف ومدة الانتظار في تطبيق الاتصالات ضمن منصة ليوان',
+	},
+	ai: {
+		persona: 'لكل موظف بصلاحياته',
+		desc: 'يجيب من تطبيقاتك بالعربية ويضبط إعداداتك بموافقتك.',
+		cats: ['all', 'ai'],
+		screenAlt: 'واجهة محادثة ليوان AI داخل منصة ليوان تعرض إجابة عن المهام القريبة مع مصادرها من تطبيقات المنصة',
 	},
 	tasks: {
-		tag: 'لكل مهمة مسؤول',
-		desc: 'وزّع العمل على فريقك وتابعه حتى يكتمل. المهام تجي من الرسائل والاجتماعات تلقائيًا.',
+		persona: 'لكل موظف وفريق',
+		desc: 'وزّع المهام بمسؤول وموعد وتابع يومك من «أعمالي».',
 		cats: ['all', 'team'],
-		shot: [
-			{ kind: 'row', dot: 'inbox', text: 'إرسال عرض الندى', tag: 'تم', done: true },
-			{ kind: 'row', dot: 'documents', text: 'متابعة مؤسسة البيان', tag: 'اليوم 3 م' },
-			{ kind: 'row', dot: 'crm', text: 'تجهيز عقد وردة', tag: 'الخميس' },
-			{ kind: 'row', dot: 'operations', text: 'مراجعة فاتورة أبريل', tag: 'الأسبوع القادم' },
-		],
+		screenAlt: 'شاشة المهام في منصة ليوان تعرض قائمة المهام ومواعيدها وحالاتها والمسؤولين عنها',
 	},
 	meetings: {
-		tag: 'اجتماعات تنتهي بقرارات',
-		desc: 'جدولة ومحاضر وتوصيات، لكل توصية مسؤول وموعد، وتتحول لمهمة بضغطة.',
+		persona: 'للفرق والإدارات',
+		desc: 'جدولة بلا تعارض ومحاضر PDF وتوصيات بمسؤول وموعد.',
 		cats: ['all', 'team'],
-		shot: [
-			{ kind: 'kpi', items: [{ value: 'الخميس', label: '11:00 ص · 45 د' }, { value: '5', label: 'حاضرون' }] },
-			{ kind: 'row', dot: 'meetings', text: 'مراجعة خطة الربع', tag: 'محضر جاهز' },
-			{ kind: 'row', dot: 'tasks', text: 'توصية: تحديث قائمة الأسعار', tag: 'محمد · الأحد' },
-		],
+		screenAlt: 'قائمة الاجتماعات القادمة والمنتهية وحالاتها في تطبيق الاجتماعات ضمن منصة ليوان',
 	},
 	documents: {
-		tag: 'ملفات شركتك مرتبة',
-		desc: 'مستندات بإصدارات وصلاحيات وتاريخ انتهاء، وكل موظف يرى ما يخصه فقط.',
+		persona: 'لحفظ ملفات الشركة',
+		desc: 'عقود ورخص بإصدارات متعاقبة وصلاحيات وتواريخ انتهاء.',
 		cats: ['all', 'team'],
-		shot: [
-			{ kind: 'row', dot: 'operations', text: 'عقد شركة الندى.pdf', tag: 'الإصدار 3' },
-			{ kind: 'row', dot: 'crm', text: 'السجل التجاري', tag: 'ينتهي بعد 40 يومًا' },
-			{ kind: 'row', dot: 'documents', text: 'قائمة الأسعار 2026', tag: 'المبيعات فقط' },
-		],
+		screenAlt: 'واجهة تطبيق المستندات في منصة ليوان تعرض مكتبة مستندات الشركة ونطاق الوصول وتواريخ الانتهاء',
 	},
 	chat: {
-		tag: 'فريقك في مكان واحد',
-		desc: 'محادثات فردية ومجموعات وقنوات، داخل النظام نفسه، بجانب العملاء والمهام.',
+		persona: 'لتواصل الفريق الداخلي',
+		desc: 'محادثات وقنوات ومرفقات فريقك داخل النظام نفسه.',
 		cats: ['all', 'team'],
-		shot: [
-			{ kind: 'bubble', text: 'سارة: عرض الندى جاهز، أحد يراجعه؟' },
-			{ kind: 'bubble', me: true, text: 'محمد: راجعته، تمام. أرسليه' },
-			{ kind: 'row', dot: 'chat', text: '#المبيعات · 3 أعضاء', tag: 'الآن' },
-		],
+		screenAlt: 'واجهة تطبيق المحادثات في منصة ليوان تعرض قائمة المحادثات والقنوات ومحادثة مجموعة مشروع',
 	},
 	operations: {
-		tag: 'موافقات بلا ملاحقة',
-		desc: 'طلبات وموافقات بمسارات ومراحل ومراجعين، وسجل كامل لكل خطوة.',
+		persona: 'للطلبات والموافقات',
+		desc: 'مسارات اعتماد حتى 20 مرحلة بسجل تدقيق كامل.',
 		cats: ['all', 'team'],
-		shot: [
-			{ kind: 'row', dot: 'inbox', text: 'طلب إجازة · محمد', tag: 'معتمد' },
-			{ kind: 'row', dot: 'documents', text: 'طلب شراء · 3 لابتوبات', tag: 'عند المدير المالي' },
-			{ kind: 'row', dot: 'crm', text: 'طلب سلفة · نورة', tag: 'قيد المراجعة' },
-		],
+		screenAlt: 'شاشة طلب في تطبيق العمليات داخل منصة ليوان تعرض تفاصيل الطلب ومراحل الموافقة وسجل الطلب',
 	},
 };
+
+// Compatibility exports using strictly product tokens from src/styles/tokens.css (zero hardcoded hexes).
+export const HOME_TINT: Record<string, string> = {
+	crm: 'var(--app-crm)',
+	inbox: 'var(--app-inbox)',
+	projects: 'var(--app-projects)',
+	hr: 'var(--app-hr)',
+	finance: 'var(--app-finance)',
+	sales: 'var(--app-sales)',
+	appointments: 'var(--app-appointments)',
+	helpdesk: 'var(--app-helpdesk)',
+	telephony: 'var(--app-telephony)',
+	tasks: 'var(--ink)',
+	meetings: 'var(--ink)',
+	documents: 'var(--ink)',
+	chat: 'var(--ink)',
+	operations: 'var(--ink)',
+	ai: 'var(--info)',
+};
+
+export const HOME_AI_END = 'var(--app-crm)';

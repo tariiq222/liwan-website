@@ -2,8 +2,8 @@
 page: dpa
 locale: en
 title: Data Processing Agreement
-version: 0.1-draft
-updated: 2026-11-08
+version: 0.2-draft
+updated: 2026-12-20
 status: draft
 summary:
   - You are the controller of your customers' data, and we process it for you and on your instructions only.
@@ -11,7 +11,7 @@ summary:
   - On request we return your data in a common format and then delete it.
 ---
 
-This agreement governs the processing of personal data that your company enters into LiwanOS. It is part of the [Terms and Conditions](/en/terms/) and applies to every customer using the platform. The parties are the customer ("controller") and {{LEGAL_ENTITY_NAME}} ("processor" or "LiwanOS"), commercial registration no. {{COMMERCIAL_REGISTRATION_NUMBER}}, registered address: {{REGISTERED_ADDRESS}}.
+This agreement governs the processing of personal data that your company enters into LiwanOS. It is part of the [Terms and Conditions](/en/terms/) and applies to every customer using the platform. The parties are the customer ("controller") and LiwanOS ("processor").
 
 ## Subject and duration
 
@@ -41,7 +41,7 @@ We apply reasonable technical and organizational measures to protect the data. I
 - a separate database for each company;
 - access permissions to our systems limited to what the work needs;
 - confidentiality commitments from staff;
-- {{SECURITY_ANNEX_DETAILS: the details of the security annex approved by the product team}}.
+- <mark class="legal-gap">To be completed before publication: the security annex details</mark>.
 
 ## Hosting and transfers
 
@@ -53,8 +53,8 @@ We use a hosting provider, and an AI model provider when Liwan AI is turned on w
 
 | Sub-processor | Purpose | Location |
 | --- | --- | --- |
-| {{HOSTING_PROVIDER_NAME}} | Hosting the platform and databases | {{HOSTING_LOCATION}} |
-| {{AI_MODEL_PROVIDER_NAME}} | Processing Liwan AI requests with the customer's consent | {{AI_PROVIDER_LOCATION}} |
+| <mark class="legal-gap">To be completed before publication: the hosting provider's name</mark> | Hosting the platform and databases | <mark class="legal-gap">To be completed before publication: the hosting location</mark> |
+| <mark class="legal-gap">To be completed before publication: the AI model provider's name</mark> | Processing Liwan AI requests with the customer's consent | <mark class="legal-gap">To be completed before publication: the AI provider's location</mark> |
 
 Payment gateways and channels the customer connects itself, such as Meta and TikTok, are the customer's own direct relationships and are not our sub-processors. What the customer's own customers pay the customer moves directly between the customer and its gateway and does not pass through LiwanOS. The customer's subscription fees to the platform are paid to us.
 
@@ -64,7 +64,7 @@ If a data subject sends us a request about the customer's data, we refer it to t
 
 ## Breach notification
 
-If we learn of a breach affecting the customer's data, we notify the customer within {{BREACH_NOTICE_PERIOD}} of becoming aware, and tell it what we know about its nature, the data involved and what we are doing about it.
+If we learn of a breach affecting the customer's data, we notify the customer within <mark class="legal-gap">To be completed before publication: the breach notice period</mark> of becoming aware, and tell it what we know about its nature, the data involved and what we are doing about it.
 
 ## Audit
 
@@ -72,11 +72,11 @@ The customer may ask us for reasonable information showing we comply with this a
 
 ## End of the agreement
 
-On request we return the customer's data in a common format, then delete it from our systems after {{RETENTION_PERIOD}}, except what the law requires us to keep. We confirm the deletion to the customer in writing when asked. The customer may ask in writing for faster deletion.
+On request we return the customer's data in a common format, then delete it from our systems after <mark class="legal-gap">To be completed before publication: the data retention period</mark>, except what the law requires us to keep. We confirm the deletion to the customer in writing when asked. The customer may ask in writing for faster deletion.
 
 ## Liability and governing law
 
-The limits of liability in the [Terms and Conditions](/en/terms/) apply to this agreement. It is governed by the laws of the Kingdom of Saudi Arabia, and the competent court is: {{GOVERNING_COURT}}.
+The limits of liability in the [Terms and Conditions](/en/terms/) apply to this agreement. It is governed by the laws of the Kingdom of Saudi Arabia, and the competent court is: <mark class="legal-gap">To be completed before publication: the competent court</mark>.
 
 ## Contact
 

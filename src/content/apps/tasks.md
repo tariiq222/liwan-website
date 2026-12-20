@@ -1,9 +1,9 @@
 ---
 slug: tasks
-order: 3
+order: 10
 icon: square-check
 status: available
-plan: free
+group: team
 name:
   ar: "تطبيق المهام"
   en: "Tasks"

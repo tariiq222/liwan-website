@@ -1,9 +1,9 @@
 ---
 slug: documents
-order: 6
+order: 13
 icon: file-text
 status: available
-plan: free
+group: team
 name:
   ar: "تطبيق المستندات"
   en: "Documents"
