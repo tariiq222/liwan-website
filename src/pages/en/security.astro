@@ -203,19 +203,19 @@ const legalDocs: { icon: IconName; route: string; key: DictKey; summary: string 
 		icon: 'file-text',
 		route: '/dpa/',
 		key: 'page.dpa',
-		summary: 'Terms governing customer data processing, tenant isolation, hosting scope, and confidentiality.',
+		summary: 'How we process your customers\' data on your behalf, with confidentiality and security obligations.',
 	},
 	{
 		icon: 'book-marked',
 		route: '/terms/',
 		key: 'page.terms',
-		summary: `Subscription terms, acceptable use of ${platform} and its apps, and mutual responsibilities.`,
+		summary: `The general rules for using ${platform}. The contract signed with you is the reference for the details.`,
 	},
 	{
 		icon: 'receipt',
 		route: '/refund/',
 		key: 'page.refund',
-		summary: 'Full refund eligibility on first payment, subscription management, and cancellation rules.',
+		summary: 'How to ask for a refund, which is handled under the contract signed with you.',
 	},
 ];
 
@@ -240,7 +240,7 @@ const faqs = [
 	},
 	{
 		q: 'Where can our legal and IT teams review the DPA and Privacy Policy?',
-		a: 'You can inspect our Privacy Policy, Data Processing Agreement (DPA), Terms of Service, and Refund Policy directly below. For company-specific compliance or technical questionnaires, contact our team directly.',
+		a: 'You can inspect our Privacy Policy, Data Processing Agreement (DPA), Terms and Conditions, and Refund Policy directly below. For company-specific compliance or technical questionnaires, contact our team directly.',
 	},
 ];
 
@@ -369,7 +369,7 @@ const faqSchema = {
 		tone="sunken"
 		eyebrow="Legal & compliance"
 		title="Legal documents"
-		lead="Our service terms, privacy policy, data processing agreement and refund policy in one place. These are drafts under completion and may change before publication."
+		lead="Our terms and conditions, privacy policy, data processing agreement and refund policy in one place. Commercial and operational details are in the contract signed with you."
 	>
 		<ul class="legal-grid">
 			{
