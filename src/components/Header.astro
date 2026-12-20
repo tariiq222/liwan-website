@@ -1,10 +1,12 @@
 ---
-// Site header: brand, main links, language switch, sign-in and the primary call to action.
-// Below 900px the links collapse into a disclosure panel opened by the menu button.
+// Site header: brand, main links (with accessible Apps mega-panel on desktop), language switch,
+// sign-in and primary call to action. Below 900px the links collapse into a disclosure panel.
+import { getCollection } from 'astro:content';
 import Mark from './Mark.astro';
 import Icon from './Icon.astro';
 import { localePath, otherLocale, t, type Locale } from '../i18n';
-import { loginUrl, registerUrl } from '../lib/links';
+import { loginUrl } from '../lib/links';
+import { appColorStyle } from '../lib/app-color';
 
 interface Props {
 	locale: Locale;
@@ -13,12 +15,26 @@ interface Props {
 
 const { locale, path } = Astro.props;
 const other = otherLocale(locale);
+const isAr = locale === 'ar';
+
+const appsHref = localePath(locale, '/apps');
 const links = [
-	{ href: localePath(locale, '/apps'), label: t(locale, 'nav.apps') },
-	{ href: localePath(locale, '/pricing'), label: t(locale, 'nav.pricing') },
-	{ href: localePath(locale, '/security'), label: t(locale, 'nav.security') },
+	{ href: appsHref, label: t(locale, 'nav.apps'), isApps: true },
+	{ href: localePath(locale, '/security'), label: t(locale, 'nav.security'), isApps: false },
 ];
 const current = localePath(locale, path);
+const contactHref = localePath(locale, '/contact');
+
+const allApps = (await getCollection('apps', ({ data }) => data.status !== 'hidden'))
+	.map((e) => e.data)
+	.sort((a, b) => a.order - b.order);
+
+const aiApp = allApps.find((a) => a.slug === 'ai');
+const listedApps = allApps.filter((a) => a.slug !== 'ai');
+
+const allAppsLabel = isAr ? 'استعرض جميع التطبيقات' : 'Explore all apps';
+const appsMenuAria = isAr ? 'قائمة التطبيقات' : 'Apps menu';
+const dirArrow = isAr ? 'arrow-left' : 'arrow-right';
 ---
 
 <header class="site-header" data-header>
@@ -29,7 +45,72 @@ const current = localePath(locale, path);
 		</a>
 
 		<nav class="links" aria-label={t(locale, 'nav.main')}>
-			{links.map((l) => <a href={l.href} aria-current={current.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>)}
+			{
+				links.map((l) =>
+					l.isApps ? (
+						<div class="nav-dropdown" data-apps-dropdown>
+							<div class:list={['dropdown-trigger', { 'is-active': current.startsWith(l.href) }]}>
+								<a
+									class="nav-link dropdown-link"
+									href={l.href}
+									aria-current={current.startsWith(l.href) ? 'page' : undefined}
+								>
+									{l.label}
+								</a>
+								<button
+									type="button"
+									class="dropdown-toggle"
+									aria-expanded="false"
+									aria-controls="apps-mega-panel"
+									aria-label={appsMenuAria}
+									data-apps-toggle
+								>
+									<Icon name="chevron-down" size={14} />
+								</button>
+							</div>
+
+							<div class="mega-panel" id="apps-mega-panel" role="region" aria-label={appsMenuAria} data-apps-panel>
+								<ul class="mega-list">
+									{listedApps.map((app) => (
+										<li>
+											<a class="mega-item" href={localePath(locale, `/apps/${app.slug}`)} style={appColorStyle(app)}>
+												<span class="mega-tile" aria-hidden="true">
+													<Icon name={app.icon} size={14} />
+												</span>
+												<span class="mega-name">{app.name[locale]}</span>
+											</a>
+										</li>
+									))}
+								</ul>
+
+								{aiApp && (
+									<div class="mega-ai-wrap">
+										<a
+											class="mega-item mega-ai"
+											href={localePath(locale, `/apps/${aiApp.slug}`)}
+											style={appColorStyle(aiApp)}
+										>
+											<span class="mega-tile" aria-hidden="true">
+												<Icon name={aiApp.icon} size={14} />
+											</span>
+											<span class="mega-name">{aiApp.name[locale]}</span>
+										</a>
+									</div>
+								)}
+
+								<a class="mega-all" href={appsHref}>
+									<span>{allAppsLabel}</span>
+									<Icon name={dirArrow} size={15} />
+								</a>
+							</div>
+						</div>
+					) : (
+						<a class="nav-link" href={l.href} aria-current={current.startsWith(l.href) ? 'page' : undefined}>
+							{l.label}
+						</a>
+					),
+				)
+			}
 		</nav>
 
 		<div class="actions">
@@ -38,7 +119,7 @@ const current = localePath(locale, path);
 				{t(locale, 'nav.language')}
 			</a>
 			<a class="button small ghost login" href={loginUrl(locale)} data-app-link>{t(locale, 'cta.login')}</a>
-			<a class="button small cta" href={registerUrl(locale)} data-app-link>{t(locale, 'cta.start')}</a>
+			<a class="button small cta" href={contactHref}>{t(locale, 'cta.start')}</a>
 			<button
 				class="menu-button"
 				type="button"
@@ -60,7 +141,7 @@ const current = localePath(locale, path);
 			{links.map((l) => <a href={l.href}>{l.label}</a>)}
 			<a href={loginUrl(locale)} data-app-link>{t(locale, 'cta.login')}</a>
 			<a href={localePath(other, path)} hreflang={other} lang={other}>{t(locale, 'nav.language')}</a>
-			<a class="button large" href={registerUrl(locale)} data-app-link>{t(locale, 'cta.start')}</a>
+			<a class="button large" href={contactHref}>{t(locale, 'cta.start')}</a>
 		</nav>
 	</div>
 </header>
@@ -69,6 +150,8 @@ const current = localePath(locale, path);
 	const header = document.querySelector<HTMLElement>('[data-header]');
 	const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
 	const panel = document.querySelector<HTMLElement>('[data-menu-panel]');
+	const appsDropdown = document.querySelector<HTMLElement>('[data-apps-dropdown]');
+	const appsToggle = document.querySelector<HTMLButtonElement>('[data-apps-toggle]');
 
 	function setOpen(open: boolean): void {
 		if (!button || !panel) return;
@@ -78,15 +161,53 @@ const current = localePath(locale, path);
 		header?.classList.toggle('is-open', open);
 	}
 
+	function setAppsOpen(open: boolean): void {
+		if (!appsDropdown || !appsToggle) return;
+		appsDropdown.dataset.open = open ? 'true' : 'false';
+		appsToggle.setAttribute('aria-expanded', String(open));
+	}
+
 	button?.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+
+	appsToggle?.addEventListener('click', (event) => {
+		event.stopPropagation();
+		const isOpen = appsDropdown?.dataset.open === 'true';
+		setAppsOpen(!isOpen);
+	});
+
+	appsDropdown?.addEventListener('pointerenter', (event) => {
+		if (event.pointerType === 'mouse') setAppsOpen(true);
+	});
+	appsDropdown?.addEventListener('pointerleave', (event) => {
+		if (event.pointerType === 'mouse') setAppsOpen(false);
+	});
+	appsDropdown?.addEventListener('focusout', (event) => {
+		const next = event.relatedTarget as Node | null;
+		if (next && appsDropdown.contains(next)) return;
+		setAppsOpen(false);
+	});
+
+	document.addEventListener('click', (event) => {
+		if (appsDropdown?.dataset.open === 'true' && !appsDropdown.contains(event.target as Node)) {
+			setAppsOpen(false);
+		}
+	});
+
 	document.addEventListener('keydown', (event) => {
-		if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
+		if (event.key !== 'Escape') return;
+		if (appsDropdown?.dataset.open === 'true' || appsDropdown?.matches(':focus-within')) {
+			setAppsOpen(false);
+			appsToggle?.focus();
+		}
+		if (button?.getAttribute('aria-expanded') === 'true') {
 			setOpen(false);
 			button.focus();
 		}
 	});
+
 	window.matchMedia('(min-width: 900px)').addEventListener('change', (event) => {
 		if (event.matches) setOpen(false);
+		else setAppsOpen(false);
 	});
 
 	// A hairline appears once the page scrolls under the header.
@@ -124,23 +245,186 @@ const current = localePath(locale, path);
 		font-size: 1.3rem;
 		color: var(--text);
 		text-decoration: none;
+		flex: none;
 	}
 	.links {
 		display: flex;
+		align-items: center;
 		gap: var(--space-1);
 	}
-	.links a {
-		padding: 0.4rem 0.8rem;
+	.nav-link {
+		padding: 0.4rem 0.75rem;
 		border-radius: var(--radius-sm);
 		color: var(--text);
 		text-decoration: none;
+		white-space: nowrap;
 		transition: background var(--duration) var(--ease);
 	}
-	.links a:hover,
-	.links a[aria-current='page'] {
+	.nav-link:hover,
+	.nav-link[aria-current='page'] {
 		background: var(--surface-muted);
 		color: var(--text);
 	}
+
+	/* Apps mega-dropdown */
+	.nav-dropdown {
+		position: relative;
+	}
+	.dropdown-trigger {
+		display: inline-flex;
+		align-items: center;
+		border-radius: var(--radius-sm);
+		transition: background var(--duration) var(--ease);
+	}
+	.dropdown-trigger:hover,
+	.dropdown-trigger.is-active,
+	.nav-dropdown[data-open='true'] .dropdown-trigger {
+		background: var(--surface-muted);
+	}
+	.dropdown-link {
+		padding-inline-end: 0.35rem;
+	}
+	.dropdown-link:hover,
+	.dropdown-link[aria-current='page'] {
+		background: transparent;
+	}
+	.dropdown-toggle {
+		display: inline-grid;
+		place-items: center;
+		width: 28px;
+		height: 32px;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--text-muted);
+		cursor: pointer;
+		transition:
+			color var(--duration) var(--ease),
+			transform var(--duration) var(--ease);
+	}
+	.dropdown-toggle:hover,
+	.nav-dropdown[data-open='true'] .dropdown-toggle {
+		color: var(--text);
+	}
+	.dropdown-toggle :global(svg) {
+		transition: transform var(--duration) var(--ease);
+	}
+	.nav-dropdown[data-open='true'] .dropdown-toggle :global(svg),
+	.nav-dropdown:focus-within .dropdown-toggle :global(svg) {
+		transform: rotate(180deg);
+	}
+
+	.mega-panel {
+		position: absolute;
+		top: calc(100% + 10px);
+		inset-inline-start: -12px;
+		width: min(670px, calc(100vw - 2rem));
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-card);
+		box-shadow: var(--shadow-lg);
+		padding: 18px;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transform: translateY(-6px);
+		transition:
+			opacity var(--duration) var(--ease),
+			transform var(--duration) var(--ease),
+			visibility var(--duration) var(--ease);
+		z-index: 60;
+	}
+	/* Invisible hover bridge between trigger and popover */
+	.mega-panel::before {
+		content: '';
+		position: absolute;
+		top: -12px;
+		inset-inline: 0;
+		height: 14px;
+	}
+	.nav-dropdown[data-open='true'] .mega-panel,
+	.nav-dropdown:focus-within .mega-panel {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transform: translateY(0);
+	}
+	.mega-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 4px 8px;
+	}
+	.mega-item {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		padding: 6px 7px;
+		border-radius: var(--radius-sm);
+		color: var(--text);
+		text-decoration: none;
+		font-size: var(--text-sm);
+		font-weight: 500;
+		transition: background var(--duration) var(--ease);
+	}
+	.mega-item:hover,
+	.mega-item:focus-visible {
+		background: var(--surface-muted);
+		color: var(--text);
+	}
+	.mega-tile {
+		width: 26px;
+		height: 26px;
+		border-radius: var(--radius-sm);
+		display: grid;
+		place-items: center;
+		flex: none;
+		background: var(--app-tile);
+		color: var(--app-on);
+	}
+	.mega-name {
+		min-width: 0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.mega-ai-wrap {
+		margin-top: 8px;
+		margin-bottom: 10px;
+		padding-top: 8px;
+		border-top: 1px solid var(--border);
+	}
+	.mega-ai {
+		background: linear-gradient(155deg, var(--card-ai-from), var(--card-ai-to));
+		border: 1px solid color-mix(in oklab, var(--app-crm) 18%, var(--border));
+		font-weight: 600;
+	}
+	.mega-ai:hover,
+	.mega-ai:focus-visible {
+		background: linear-gradient(155deg, var(--card-ai-from), var(--surface));
+		border-color: color-mix(in oklab, var(--app-crm) 36%, var(--border));
+	}
+	.mega-all {
+		display: inline-flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		margin-top: 10px;
+		padding: 10px 8px 2px;
+		border-top: 1px solid var(--border);
+		font-size: var(--text-sm);
+		font-weight: 700;
+		color: var(--text);
+		text-decoration: none;
+		transition: color var(--duration) var(--ease);
+	}
+	.mega-all:hover {
+		color: var(--app-crm-action);
+	}
+
 	.actions {
 		display: flex;
 		align-items: center;
@@ -159,7 +443,6 @@ const current = localePath(locale, path);
 	.lang:hover {
 		color: var(--text);
 	}
-	/* Show the moon on a light page and the sun on a dark one. */
 	.menu-button {
 		display: none;
 		place-items: center;
@@ -197,6 +480,14 @@ const current = localePath(locale, path);
 		margin-top: var(--space-4);
 	}
 
+	@media (max-width: 1024px) {
+		.bar {
+			gap: var(--space-4);
+		}
+		.mega-panel {
+			width: min(600px, calc(100vw - 2rem));
+		}
+	}
 	@media (max-width: 899px) {
 		.links,
 		.lang,
@@ -212,6 +503,12 @@ const current = localePath(locale, path);
 			min-height: 40px;
 			padding: 0.3rem 0.95rem;
 			font-size: var(--text-sm);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.mega-panel {
+			transition: none;
+			transform: none;
 		}
 	}
 </style>

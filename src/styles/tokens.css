@@ -1,16 +1,18 @@
-/* Brand tokens. Every value here comes from docs/brand.md, the single source for the identity;
-   change docs/brand.md first, then this file. Every page reads these tokens, so a change here
-   changes the whole site. */
+/* Brand tokens synced from LiwanOS product repository:
+   - packages/ui/app/assets/css/tokens.css
+   - packages/ui/app/assets/css/app-identity.css
+   - apps/web/app/components/home/appCardSurface.ts
+   Every page reads these tokens so app colours match the product subconsciously. */
 :root {
 	/* The site is light only (owner, 2026-11-08). */
 	color-scheme: light;
 
-	/* Brand ink (docs/brand.md). Lavender is no longer a brand colour. */
+	/* Brand ink (docs/brand.md + app-identity.css). Lavender is no longer a brand colour. */
 	--ink: #14102a;
 	--ink-hover: #2b2545;
 	--ink-pressed: #3a3550;
 
-	/* Roles. */
+	/* Neutrals. */
 	--bg: #ffffff;
 	--surface: #ffffff;
 	--surface-muted: #f4f4f5;
@@ -32,14 +34,19 @@
 	--success-bg: #dcf5e4;
 	--success-text: #14632f;
 	--info: #1d4ed8;
+	--info-bg: #dbeafe;
+	--info-text: #1e40af;
 	--warning: #d97706;
 	--warning-bg: #fdefd2;
 	--warning-text: #8a4b00;
 	--error: #dc2626;
+	--danger-bg: #fee2e2;
+	--danger-text: #991b1b;
 
-	/* Application colours (docs/brand.md). Free applications use the ink; each paid application
-	   has a tile colour and a deeper button shade. Never invent a colour for an application. */
-	--app-free: var(--accent);
+	/* Exact LiwanOS application colours (packages/ui/app/assets/css/app-identity.css).
+	   Free applications (tasks, chat, meetings, documents, operations) and Liwan AI share the brand
+	   ink tile (#14102a) with white icon. Every paid application keeps its exact fixed tile & button shade. */
+	--app-free: var(--ink);
 	--app-free-on: var(--on-accent);
 	--app-crm: #5b8def;
 	--app-crm-action: #2f62c9;
@@ -53,18 +60,50 @@
 	--app-finance-action: #166c47;
 	--app-appointments: #8bb513;
 	--app-appointments-action: #557309;
+	--app-helpdesk: #0e808c;
+	--app-helpdesk-action: #0b6470;
+	--app-telephony: #8b46d9;
+	--app-telephony-action: #6b2eb8;
+	--app-sales: #d97706;
+	--app-sales-action: #b45309;
+
+	/* Exact LiwanOS home app card gradient surfaces (apps/web/app/components/home/appCardSurface.ts). */
+	--card-navy-from: #1c2b4a;
+	--card-navy-to: #0f1a33;
+	--card-mint-from: #e4fbf2;
+	--card-mint-to: #b4f0d7;
+	--card-lav-from: #f4f5f8;
+	--card-lav-to: #dde1e8;
+	--card-sand-from: #f7f8fa;
+	--card-sand-to: #e3e6ec;
+	--card-indigo-from: #e8eafd;
+	--card-indigo-to: #c3c8f6;
+	--card-coral-from: #fdeae6;
+	--card-coral-to: #f7c4b9;
+	--card-forest-from: #163d2c;
+	--card-forest-to: #0d2a1e;
+	--card-lime-from: #f3f9e1;
+	--card-lime-to: #d9eda4;
+	--card-amber-from: #fef6e4;
+	--card-amber-to: #fce2b0;
+	--card-teal-from: #e3f5f7;
+	--card-teal-to: #b7e4ea;
+	--card-violet-from: #f2eafd;
+	--card-violet-to: #dcc7fa;
+	/* Liwan AI luminous light surface harmonized with --hero-sky and HomeAssistantBanner.vue. */
+	--card-ai-from: #e3f0fd;
+	--card-ai-to: #f3f8ff;
 
 	/* Website-only surfaces from the approved home mock (docs/brand.md). */
 	--hero-sky: linear-gradient(180deg, #d4e9fb 0%, #e2f0fc 35%, #eff7fe 68%, #f8fbff 88%, #fff 100%);
 	--glow: rgb(20 16 42 / 0.16);
 
 	/* Type. */
-	/* «Saudi Riyal» comes first in every stack but only holds U+20C1, the riyal sign. */
-	--font-ar: 'Saudi Riyal', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-	--font-en: 'Saudi Riyal', 'IBM Plex Sans', system-ui, sans-serif;
+	--font-ar: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+	--font-en: 'IBM Plex Sans', system-ui, sans-serif;
 	/* Rubik 600-800 is for large display text only: page titles, the hero headline, section
 	   titles and big numbers. Never buttons, navigation, tables or small text. */
-	--font-display: 'Saudi Riyal', 'Rubik', 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+	--font-display: 'Rubik', 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
 	/* Type scale. IBM Plex Sans Arabic reads large, so the scale is modest; the upper sizes grow
 	   with the viewport between a phone (first value) and a wide screen (last value). */
 	--text-xs: 0.8125rem;

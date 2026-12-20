@@ -1,98 +1,133 @@
 ---
-// Home applications rail (approved mock .mocks/home-v4.html): one tall card per application in a
-// horizontal rail, filtered by tabs, with endless arrows on wide screens. Names, icons and links
-// come from src/content/apps; card copy and the sample screen rows from ./home-apps.ts.
+// Home applications showcase rail: uses exact LiwanOS product card gradients, tile colours and
+// text polarity from src/lib/app-color.ts, dynamic names/icons from src/content/apps, and real
+// system thumbnails (/screens/{slug}-hero.webp) linking to /apps/{slug}/.
+import { screenSrcset } from '../../lib/screens';
 import { getCollection } from 'astro:content';
 import Icon from '../Icon.astro';
 import { localePath } from '../../i18n';
 import { claim } from '../../config/claims';
-import { CATEGORIES, HOME_AI_END, HOME_APPS, HOME_ORDER, HOME_TINT } from './home-apps';
+import { appCardLightText, appColorStyle } from '../../lib/app-color';
+import { NUMBER_LOCALE } from '../../lib/numbers';
+import { CATEGORIES, HOME_APPS, HOME_ORDER } from './home-apps';
 
 const entries = await getCollection('apps', ({ data }) => data.status === 'available');
 const bySlug = new Map(entries.map((e) => [e.data.slug, e.data]));
+const channelsAvailable = claim('whatsapp') === 'available' && claim('tiktok') === 'available';
+
 const cards = HOME_ORDER.flatMap((slug) => {
 	const data = bySlug.get(slug);
 	const copy = HOME_APPS[slug];
 	if (!data || !copy) return [];
-	// The inbox line names its channels; without both claims it falls back to the content summary.
-	const channels = claim('whatsapp') === 'available' && claim('tiktok') === 'available';
-	const desc = slug === 'inbox' && !channels ? data.summary.ar : copy.desc;
-	return [{ data, copy: { ...copy, desc }, tint: HOME_TINT[slug] ?? 'var(--accent)' }];
+	const desc = slug === 'inbox' && !channelsAvailable ? data.summary.ar : copy.desc;
+	return [{ data, copy: { ...copy, desc } }];
 });
-const appName = (slug: string) => entries.find((e) => e.data.slug === slug)?.data.name.ar ?? '';
-const aiStyle = `--ai-1: ${HOME_TINT.ai}; --ai-2: ${HOME_AI_END};`;
+
+const numFmt = new Intl.NumberFormat(NUMBER_LOCALE);
+const categoryTabs = CATEGORIES.map((c) => ({
+	...c,
+	count: cards.filter(({ copy }) => copy.cats.includes(c.key)).length,
+}));
 ---
 
-<section class="apps" id="apps" style={aiStyle}>
+<section class="apps" id="apps">
 	<div class="container">
-		<div class="pill-row" data-reveal>
-			<span class="eyebrow-pill"><b>14 يومًا مجانًا</b> اختر ما يناسبك وجرّبه</span>
+		<div class="head">
+			<span class="eyebrow">التطبيقات</span>
+			<h2 class="sec">تطبيقاتك كلها في ليوان واحد</h2>
 		</div>
-		<h2 class="sec" data-reveal style="--i: 1">من أول رسالة عميل<br />لآخر مهمة في فريقك</h2>
-		<p class="sec-lead" data-reveal style="--i: 2">كل قسم بتطبيقه، وكلها مترابطة من أول يوم.</p>
 
-		<div class="tabsrow" data-reveal style="--i: 3">
+		<div class="tabsrow">
 			<div class="tabs" role="group" aria-label="تصنيف التطبيقات">
 				{
-					CATEGORIES.map((c, i) => (
-						<button type="button" class="tab" data-tab={c.key} aria-pressed={i === 0 ? 'true' : 'false'}>
-							{c.label}
+					categoryTabs.map((c, i) => (
+						<button
+							type="button"
+							class="tab"
+							data-tab={c.key}
+							aria-pressed={i === 0 ? 'true' : 'false'}
+							style={`--tab-tone: ${c.tone}`}
+						>
+							<span class="tab-dot" aria-hidden="true" />
+							<span>{c.label}</span>
+							<span class="tab-count">{numFmt.format(c.count)}</span>
 						</button>
 					))
 				}
 			</div>
-			<div class="arrows">
-				<button type="button" class="arrow" data-rail-prev aria-label="السابق"><Icon name="arrow-right" size={18} /></button>
-				<button type="button" class="arrow" data-rail-next aria-label="التالي"><Icon name="arrow-left" size={18} /></button>
+			<div class="arrows" data-rail-arrows>
+				<button type="button" class="arrow" data-rail-prev aria-label="السابق">
+					<Icon name="arrow-right" size={18} />
+				</button>
+				<button type="button" class="arrow" data-rail-next aria-label="التالي">
+					<Icon name="arrow-left" size={18} />
+				</button>
 			</div>
 		</div>
 
 		<div class="rail" data-rail>
 			{
-				cards.map(({ data, copy, tint }) => (
-					<article
-						class:list={['rcard', { dark: data.slug === 'ai' }]}
-						data-cats={copy.cats.join(' ')}
-						style={`--tint: ${tint}`}
-					>
-						<div class="top">
-							<span class="ic">
-								<Icon name={data.icon} size={22} />
-							</span>
-							<div>
-								<b>{data.name.ar}</b>
-								<small>{copy.tag}</small>
+				cards.map(({ data, copy }, index) => {
+					const isAi = data.slug === 'ai';
+					const isDark = appCardLightText(data.slug);
+					const href = localePath('ar', `/apps/${data.slug}/`);
+					const ctaLabel = isAi ? `اكتشف ${data.name.ar}` : 'تفاصيل التطبيق';
+					return (
+						<article
+							class:list={['rcard', { 'is-dark': isDark }]}
+							data-cats={copy.cats.join(' ')}
+							style={appColorStyle(data)}
+						>
+							<div class="card-head">
+								<div class="top">
+									<span class="ic" aria-hidden="true">
+										<Icon name={data.icon} size={22} />
+									</span>
+									<div class="titles">
+										<h3>{data.name.ar}</h3>
+										<span class="persona">{copy.persona}</span>
+									</div>
+								</div>
+								<span class="badge available">متاح الآن</span>
 							</div>
-						</div>
-						<p>{copy.desc}</p>
-						<a class="try" href={localePath('ar', `/apps/${data.slug}/`)}>
-							جرّب التطبيق
-						</a>
-						<div class="shot" aria-hidden="true">
-							{copy.shot.map((line) =>
-								line.kind === 'kpi' ? (
-									<div class="kpi">
-										{line.items.map((k) => (
-											<div>
-												<b>{k.value}</b>
-												<small>{k.label}</small>
-											</div>
-										))}
-									</div>
-								) : line.kind === 'bubble' ? (
-									<div class:list={['bub', { me: line.me }]}>{line.text}</div>
-								) : (
-									<div class="row">
-										<span class="dot" style={`background: ${HOME_TINT[line.dot] ?? 'var(--accent)'}`} />
-										{line.done ? <s>{line.text}</s> : line.app ? `${line.text} ${appName(line.app)}` : line.text}
-										{line.tag && <span class="tag">{line.tag}</span>}
-									</div>
-								),
-							)}
-						</div>
-					</article>
-				))
+
+							<p class="desc">{copy.desc}</p>
+
+							<a class="thumb" href={href} tabindex="-1" aria-hidden="true" draggable="false">
+								<img
+									src={`/screens/${data.slug}-hero.webp`}
+									srcset={screenSrcset(`/screens/${data.slug}-hero.webp`)}
+									sizes="(min-width: 900px) 420px, 80vw"
+									alt={copy.screenAlt}
+									loading={index === 0 ? 'eager' : 'lazy'}
+									decoding="async"
+									draggable="false"
+									width="2560"
+									height="1600"
+								/>
+							</a>
+
+							<a class="card-cta" href={href} draggable="false">
+								<span>{ctaLabel}</span>
+								<Icon name="arrow-left" size={16} />
+							</a>
+						</article>
+					);
+				})
 			}
+		</div>
+
+		<div class="rail-status" data-rail-status>
+			<div class="rail-track" aria-hidden="true">
+				<span class="rail-progress" data-rail-progress />
+			</div>
+		</div>
+
+		<div class="rail-foot" data-reveal>
+			<a class="all-link" href={localePath('ar', '/apps/')}>
+				<span>استعراض جميع التطبيقات</span>
+				<Icon name="arrow-left" size={16} />
+			</a>
 		</div>
 	</div>
 </section>
@@ -100,331 +135,609 @@ const aiStyle = `--ai-1: ${HOME_TINT.ai}; --ai-2: ${HOME_AI_END};`;
 <script>
 	const rail = document.querySelector<HTMLElement>('[data-rail]');
 	const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+	const arrows = document.querySelector<HTMLElement>('[data-rail-arrows]');
+	const prevBtn = document.querySelector<HTMLButtonElement>('[data-rail-prev]');
+	const nextBtn = document.querySelector<HTMLButtonElement>('[data-rail-next]');
+	const railStatus = document.querySelector<HTMLElement>('[data-rail-status]');
+	const progressBar = document.querySelector<HTMLElement>('[data-rail-progress]');
 
-	function filter(cat: string): void {
-		if (!rail) return;
-		rail.querySelectorAll<HTMLElement>('[data-cats]').forEach((card) => {
-			card.hidden = !(card.dataset.cats ?? '').split(' ').includes(cat);
-		});
-		rail.scrollTo({ left: 0 });
-	}
-	// Arrows only when the visible cards overflow the rail.
-	const arrows = document.querySelector<HTMLElement>('.arrows');
-	const syncArrows = () => {
-		if (rail && arrows) arrows.hidden = rail.scrollWidth <= rail.clientWidth + 1;
-	};
-	addEventListener('resize', syncArrows, { passive: true });
-	syncArrows();
-	tabs.forEach((tab) =>
-		tab.addEventListener('click', () => {
-			tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
-			filter(tab.dataset.tab ?? 'all');
-			syncArrows();
-		}),
-	);
+	if (rail) {
+		const isRtl = document.documentElement.dir === 'rtl';
+		const dir = isRtl ? -1 : 1;
+		const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-	// Endless arrows: move the first or last visible card to the other end, so there is always one
-	// more card on each side. In RTL "next" scrolls leftward.
-	let busy = false;
-	const visible = () => [...(rail?.children ?? [])].filter((c) => !(c as HTMLElement).hidden) as HTMLElement[];
-	const step = () => {
-		const c = visible();
-		return c.length > 1 ? Math.abs(c[1].getBoundingClientRect().left - c[0].getBoundingClientRect().left) : 340;
-	};
-	const jump = (dx: number) => {
-		if (!rail) return;
-		rail.style.scrollSnapType = 'none';
-		rail.scrollLeft += dx;
-		void rail.offsetWidth;
-		rail.style.scrollSnapType = '';
-	};
-	const after = (fn: () => void) => {
-		let done = false;
-		const end = () => {
-			if (done) return;
-			done = true;
-			rail?.removeEventListener('scrollend', end);
-			fn();
-			busy = false;
+		let dragging = false;
+		let moved = false;
+		let startX = 0;
+		let startScroll = 0;
+		let lastX = 0;
+		let lastTime = 0;
+		let velocity = 0;
+		let glideId = 0;
+
+		const stopGlide = () => {
+			if (glideId) {
+				cancelAnimationFrame(glideId);
+				glideId = 0;
+			}
 		};
-		rail?.addEventListener('scrollend', end);
-		setTimeout(end, 700);
-	};
-	const dir = document.documentElement.dir === 'rtl' ? -1 : 1;
-	document.querySelector('[data-rail-next]')?.addEventListener('click', () => {
-		const cards = visible();
-		if (!rail || busy || cards.length < 2) return;
-		busy = true;
-		const st = step();
-		after(() => {
-			rail.append(cards[0]);
-			jump(-dir * st);
+
+		const visibleCards = () =>
+			[...rail.children].filter((child) => !(child as HTMLElement).hidden) as HTMLElement[];
+
+		const cardStep = () => {
+			const cards = visibleCards();
+			if (cards.length > 1) {
+				const delta = Math.abs(cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left);
+				if (delta > 0) return delta;
+			}
+			const first = cards[0];
+			return first ? first.getBoundingClientRect().width + 20 : 372;
+		};
+
+		const syncRailState = () => {
+			const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+			const scrollable = maxScroll > 2;
+			const current = Math.abs(rail.scrollLeft);
+
+			rail.classList.toggle('can-scroll', scrollable);
+			if (arrows) arrows.hidden = !scrollable;
+			if (railStatus) railStatus.hidden = !scrollable;
+
+			if (prevBtn) prevBtn.disabled = !scrollable || current <= 2;
+			if (nextBtn) nextBtn.disabled = !scrollable || current >= maxScroll - 2;
+
+			if (progressBar) {
+				const visibleRatio = scrollable ? Math.min(1, Math.max(0.18, rail.clientWidth / rail.scrollWidth)) : 1;
+				const progress = scrollable ? Math.min(1, Math.max(0, current / maxScroll)) : 0;
+				progressBar.style.width = `${(visibleRatio * 100).toFixed(2)}%`;
+				progressBar.style.insetInlineStart = `${(progress * (1 - visibleRatio) * 100).toFixed(2)}%`;
+			}
+		};
+
+		const filter = (cat: string) => {
+			stopGlide();
+			rail.querySelectorAll<HTMLElement>('[data-cats]').forEach((card) => {
+				card.hidden = !(card.dataset.cats ?? '').split(' ').includes(cat);
+			});
+			rail.scrollTo({ left: 0 });
+			requestAnimationFrame(syncRailState);
+		};
+
+		tabs.forEach((tab) =>
+			tab.addEventListener('click', () => {
+				tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+				filter(tab.dataset.tab ?? 'all');
+			}),
+		);
+
+		prevBtn?.addEventListener('click', () => {
+			stopGlide();
+			rail.scrollBy({ left: -dir * cardStep(), behavior: reduceMotion() ? 'auto' : 'smooth' });
 		});
-		rail.scrollBy({ left: dir * st, behavior: 'smooth' });
-	});
-	document.querySelector('[data-rail-prev]')?.addEventListener('click', () => {
-		const cards = visible();
-		if (!rail || busy || cards.length < 2) return;
-		busy = true;
-		const st = step();
-		rail.prepend(cards[cards.length - 1]);
-		jump(dir * st);
-		after(() => {});
-		rail.scrollBy({ left: -dir * st, behavior: 'smooth' });
-	});
+
+		nextBtn?.addEventListener('click', () => {
+			stopGlide();
+			rail.scrollBy({ left: dir * cardStep(), behavior: reduceMotion() ? 'auto' : 'smooth' });
+		});
+
+		rail.addEventListener('dragstart', (e) => e.preventDefault());
+		rail.addEventListener('scroll', syncRailState, { passive: true });
+		rail.addEventListener('wheel', stopGlide, { passive: true });
+		rail.addEventListener('touchstart', stopGlide, { passive: true });
+
+		rail.addEventListener('pointerdown', (e) => {
+			if (e.pointerType === 'touch' || e.button !== 0) return;
+			if (rail.scrollWidth <= rail.clientWidth + 2) return;
+
+			stopGlide();
+			dragging = true;
+			moved = false;
+			startX = e.clientX;
+			startScroll = rail.scrollLeft;
+			lastX = e.clientX;
+			lastTime = performance.now();
+			velocity = 0;
+			rail.classList.add('is-dragging');
+		});
+
+		window.addEventListener('pointermove', (e) => {
+			if (!dragging) return;
+			const dx = e.clientX - startX;
+			if (!moved && Math.abs(dx) > 5) {
+				moved = true;
+				rail.classList.add('has-moved');
+			}
+			rail.scrollLeft = startScroll - dx;
+
+			const now = performance.now();
+			const dt = Math.max(1, now - lastTime);
+			const stepDelta = e.clientX - lastX;
+			velocity = velocity * 0.35 + (stepDelta / dt) * 16 * 0.65;
+			lastX = e.clientX;
+			lastTime = now;
+			syncRailState();
+		});
+
+		const endDrag = () => {
+			if (!dragging) return;
+			dragging = false;
+			rail.classList.remove('is-dragging', 'has-moved');
+
+			if (moved) {
+				const suppressClick = (clickEvent: MouseEvent) => {
+					clickEvent.preventDefault();
+					clickEvent.stopPropagation();
+				};
+				rail.addEventListener('click', suppressClick, { capture: true, once: true });
+				window.setTimeout(() => {
+					rail.removeEventListener('click', suppressClick, { capture: true });
+				}, 100);
+			}
+
+			if (performance.now() - lastTime > 80) {
+				velocity = 0;
+			}
+
+			if (!reduceMotion() && Math.abs(velocity) > 0.6) {
+				const glide = () => {
+					if (dragging || Math.abs(velocity) < 0.35) {
+						glideId = 0;
+						return;
+					}
+					const before = rail.scrollLeft;
+					rail.scrollLeft -= velocity;
+					velocity *= 0.92;
+					syncRailState();
+					if (Math.abs(rail.scrollLeft - before) < 0.1) {
+						glideId = 0;
+						return;
+					}
+					glideId = requestAnimationFrame(glide);
+				};
+				glideId = requestAnimationFrame(glide);
+			}
+		};
+
+		window.addEventListener('pointerup', endDrag);
+		window.addEventListener('pointercancel', endDrag);
+		window.addEventListener('resize', syncRailState, { passive: true });
+
+		if ('ResizeObserver' in window) {
+			new ResizeObserver(syncRailState).observe(rail);
+		}
+		syncRailState();
+	}
 </script>
 
 <style>
 	.apps {
-		padding-block: clamp(4rem, 3rem + 4vw, 6rem) 4.375rem;
+		padding-block: clamp(3.5rem, 2.5rem + 3.5vw, 5.5rem);
+		background: var(--bg);
 	}
-	.pill-row {
-		text-align: center;
+	.head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		gap: var(--space-2);
 	}
-	.pill-row .eyebrow-pill {
-		background: var(--surface-muted);
-		box-shadow: none;
+	.head h2.sec {
+		margin-bottom: 0;
 	}
 	.tabsrow {
 		display: flex;
 		align-items: center;
-		justify-content: center;
-		gap: 10px;
-		margin: 2.125rem 0 2.25rem;
-		position: relative;
+		justify-content: space-between;
+		gap: 14px;
+		margin: 2rem 0 1.25rem;
+		min-width: 0;
 	}
 	.tabs {
 		display: flex;
-		gap: 10px;
+		align-items: center;
+		gap: 6px;
+		padding: 5px;
+		border: 1px solid var(--border);
+		border-radius: calc(var(--radius) + 2px);
+		background: var(--surface);
+		box-shadow: var(--shadow-sm);
+		max-width: 100%;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.tabs::-webkit-scrollbar {
+		display: none;
 	}
 	.tab {
-		height: 36px;
-		padding: 0 16px;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		height: 40px;
+		padding: 0 14px;
 		border: 0;
-		border-radius: var(--radius);
-		background: var(--surface-muted);
-		color: var(--text);
+		border-radius: var(--radius-sm);
+		background: transparent;
+		color: var(--text-mid);
 		font: inherit;
 		font-size: var(--text-sm);
-		font-weight: 500;
+		font-weight: 600;
 		cursor: pointer;
 		white-space: nowrap;
+		transition:
+			background-color var(--duration) var(--ease),
+			color var(--duration) var(--ease),
+			box-shadow var(--duration) var(--ease);
+	}
+	.tab-dot {
+		width: 7px;
+		height: 7px;
+		border-radius: var(--radius-full);
+		background: var(--tab-tone, var(--accent));
+		flex: none;
+		transition: background-color var(--duration) var(--ease);
+	}
+	.tab-count {
+		display: inline-grid;
+		place-items: center;
+		min-width: 22px;
+		height: 22px;
+		padding: 0 6px;
+		border-radius: var(--radius-full);
+		background: var(--surface-muted);
+		color: var(--text-muted);
+		font-size: 0.75rem;
+		font-weight: 700;
+		line-height: 1;
+		transition:
+			background-color var(--duration) var(--ease),
+			color var(--duration) var(--ease);
+	}
+	.tab:hover {
+		color: var(--text);
+		background: var(--surface-muted);
 	}
 	.tab[aria-pressed='true'] {
 		background: var(--accent);
+		color: var(--on-accent);
+		box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--ink) 60%, transparent);
+	}
+	.tab[aria-pressed='true'] .tab-dot {
+		background: var(--on-accent);
+	}
+	.tab[aria-pressed='true'] .tab-count {
+		background: color-mix(in srgb, var(--on-accent) 20%, transparent);
 		color: var(--on-accent);
 	}
 	.arrows[hidden] {
 		display: none;
 	}
 	.arrows {
-		position: absolute;
-		inset-inline-end: 0;
 		display: flex;
 		gap: 8px;
+		flex: none;
 	}
 	.arrow {
-		width: 38px;
-		height: 38px;
-		border: 0;
+		width: 42px;
+		height: 42px;
+		border: 1px solid var(--border);
 		border-radius: var(--radius);
-		background: var(--surface-muted);
+		background: var(--surface);
 		color: var(--text);
 		display: grid;
 		place-items: center;
 		cursor: pointer;
+		box-shadow: var(--shadow-sm);
+		transition:
+			border-color var(--duration) var(--ease),
+			background-color var(--duration) var(--ease),
+			color var(--duration) var(--ease),
+			opacity var(--duration) var(--ease),
+			transform var(--duration) var(--ease);
 	}
-	.arrow:hover {
-		background: var(--border);
+	.arrow:hover:not(:disabled) {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: var(--on-accent);
+		transform: translateY(-1px);
 	}
+	.arrow:disabled {
+		opacity: 0.38;
+		cursor: not-allowed;
+		box-shadow: none;
+	}
+
 	.rail {
 		display: flex;
-		gap: 22px;
+		gap: 20px;
 		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-		padding: 18px 12px 40px;
+		overscroll-behavior-x: contain;
+		padding: 12px 12px 24px;
 		margin-inline: -12px;
-		scroll-padding-inline: 12px;
 		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
 	}
 	.rail::-webkit-scrollbar {
 		display: none;
 	}
+	.rail.can-scroll {
+		cursor: grab;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+	.rail.is-dragging {
+		cursor: grabbing;
+		user-select: none;
+	}
+	.rail.is-dragging * {
+		user-select: none;
+	}
+	.rail.has-moved .rcard {
+		transition: none;
+	}
 
-	/* Card: the application's tint as a soft light gradient . */
+	/* Exact LiwanOS product card surface: 170deg gradient from --card-from to --card-to. */
 	.rcard {
-		scroll-snap-align: start;
 		flex: none;
-		width: 318px;
-		height: 540px;
+		width: min(356px, 86vw);
+		border: 1px solid color-mix(in oklab, var(--border-strong) 55%, transparent);
 		border-radius: var(--radius-lg);
-		padding: 26px 24px 0;
+		background: linear-gradient(170deg, var(--card-from), var(--card-to));
+		padding: 22px 22px 20px;
 		display: flex;
 		flex-direction: column;
+		gap: var(--space-4);
 		position: relative;
 		overflow: hidden;
-		color: var(--text);
-		background:
-			radial-gradient(120% 70% at 85% 0%, color-mix(in oklab, var(--tint) 14%, var(--surface)), transparent 70%),
-			linear-gradient(170deg, color-mix(in oklab, var(--tint) 8%, var(--surface)), color-mix(in oklab, var(--tint) 32%, var(--surface)));
-		transition: transform 0.45s var(--ease);
+		box-shadow: var(--shadow-sm);
+		transition:
+			transform 320ms var(--ease),
+			box-shadow 320ms var(--ease),
+			border-color 320ms var(--ease);
 	}
 	.rcard[hidden] {
 		display: none;
 	}
 	.rcard:hover {
-		transform: scale(1.035);
+		transform: translateY(-4px);
+		border-color: color-mix(in oklab, var(--app-tint) 42%, var(--border-strong));
+		box-shadow: var(--shadow-lg);
+	}
+	.card-head {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--space-3);
 	}
 	.top {
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		margin-bottom: 18px;
+		min-width: 0;
 	}
-	.top .ic {
-		width: 48px;
-		height: 48px;
+	.ic {
+		width: 46px;
+		height: 46px;
 		border-radius: var(--radius);
 		display: grid;
 		place-items: center;
-		color: #fff;
-		background: var(--tint);
 		flex: none;
+		background: var(--app-tile);
+		color: var(--app-on);
+		box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--ink) 32%, transparent);
 	}
-	.top b {
-		display: block;
-		font-size: 17px;
+	.titles {
+		display: grid;
+		gap: 2px;
+		min-width: 0;
+	}
+	.titles h3 {
+		font-size: var(--text-lg);
 		font-weight: 700;
-		line-height: 1.2;
-	}
-	.top small {
-		font-size: 12px;
-		opacity: 0.75;
-	}
-	.rcard p {
-		font-size: var(--text-sm);
-		line-height: 1.6;
-		min-height: 70px;
-	}
-	.try {
-		margin: 14px 0 18px;
-		align-self: flex-start;
-		background: var(--surface);
+		line-height: 1.25;
 		color: var(--text);
-		border-radius: var(--radius);
-		padding: 8px 14px;
-		font-size: 13px;
+	}
+	.persona {
+		font-size: var(--text-xs);
+		color: var(--text-mid);
 		font-weight: 600;
-		text-decoration: none;
+		line-height: 1.4;
 	}
-	.shot {
-		margin-top: auto;
-		background: var(--surface);
-		border-radius: var(--radius) var(--radius) 0 0;
-		padding: 12px;
-		font-size: 11px;
-		min-height: 200px;
+	.desc {
+		font-size: var(--text-sm);
+		color: var(--text-mid);
+		line-height: 1.6;
+		min-height: 3.2em;
 	}
-	.row {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		padding: 7px 8px;
-		border-radius: 7px;
-		background: var(--surface-muted);
+	.rcard:not(.is-dark) .badge.available {
+		background: color-mix(in srgb, var(--surface) 84%, transparent);
+		border: 1px solid color-mix(in oklab, var(--success) 24%, transparent);
 	}
-	.row + .row {
-		margin-top: 6px;
-	}
-	.row s {
-		opacity: 0.6;
-	}
-	.dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		flex: none;
-	}
-	.tag {
-		margin-inline-start: auto;
-		font-size: 10px;
-		opacity: 0.7;
-	}
-	.kpi {
-		display: flex;
-		gap: 8px;
-		margin-bottom: 8px;
-	}
-	.kpi div {
-		flex: 1;
-		border-radius: var(--radius-sm);
-		padding: 8px;
-		background: var(--surface-muted);
-	}
-	.kpi b {
+	.thumb {
 		display: block;
-		font-size: 16px;
-	}
-	.kpi small {
-		opacity: 0.7;
-		font-size: 10px;
-	}
-	.bub {
-		max-width: 80%;
-		padding: 7px 10px;
+		margin-top: auto;
 		border-radius: var(--radius);
+		overflow: hidden;
+		border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+		background: var(--surface);
+		box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--ink) 22%, transparent);
+		aspect-ratio: 16 / 10;
+	}
+	.thumb img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+		transition: transform 420ms var(--ease);
+	}
+	.rcard:hover .thumb img {
+		transform: scale(1.025);
+	}
+	.card-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+		min-height: 42px;
+		padding: 0 14px;
+		border-radius: var(--radius);
+		background: var(--surface);
+		border: 1px solid color-mix(in oklab, var(--app-tint-action) 18%, var(--border));
+		color: var(--app-tint-action);
+		font-size: var(--text-sm);
+		font-weight: 700;
+		text-decoration: none;
+		transition:
+			background-color var(--duration) var(--ease),
+			border-color var(--duration) var(--ease),
+			color var(--duration) var(--ease),
+			box-shadow var(--duration) var(--ease);
+	}
+	.rcard:hover .card-cta,
+	.card-cta:hover {
+		background: var(--app-action);
+		border-color: var(--app-action);
+		color: var(--on-accent);
+		box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--app-action) 55%, transparent);
+	}
+	.card-cta :global(svg) {
+		transition: transform var(--duration) var(--ease);
+	}
+	.rcard:hover .card-cta :global(svg),
+	.card-cta:hover :global(svg) {
+		transform: translateX(-3px);
+	}
+
+	/* Dark-surface product cards (CRM deep navy, Finance forest) with crisp white typography. */
+	.rcard.is-dark {
+		border-color: color-mix(in srgb, var(--on-accent) 14%, transparent);
+		box-shadow: var(--shadow);
+	}
+	.rcard.is-dark:hover {
+		border-color: color-mix(in srgb, var(--app-tile) 55%, transparent);
+		box-shadow: var(--shadow-lg);
+	}
+	.rcard.is-dark .ic {
+		border: 1px solid color-mix(in srgb, var(--on-accent) 18%, transparent);
+	}
+	.rcard.is-dark .titles h3 {
+		color: var(--on-accent);
+	}
+	.rcard.is-dark .persona {
+		color: color-mix(in srgb, var(--on-accent) 76%, transparent);
+	}
+	.rcard.is-dark .desc {
+		color: color-mix(in srgb, var(--on-accent) 86%, transparent);
+	}
+	.rcard.is-dark .badge.available {
+		background: color-mix(in srgb, var(--on-accent) 14%, transparent);
+		color: var(--on-accent);
+		border: 1px solid color-mix(in srgb, var(--on-accent) 24%, transparent);
+	}
+	.rcard.is-dark .badge.available::before {
+		background: var(--app-inbox);
+		box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--app-inbox) 30%, transparent);
+	}
+	.rcard.is-dark .thumb {
+		border-color: color-mix(in srgb, var(--on-accent) 16%, transparent);
+		box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--ink) 65%, transparent);
+	}
+	.rcard.is-dark .card-cta {
+		background: var(--on-accent);
+		border-color: var(--on-accent);
+		color: var(--ink);
+	}
+	.rcard.is-dark:hover .card-cta,
+	.rcard.is-dark .card-cta:hover {
+		background: var(--app-action);
+		border-color: var(--app-action);
+		color: var(--on-accent);
+	}
+
+	.rail-status[hidden] {
+		display: none;
+	}
+	.rail-status {
+		display: flex;
+		justify-content: center;
+		margin-top: 2px;
+	}
+	.rail-track {
+		position: relative;
+		width: min(320px, 78vw);
+		height: 5px;
+		border-radius: var(--radius-full);
+		background: color-mix(in oklab, var(--border-strong) 65%, transparent);
+		overflow: hidden;
+	}
+	.rail-progress {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 0;
+		width: 30%;
+		border-radius: var(--radius-full);
+		background: var(--accent);
+		will-change: inset-inline-start, width;
+	}
+
+	.rail-foot {
+		display: flex;
+		justify-content: center;
+		margin-top: var(--space-6);
+	}
+	.all-link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--text);
+		text-decoration: none;
+		padding: 10px 18px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--surface);
+		transition:
+			background-color var(--duration) var(--ease),
+			border-color var(--duration) var(--ease);
+	}
+	.all-link:hover {
 		background: var(--surface-muted);
-		margin-bottom: 6px;
-	}
-	.bub.me {
-		background: #dcf8c6;
-		margin-inline-start: auto;
+		border-color: var(--border-strong);
 	}
 
-	/* Liwan AI: deep ink card with a soft violet glow, the same in both themes. */
-	.rcard.dark {
-		color: #fff;
-		background:
-			radial-gradient(110% 70% at 90% 0%, color-mix(in srgb, var(--ai-1) 38%, transparent), transparent 58%),
-			radial-gradient(90% 60% at 0% 100%, color-mix(in srgb, var(--ai-2) 16%, transparent), transparent 62%),
-			linear-gradient(165deg, #221a4a, #14102a 55%, #0a0816);
-		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09);
-	}
-	.rcard.dark .ic {
-		background: rgb(255 255 255 / 0.1);
-		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
-	}
-	.rcard.dark .try {
-		background: #fff;
-		color: #14102a;
-	}
-	.rcard.dark .shot {
-		background: rgb(255 255 255 / 0.06);
-		color: #fff;
-		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
-	}
-	.rcard.dark .row,
-	.rcard.dark .kpi div,
-	.rcard.dark .bub {
-		background: rgb(255 255 255 / 0.08);
-	}
-	.rcard.dark .bub.me {
-		background: color-mix(in srgb, var(--ai-1) 35%, transparent);
-	}
-
-	@media (max-width: 760px) {
+	@media (max-width: 960px) {
 		.tabsrow {
-			justify-content: flex-start;
-			overflow-x: auto;
-			scrollbar-width: none;
-			padding-bottom: 4px;
+			justify-content: center;
 		}
 		.arrows {
 			display: none;
 		}
 	}
+	@media (max-width: 760px) {
+		.tabsrow {
+			justify-content: flex-start;
+		}
+	}
+	@media (max-width: 420px) {
+		.rcard {
+			padding: 18px 16px 16px;
+		}
+		.card-head {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: var(--space-2);
+		}
+		.desc {
+			min-height: auto;
+		}
+	}
 	@media (prefers-reduced-motion: reduce) {
-		.rcard:hover {
+		.rcard:hover,
+		.rcard:hover .thumb img,
+		.rcard:hover .card-cta :global(svg),
+		.card-cta:hover :global(svg),
+		.arrow:hover:not(:disabled) {
 			transform: none;
 		}
 	}

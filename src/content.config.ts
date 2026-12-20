@@ -16,7 +16,7 @@ const apps = defineCollection({
 		order: z.number().int(),
 		icon: z.enum(iconNames),
 		status: z.enum(['available', 'soon', 'hidden']),
-		plan: z.enum(['paid', 'free']),
+		group: z.enum(['team', 'specialized']),
 		featureKey: z.string().optional(),
 		name: localized,
 		headline: localized,

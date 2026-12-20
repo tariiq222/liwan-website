@@ -1,9 +1,9 @@
 ---
 slug: meetings
-order: 5
+order: 12
 icon: calendar
 status: available
-plan: free
+group: team
 name:
   ar: "تطبيق الاجتماعات"
   en: "Meetings"

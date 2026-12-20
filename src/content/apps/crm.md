@@ -3,7 +3,7 @@ slug: crm
 order: 1
 icon: users
 status: available
-plan: paid
+group: specialized
 featureKey: crm.enabled
 name:
   ar: "تطبيق إدارة العملاء"

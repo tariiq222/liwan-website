@@ -3,7 +3,7 @@ slug: inbox
 order: 2
 icon: message-circle
 status: available
-plan: paid
+group: specialized
 featureKey: inbox.enabled
 name:
   ar: "تطبيق رسائل العملاء"

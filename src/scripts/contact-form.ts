@@ -20,6 +20,7 @@ const ERROR_TEXT: Record<string, string> = {
 };
 const TURNSTILE_LOAD_ERROR = 'تعذّر تحميل التحقق الأمني. أعد تحميل الصفحة.';
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+const MAX_MESSAGE_LENGTH = 2000; // the product's limit for the topic prefix plus the message, in characters
 const GENERIC_ERROR = 'تعذّر إرسال رسالتك الآن. حاول مرة أخرى بعد قليل.';
 const NETWORK_ERROR = 'تعذّر الوصول إلى الخدمة. تأكد من اتصالك وأعد المحاولة.';
 
@@ -44,6 +45,24 @@ function init(form: HTMLFormElement): void {
 	const success = document.querySelector<HTMLElement>('[data-success]');
 	let token = '';
 	let widgetId: string | undefined;
+	let selectedTopic = '';
+
+	const topicButtons = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-topic]'));
+	for (const button of topicButtons) {
+		button.addEventListener('click', () => {
+			const topic = button.dataset.topic ?? '';
+			const next = selectedTopic === topic ? '' : topic;
+			selectedTopic = next;
+			for (const other of topicButtons) {
+				other.setAttribute('aria-pressed', String(next !== '' && (other.dataset.topic ?? '') === next));
+			}
+			// The topic prefix shares the message limit, so re-check a message that was already flagged.
+			if (field('message').getAttribute('aria-invalid') === 'true') validate('message');
+		});
+	}
+
+	const topicPrefix = () => (selectedTopic ? `[سبب التواصل: ${selectedTopic}]\n` : '');
+	const charCount = (text: string) => Array.from(text).length;
 
 	const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
 	const errorEl = (name: string) => form.querySelector<HTMLElement>(`[data-error="${name}"]`)!;
@@ -124,6 +143,9 @@ function init(form: HTMLFormElement): void {
 				break;
 			case 'message':
 				if (!value) message = MESSAGES.message;
+				else if (charCount(topicPrefix()) + charCount(value) > MAX_MESSAGE_LENGTH) {
+					message = `الرسالة أطول من المسموح. الحد الأقصى ${MAX_MESSAGE_LENGTH - charCount(topicPrefix())} حرفًا.`;
+				}
 				break;
 			case 'consent':
 				if (!(field('consent') as HTMLInputElement).checked) message = MESSAGES.consent;
@@ -148,12 +170,14 @@ function init(form: HTMLFormElement): void {
 		}
 
 		const params = new URLSearchParams(window.location.search);
+		const rawMessage = field('message').value.trim();
+		const message = `${topicPrefix()}${rawMessage}`;
 		const payload: Record<string, unknown> = {
 			name: field('name').value.trim(),
 			company: field('company').value.trim(),
 			mobile: toE164(field('mobile').value),
 			email: field('email').value.trim(),
-			message: field('message').value.trim(),
+			message,
 			lang: 'ar',
 			consent: true,
 			turnstile_token: token,

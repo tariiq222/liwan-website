@@ -1,24 +1,34 @@
 ---
-// Home page, in the order of the approved mock (.mocks/home-v4.html, 2026-11-08).
+// Home page (/): streamlined flow aligned with LiwanOS product identity.
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import AppsRail from '../components/home/AppsRail.astro';
-import PickStrip from '../components/home/PickStrip.astro';
-import PricingGlance from '../components/home/PricingGlance.astro';
+import AiSpotlight from '../components/home/AiSpotlight.astro';
+import Sectors from '../components/home/Sectors.astro';
 import HowSteps from '../components/home/HowSteps.astro';
-import UseCases from '../components/home/UseCases.astro';
-import FeatureGrid from '../components/home/FeatureGrid.astro';
 import FaqSection from '../components/home/FaqSection.astro';
+import ClosingCta from '../components/home/ClosingCta.astro';
 import { t } from '../i18n';
 ---
 
-<Base locale="ar" title={t('ar', 'home.title')} path="/">
+<Base
+	locale="ar"
+	title={t('ar', 'home.title')}
+	description="منصة ليوان: نظام تشغيل عربي موحّد للشركات يجمع إدارة العملاء والمبيعات ورسائل العملاء والمشاريع والموارد البشرية والمالية والدعم والاتصالات وتطبيقات الفريق اليومية مع ليوان AI."
+	path="/"
+>
 	<Hero />
 	<AppsRail />
-	<PickStrip />
-	<PricingGlance />
+
+	<Sectors locale="ar" />
+
+	<AiSpotlight />
 	<HowSteps />
-	<UseCases />
-	<FeatureGrid />
 	<FaqSection />
+	<ClosingCta
+		title="اجمع أعمال شركتك في منصة واحدة"
+		line="تواصل مع فريق المبيعات لتحديد التطبيقات وعدد المستخدمين والبدء مع فريقك."
+		button="تواصل مع المبيعات"
+	/>
 </Base>
+

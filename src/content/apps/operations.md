@@ -1,9 +1,9 @@
 ---
 slug: operations
-order: 7
+order: 14
 icon: clipboard-check
 status: available
-plan: free
+group: team
 name:
   ar: "تطبيق العمليات"
   en: "Operations"

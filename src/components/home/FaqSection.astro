@@ -1,83 +1,143 @@
 ---
-// Home section 8: common questions in one framed column. `<details name="faq">` keeps one answer
-// open at a time without a script. The refund period comes from the public pricing object.
-import Icon from '../Icon.astro';
-import { getPricing } from '../../lib/pricing';
-import { daysLabel } from '../../scripts/pricing-format';
+// Home FAQ section: 5 crisp direct Q&As in one framed column.
+// `<details name="faq">` keeps one answer open at a time without JavaScript.
+// App names come from src/content/apps and claims are gated via claims.ts.
 import { getCollection } from 'astro:content';
-import { localePath } from '../../i18n';
+import Icon from '../Icon.astro';
+import { claim } from '../../config/claims';
+import { localePath, t } from '../../i18n';
 
-const pricing = await getPricing();
-const apps = (await getCollection('apps', ({ data }) => data.status === 'available')).map((e) => e.data).sort((a, b) => a.order - b.order);
-const list = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join('، ')} و${names.at(-1)}` : (names[0] ?? ''));
-// Liwan AI is part of the platform, not an application, so it is named apart.
-const aiName = apps.find((a) => a.slug === 'ai')?.name.ar;
-const freeNames = list(apps.filter((a) => a.plan === 'free' && a.slug !== 'ai').map((a) => a.name.ar));
-const paidNames = list(apps.filter((a) => a.plan === 'paid').map((a) => a.name.ar));
-const refundPeriod = pricing ? daysLabel(pricing.refund_days) : 'فترة الضمان';
+const platform = t('ar', 'brand.platform');
+const apps = (await getCollection('apps', ({ data }) => data.status === 'available'))
+	.map((e) => e.data)
+	.sort((a, b) => a.order - b.order);
 
-const FAQ = [
-	{ q: 'هل أحتاج بطاقة ائتمان؟', a: 'لا. تجرّب 14 يومًا كاملة بلا بطاقة.' },
-	{ q: 'ماذا بعد التجربة؟', a: 'تبقى على التطبيقات المجانية دائمًا، وبياناتك محفوظة.' },
-	{ q: 'هل أسترجع مبلغي؟', a: `نعم، كاملًا خلال ${refundPeriod} من أول دفعة.` },
-	{ q: 'وش التطبيقات المجانية ووش المدفوعة؟', a: `المجانية: ${freeNames}${aiName ? `، ومعها ${aiName}` : ''}. والمدفوعة: ${paidNames}.` },
-	{ q: 'كيف أربط واتساب شركتي؟', a: 'من داخل منصة ليوان بخطوات قليلة. ورسائل واتساب التسويقية تحاسبك عليها ميتا مباشرة.' },
-];
+// Liwan AI is part of the platform, not an application, so it is named separately.
+const aiName = apps.find((a) => a.slug === 'ai')?.name.ar ?? 'ليوان AI';
+const hasTiktok = claim('tiktok') === 'available';
+
+interface FaqItem {
+	q: string;
+	a: string;
+	link?: { href: string; label: string };
+	show: boolean;
+}
+
+const FAQ: FaqItem[] = [
+	{
+		q: `كيف نبدأ العمل على ${platform}؟`,
+		a: 'تتواصل مع فريق المبيعات، ونتفق معك على التطبيقات وعدد المستخدمين والمساحة والسعر المناسب لشركتك، ثم تجهز مساحتك لتبدأ العمل.',
+		link: { href: localePath('ar', '/contact/'), label: 'تواصل مع المبيعات' },
+		show: true,
+	},
+	{
+		q: 'هل يجب تفعيل جميع التطبيقات معًا؟',
+		a: `لا؛ تختار التطبيقات التي يحتاجها فريقك فقط، ويمكنك إضافة تطبيقات أخرى أو تفعيل ${aiName} في أي وقت على البيانات نفسها.`,
+		link: { href: localePath('ar', '/apps/'), label: 'استعرض جميع التطبيقات' },
+		show: true,
+	},
+	{
+		q: hasTiktok ? `كيف يرتبط واتساب وتيك توك مع ${platform}؟` : `كيف يرتبط واتساب مع ${platform}؟`,
+		a: 'بربط رسمي مباشر من داخل المنصة؛ ورسائل واتساب التسويقية تحاسبك عليها ميتا مباشرة.',
+		show: claim('whatsapp') === 'available',
+	},
+	{
+		q: 'أين تُستضاف بيانات شركتي؟',
+		a: 'على خوادم داخل المملكة العربية السعودية، ولكل شركة قاعدة بيانات خاصة ومعزولة.',
+		show: claim('saudiHosting') === 'available',
+	},
+	{
+		q: 'هل يمكننا استيراد بياناتنا الحالية من Excel؟',
+		a: 'نعم؛ تدعم التطبيقات استيراد بيانات عملائك وموظفيك وقوائمك من ملفات Excel لتبدأ العمل سريعًا دون إعادة إدخال.',
+		show: true,
+	},
+].filter((item) => item.show);
 ---
 
 <section class="faq" id="faq">
 	<div class="container">
-	<h2 class="sec" data-reveal>تسأل، ونجيب</h2>
-	<div class="faq-column">
-		<div class="faq-frame" data-reveal>
-			{
-				FAQ.map((item, i) => (
-					<details name="faq" open={i === 0}>
-						<summary>
-							<span>{item.q}</span>
-							<Icon name="plus" size={20} />
-						</summary>
-						<div class="answer">
-							<p>{item.a}</p>
-						</div>
-					</details>
-				))
-			}
+		<div class="head" data-reveal>
+			<span class="eyebrow">الأسئلة الشائعة</span>
+			<h2 class="sec">إجابات واضحة قبل البدء</h2>
 		</div>
 
-		<div class="faq-help" data-reveal>
-			<p>عندك سؤال آخر؟</p>
-			<a class="button" href={localePath('ar', '/contact')}>تواصل معنا</a>
+		<div class="faq-column">
+			<div class="faq-frame" data-reveal>
+				{
+					FAQ.map((item, i) => (
+						<details name="faq" open={i === 0}>
+							<summary>
+								<span>{item.q}</span>
+								<Icon name="plus" size={20} />
+							</summary>
+							<div class="answer">
+								<p>{item.a}</p>
+								{item.link && (
+									<a class="answer-link" href={item.link.href}>
+										<span>{item.link.label}</span>
+										<Icon name="arrow-left" size={15} />
+									</a>
+								)}
+							</div>
+						</details>
+					))
+				}
+			</div>
+
+			<div class="faq-help" data-reveal>
+				<p>هل لديك سؤال آخر؟</p>
+				<a class="button" href={localePath('ar', '/contact/')}>تواصل مع المبيعات</a>
+			</div>
 		</div>
-	</div>
 	</div>
 </section>
 
 <style>
 	.faq {
-		padding-block: 2.5rem clamp(4rem, 3rem + 4vw, 6rem);
+		padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.5rem) clamp(4rem, 3rem + 4vw, 6rem);
+		background: var(--bg);
+		border-top: 1px solid var(--border);
+	}
+	.head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		gap: var(--space-2);
+	}
+	.head h2.sec {
+		margin-bottom: 0;
 	}
 	.faq-column {
 		display: grid;
 		gap: var(--space-6);
 		max-width: 900px;
-		margin: 2.75rem auto 0;
+		margin: 2.25rem auto 0;
 	}
 	.faq-frame {
 		display: grid;
 		gap: 12px;
 	}
 	details {
+		border: 1px solid transparent;
 		border-radius: var(--radius-card);
 		background: var(--surface-muted);
 		overflow: hidden;
+		transition:
+			background-color var(--duration) var(--ease),
+			border-color var(--duration) var(--ease),
+			box-shadow var(--duration) var(--ease);
+	}
+	details[open] {
+		background: var(--surface);
+		border-color: color-mix(in oklab, var(--app-crm) 32%, var(--border));
+		box-shadow: var(--shadow-sm);
 	}
 	summary {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-4);
-		min-height: 68px;
+		min-height: 64px;
 		padding: var(--space-4) var(--space-6);
 		font-size: var(--text-lg);
 		font-weight: 600;
@@ -89,7 +149,10 @@ const FAQ = [
 		display: none;
 	}
 	summary:hover {
-		background: var(--border);
+		background: color-mix(in oklab, var(--app-crm) 6%, var(--surface-muted));
+	}
+	details[open] summary:hover {
+		background: transparent;
 	}
 	summary:focus-visible {
 		outline-offset: -3px;
@@ -97,15 +160,31 @@ const FAQ = [
 	summary :global(svg) {
 		flex-shrink: 0;
 		color: var(--accent);
-		transition: transform var(--duration) var(--ease);
+		transition:
+			transform var(--duration) var(--ease),
+			color var(--duration) var(--ease);
 	}
 	details[open] summary :global(svg) {
 		transform: rotate(45deg);
+		color: var(--accent);
 	}
 	.answer {
 		padding: 0 var(--space-6) var(--space-6);
 		color: var(--text-mid);
 		max-width: 760px;
+	}
+	.answer-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: var(--space-3);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--app-crm-action);
+		text-decoration: none;
+	}
+	.answer-link:hover {
+		text-decoration: underline;
 	}
 	details[open] .answer {
 		animation: answer-in 350ms var(--ease);
@@ -133,6 +212,7 @@ const FAQ = [
 	@media (max-width: 560px) {
 		summary {
 			padding-inline: var(--space-4);
+			font-size: var(--text-base);
 		}
 		.answer {
 			padding-inline: var(--space-4);

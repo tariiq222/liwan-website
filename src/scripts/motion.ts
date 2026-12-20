@@ -10,11 +10,23 @@ const reveal = new IntersectionObserver(
 			reveal.unobserve(entry.target);
 		}
 	},
-	{ rootMargin: '0px 0px -8% 0px', threshold: 0.15 },
+	{ rootMargin: '0px 0px -4% 0px', threshold: 0.01 },
 );
+
+function revealInView(root: ParentNode = document): void {
+	const vh = window.innerHeight || 800;
+	root.querySelectorAll<HTMLElement>('[data-reveal], .mark-anim').forEach((el) => {
+		const rect = el.getBoundingClientRect();
+		if (rect.top < vh && rect.bottom > 0) {
+			el.classList.add('is-in');
+			reveal.unobserve(el);
+		}
+	});
+}
 
 export function observeReveal(root: ParentNode = document): void {
 	root.querySelectorAll('[data-reveal], .mark-anim').forEach((el) => reveal.observe(el));
+	revealInView(root);
 }
 
 function trackSpotlight(event: PointerEvent): void {
@@ -26,4 +38,6 @@ function trackSpotlight(event: PointerEvent): void {
 }
 
 observeReveal();
+window.addEventListener('hashchange', () => requestAnimationFrame(() => revealInView()));
+window.addEventListener('load', () => revealInView(), { once: true });
 document.addEventListener('pointermove', trackSpotlight, { passive: true });

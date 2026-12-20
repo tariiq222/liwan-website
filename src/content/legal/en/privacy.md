@@ -11,7 +11,7 @@ summary:
   - Liwan AI may send data you have consented to an external model provider, and never without your consent.
 ---
 
-This policy explains what data we collect, why, who we share it with, and how to reach us about it. The responsible company is {{LEGAL_ENTITY_NAME}} (commercial registration no. {{COMMERCIAL_REGISTRATION_NUMBER}}, registered address: {{REGISTERED_ADDRESS}}), called "LiwanOS" below.
+This policy explains what data we collect, why, who we share it with, and how to reach us about it. The responsible company is <mark class="legal-gap">To be completed before publication: the company's legal name</mark> (commercial registration no. <mark class="legal-gap">To be completed before publication: the commercial registration number</mark>, registered address: <mark class="legal-gap">To be completed before publication: the registered address</mark>), called "LiwanOS" below.
 
 ## Our website
 
@@ -21,14 +21,13 @@ What happens when you open the website:
 
 - It loads fonts from Google Fonts, so Google receives your IP address.
 - The contact form uses Cloudflare Turnstile to check that you are a person, so Cloudflare receives your IP address.
-- Your light or dark theme choice is kept only in your own browser and never reaches us.
 - If you reach the website from an ad campaign, the campaign details in the page link are sent to the LiwanOS platform with the contact form when you submit it, or with the sign-in link when you open it. This website does not keep them.
 
 ## What we collect when you use the platform
 
 - Account data: your name, company email, company name and permissions.
 - Your company's data: what you and your team enter into the applications, such as customer records, messages, tasks and files.
-- Subscription data: the applications, users, storage, term and price we agreed, invoices, payment dates and bank transfer receipts. {{CONFIRM_CARD_DATA: card details are handled by the payment provider and we do not keep your card number}}.
+- Subscription data: the applications, users, storage, term and price we agreed, invoices, payment dates and bank transfer receipts. <mark class="legal-gap">To be completed before publication: the statement on card data handling</mark>.
 - Operational data: technical logs needed to run and protect the service and to fix faults.
 
 ## Why we use it, and on what basis
@@ -63,13 +62,13 @@ The platform is hosted in Saudi Arabia. Each company has its own separate databa
 
 ## How long we keep it
 
-We keep your data while your subscription lasts. After an account ends we return your data on request in a common format, keep it for {{RETENTION_PERIOD}}, then delete it, except what the law requires us to keep.
+We keep your data while your subscription lasts. After an account ends we return your data on request in a common format, keep it for <mark class="legal-gap">To be completed before publication: the data retention period</mark>, then delete it, except what the law requires us to keep.
 
 ## Your rights
 
-You can ask to see your personal data, get a copy of it, correct it, delete it, or object to how it is processed, as far as the law allows. Send your request through: {{PRIVACY_REQUEST_CHANNEL}}. We verify who you are first, then reply within a reasonable time. If your request concerns the customer data of a company using the platform, that company is the controller, and we may refer you to it.
+You can ask to see your personal data, get a copy of it, correct it, delete it, or object to how it is processed, as far as the law allows. Send your request through: <mark class="legal-gap">To be completed before publication: the channel for privacy requests</mark>. We verify who you are first, then reply within a reasonable time. If your request concerns the customer data of a company using the platform, that company is the controller, and we may refer you to it.
 
-If you believe we have not handled your data as the law requires, you can complain to the competent authority in the Kingdom: {{COMPETENT_AUTHORITY}}.
+If you believe we have not handled your data as the law requires, you can complain to the competent authority in the Kingdom: <mark class="legal-gap">To be completed before publication: the authority that receives complaints</mark>.
 
 ## Protecting data
 

@@ -39,12 +39,15 @@ and served by nginx with `nginx.conf.template`:
   `noindex, nofollow` in the Openship project env. Production leaves it unset (empty, header not sent).
 - Openship project settings: build kind `dockerfile`, runtime `docker` (not `bare`), port `8080`,
   env `ROBOTS_TAG` (staging only).
+- `PUBLIC_TURNSTILE_SITE_KEY` (the public Turnstile site key, never the secret) is read at build
+  time, so Openship must pass it as a **build argument**, beside `ROBOTS_TAG`. A runtime env
+  variable is too late: without it the contact form is built disabled.
 - The container listens on port 8080 (port 80 belongs to the Openship edge on the server).
 
 Test locally:
 
 ```bash
-docker build -t liwan-site .
+docker build -t liwan-site --build-arg PUBLIC_TURNSTILE_SITE_KEY="<site key>" .
 docker run --rm -p 8080:8080 -e ROBOTS_TAG="noindex, nofollow" liwan-site
 ```
 
@@ -96,6 +99,6 @@ Alternative: revert the bad commit on `main`; auto-deploy ships the revert.
 ```bash
 curl -sI https://liwan-staging.57.129.1.204.sslip.io/
 curl -sI https://liwan-staging.57.129.1.204.sslip.io/apps/crm/
-curl -sI https://liwan-staging.57.129.1.204.sslip.io/pricing/
+curl -sI https://liwan-staging.57.129.1.204.sslip.io/contact/
 curl -sI https://liwan-staging.57.129.1.204.sslip.io/nope/    # expect 404
 ```

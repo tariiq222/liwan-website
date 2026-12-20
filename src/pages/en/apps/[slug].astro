@@ -1,6 +1,24 @@
 ---
+// Standalone English application page (/en/apps/[slug]/):
+// Renders all 15 LiwanOS apps with contextual HeroMesh, exact official app color tokens,
+// key highlights, screenshots, value-add pillars, core capabilities,
+// claim-gated cross-app integrations, Coming Soon items, FAQ, other apps strip, and Closing CTA.
+import { ARABIC_UI_NOTE, enScreenAlt } from '../../../lib/screens';
 import { getCollection } from 'astro:content';
-import AppView from '../../../views/AppView.astro';
+import Base from '../../../layouts/Base.astro';
+import HeroMesh from '../../../components/HeroMesh.astro';
+import Section from '../../../components/Section.astro';
+import Icon from '../../../components/Icon.astro';
+import SystemFrame from '../../../components/apps/SystemFrame.astro';
+import BeforeAfter from '../../../components/apps/BeforeAfter.astro';
+import Mark from '../../../components/Mark.astro';
+import FaqList from '../../../components/FaqList.astro';
+import { getAppPageEn } from '../../../data/apps-en';
+import { claim } from '../../../config/claims';
+import { SITE_URL } from '../../../config/site';
+import { appColorStyle } from '../../../lib/app-color';
+import { loginUrl } from '../../../lib/links';
+import { localePath, t } from '../../../i18n';
 
 export async function getStaticPaths() {
 	const apps = await getCollection('apps', ({ data }) => data.status !== 'hidden');
@@ -8,6 +26,857 @@ export async function getStaticPaths() {
 }
 
 const { app } = Astro.props;
+const { name, headline, summary, slug, icon, group, status } = app.data;
+const page = getAppPageEn(slug);
+const platform = t('en', 'brand.platform');
+const contact = localePath('en', '/contact/');
+
+const heroVariant = slug === 'ai' ? 'ai' : group === 'specialized' ? 'app' : 'base';
+
+const all = (await getCollection('apps', ({ data }) => data.status !== 'hidden'))
+	.map((entry) => entry.data)
+	.sort((a, b) => a.order - b.order);
+
+const bySlug = new Map(all.map((entry) => [entry.slug, entry]));
+const otherApps = all.filter((entry) => entry.slug !== slug);
+
+const integrations = (page?.integrations ?? []).flatMap((item) => {
+	const state = item.claim ? claim(item.claim) : 'available';
+	const target = item.to === 'platform' ? undefined : bySlug.get(item.to);
+	if (state === 'hidden' || (item.to !== 'platform' && !target)) return [];
+	return [{ ...item, target, soon: state === 'soon' }];
+});
+
+const soonItems = (page?.soon ?? []).filter((item) => claim(item.claim) === 'soon');
+
+const pageUrl = `${SITE_URL}${localePath('en', `/apps/${slug}/`)}`;
+const appsIndexUrl = `${SITE_URL}${localePath('en', '/apps/')}`;
+
+const structuredData = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: platform, item: `${SITE_URL}/en/` },
+			{ '@type': 'ListItem', position: 2, name: 'Apps', item: appsIndexUrl },
+			{ '@type': 'ListItem', position: 3, name: name.en, item: pageUrl },
+		],
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'SoftwareApplication',
+		name: `${name.en} — ${platform}`,
+		applicationCategory: 'BusinessApplication',
+		operatingSystem: 'Web',
+		inLanguage: 'en',
+		description: page?.seoDescription ?? summary.en,
+		url: pageUrl,
+	},
+	...(page && page.faqs.length > 0
+		? [
+				{
+					'@context': 'https://schema.org',
+					'@type': 'FAQPage',
+					mainEntity: page.faqs.map((item) => ({
+						'@type': 'Question',
+						name: item.q,
+						acceptedAnswer: { '@type': 'Answer', text: item.a },
+					})),
+				},
+			]
+		: []),
+];
 ---
 
-<AppView locale="en" app={app} />
+<Base
+	locale="en"
+	title={name.en}
+	description={page?.seoDescription ?? summary.en}
+	path={`/apps/${slug}/`}
+>
+	{structuredData.map((schema) => <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+
+	{/* 1. HERO */}
+	<section class="hero" style={appColorStyle({ slug, group })}>
+		<HeroMesh variant={heroVariant} />
+		<div class="container hero-inner">
+			<nav class="crumbs" aria-label="Breadcrumb">
+				<a href={localePath('en', '/')}>Home</a>
+				<span aria-hidden="true">/</span>
+				<a href={localePath('en', '/apps/')}>Apps</a>
+				<span aria-hidden="true">/</span>
+				<span aria-current="page">{name.en}</span>
+			</nav>
+
+			<div class="hero-meta">
+				<span class:list={['badge', status === 'soon' ? 'soon' : 'available']}>
+					{status === 'soon' ? 'Soon' : 'Available now'}
+				</span>
+				<span class="app-pill">
+					<span class="app-pill-tile">
+						<Icon name={icon} size={16} />
+					</span>
+					{name.en}
+				</span>
+				{
+					page?.personaBadge && (
+						<span class="persona-pill">
+							<Icon name="briefcase" size={14} />
+							{page.personaBadge}
+						</span>
+					)
+				}
+			</div>
+
+			<h1>{headline.en}</h1>
+			<p class="hero-lead">{page?.subline ?? summary.en}</p>
+
+			<div class="hero-actions">
+				<a class="button large app-cta" href={contact}>Contact sales</a>
+				<a class="button large secondary glass-btn" href={localePath('en', '/apps/')}>
+					All apps
+				</a>
+			</div>
+
+			{
+				page?.highlights && page.highlights.length > 0 && (
+					<ul class="highlights" aria-label={`Key highlights of ${name.en}`}>
+						{page.highlights.map((item) => (
+							<li>
+								<span class="hl-ic" aria-hidden="true">
+									<Icon name="check" size={15} strokeWidth={2.5} />
+								</span>
+								<span>{item}</span>
+							</li>
+						))}
+					</ul>
+				)
+			}
+
+			<div class="hero-screen">
+				<div class="screen-stage">
+					<SystemFrame
+						locale="en"
+						src={`/screens/${slug}-hero.webp`}
+						alt={enScreenAlt(page?.screenAlt ?? `${name.en} workspace inside ${platform}`)}
+						label={page?.screenLabel ?? name.en}
+						caption={ARABIC_UI_NOTE}
+						priority
+						id={`hero-screen-${slug}`}
+					/>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	{/* 2. BEFORE / WITH */}
+	{
+		page && (
+			<Section id="before-after" eyebrow="What changes" title={page.pains.title} lead={page.pains.lead}>
+				<BeforeAfter
+					items={page.pains.rows}
+					appName={name.en}
+					appIcon={icon}
+					beforeLabel={`Before ${platform}`}
+					afterLabel={`With ${name.en}`}
+					dir="ltr"
+					style={appColorStyle({ slug, group })}
+				/>
+			</Section>
+		)
+	}
+
+	{/* 3. VALUE-ADD PILLARS */}
+	{
+		page && (
+			<Section
+				id="value"
+				tone="sunken"
+				eyebrow="Business impact"
+				title={page.valueTitle}
+				lead={page.valueLead}
+			>
+				<div class="roles-bar" style={appColorStyle({ slug, group })} data-reveal>
+					<span class="roles-label">Built for:</span>
+					<ul class="roles-list">
+						{page.roles.map((role) => (
+							<li>{role}</li>
+						))}
+					</ul>
+				</div>
+
+				<div class="value-grid" style={appColorStyle({ slug, group })}>
+					{page.valuePillars.map((pillar, i) => (
+						<article class="value-card card" data-reveal style={`--i: ${i % 2}`}>
+							<div class="value-top">
+								<span class="value-ic">
+									<Icon name={pillar.icon} size={22} />
+								</span>
+								<span class="value-impact">{pillar.impact}</span>
+							</div>
+							<h3>{pillar.title}</h3>
+							<p>{pillar.detail}</p>
+						</article>
+					))}
+				</div>
+			</Section>
+		)
+	}
+
+	{/* 3. CORE CAPABILITIES + DETAIL SCREENSHOT */}
+	{
+		page && (
+			<Section
+				id="capabilities"
+				eyebrow="Inside the app"
+				title={page.capabilitiesTitle}
+				lead={page.capabilitiesLead}
+			>
+				<div class="cap-grid" style={appColorStyle({ slug, group })}>
+					{page.capabilities.map((cap, i) => (
+						<article class="cap-card card" data-reveal style={`--i: ${i % 2}`}>
+							<div class="cap-head">
+								<span class="cap-ic">
+									<Icon name={cap.icon} size={20} />
+								</span>
+								<h3>{cap.title}</h3>
+							</div>
+							<ul class="cap-points">
+								{cap.points.map((point) => (
+									<li>
+										<Icon name="check" size={16} strokeWidth={2.4} />
+										<span>{point}</span>
+									</li>
+								))}
+							</ul>
+						</article>
+					))}
+				</div>
+
+				<div class="detail-screen">
+					<SystemFrame
+						locale="en"
+						src={`/screens/${slug}-detail.webp`}
+						alt={enScreenAlt(page.detailScreenAlt)}
+						label={page.detailScreenLabel}
+						caption={ARABIC_UI_NOTE}
+						id={`detail-screen-${slug}`}
+					/>
+				</div>
+			</Section>
+		)
+	}
+
+	{/* 4. CROSS-APP INTEGRATIONS */}
+	{
+		integrations.length > 0 && (
+			<Section
+				id="integrations"
+				tone="sunken"
+				eyebrow="Connected platform"
+				title={`Works natively across ${platform}`}
+				lead={page?.integrationsLead}
+			>
+				<div class="int-grid">
+					{integrations.map((item, i) => {
+						const isLink = Boolean(item.target);
+						const Tag = isLink ? 'a' : 'div';
+						return (
+							<Tag
+								class="int-card card"
+								href={item.target ? localePath('en', `/apps/${item.target.slug}/`) : undefined}
+								data-reveal
+								style={`--i: ${i % 2}; ${item.target ? appColorStyle(item.target) : ''}`}
+							>
+								<div class="int-top">
+									<span class:list={['int-tile', { 'is-platform': !item.target }]}>
+										<Icon name={item.target ? item.target.icon : 'layers'} size={20} />
+									</span>
+									<div class="int-meta">
+										<strong>{item.target ? item.target.name.en : platform}</strong>
+										<span>{item.role}</span>
+									</div>
+									{item.soon && <span class="badge soon">Soon</span>}
+								</div>
+								<p class="int-benefit">{item.benefit}</p>
+								{isLink && (
+									<span class="int-link">
+										Explore {item.target!.name.en} <Icon name="arrow-right" size={15} />
+									</span>
+								)}
+							</Tag>
+						);
+					})}
+				</div>
+			</Section>
+		)
+	}
+
+	{/* 5. CLAIM-GATED COMING SOON ITEMS */}
+	{
+		soonItems.length > 0 && (
+			<Section
+				id="roadmap"
+				eyebrow="Coming soon"
+				title={`Coming soon to ${name.en}`}
+				lead="Built with the same permission boundaries and data isolation—available automatically when released."
+			>
+				<div class="soon-grid">
+					{soonItems.map((item, i) => (
+						<article class="soon-card card" data-reveal style={`--i: ${i % 2}`}>
+							<span class="badge soon">Soon</span>
+							<h3>{item.title}</h3>
+							<p>{item.line}</p>
+						</article>
+					))}
+				</div>
+			</Section>
+		)
+	}
+
+	{/* 6. FAQ */}
+	{
+		page && page.faqs.length > 0 && (
+			<Section
+				id="faq"
+				tone={soonItems.length > 0 ? 'sunken' : 'plain'}
+				eyebrow="Frequently asked questions"
+				title={`Common questions about ${name.en}`}
+				align="center"
+			>
+				<FaqList items={page.faqs} group={`en-faq-${slug}`} />
+			</Section>
+		)
+	}
+
+	{/* 7. OTHER APPS STRIP */}
+	<section class="other-apps" aria-label={`Other ${platform} apps`}>
+		<div class="container">
+			<header class="other-head">
+				<h2>Explore the rest of {platform}</h2>
+				<a class="other-all" href={localePath('en', '/apps/')}>
+					All apps <Icon name="arrow-right" size={16} />
+				</a>
+			</header>
+			<ul class="other-strip">
+				{
+					otherApps.map((other) => (
+						<li>
+							<a href={localePath('en', `/apps/${other.slug}/`)} style={appColorStyle(other)}>
+								<span class="other-tile">
+									<Icon name={other.icon} size={18} />
+								</span>
+								<span class="other-name">{other.name.en}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	{/* 8. CLOSING CTA */}
+	<section class="closing">
+		<div class="container closing-inner">
+			<Mark size={88} inverted animated />
+			<h2>{page?.closingTitle ?? `Get started with ${name.en}`}</h2>
+			<p>{page?.closingLine ?? summary.en}</p>
+			<div class="closing-actions">
+				<a class="button large white" href={contact}>Contact sales</a>
+				<a class="button large secondary outline" href={loginUrl('en')} data-app-link>Sign in</a>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	/* Hero */
+	.hero {
+		position: relative;
+		overflow: clip;
+		isolation: isolate;
+		padding-block: clamp(2rem, 1.5rem + 2vw, 3.25rem) clamp(3rem, 2rem + 3vw, 4.5rem);
+		text-align: center;
+		background: var(--bg);
+	}
+	.hero-inner {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		justify-items: center;
+		gap: var(--space-4);
+	}
+	.crumbs {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		font-size: var(--text-xs);
+		color: var(--text-muted);
+	}
+	.crumbs a {
+		color: var(--text-muted);
+		text-decoration: none;
+	}
+	.crumbs a:hover {
+		color: var(--text);
+		text-decoration: underline;
+	}
+	.hero-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+	}
+	.app-pill,
+	.persona-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 4px 12px 4px 6px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-full);
+		background: color-mix(in srgb, var(--surface) 90%, transparent);
+		font-size: var(--text-xs);
+		font-weight: 600;
+		color: var(--text);
+	}
+	.persona-pill {
+		padding: 5px 12px;
+		color: var(--text-mid);
+	}
+	.app-pill-tile {
+		width: 24px;
+		height: 24px;
+		display: grid;
+		place-items: center;
+		border-radius: var(--radius-full);
+		background: var(--app-tile);
+		color: var(--app-on);
+	}
+	.hero h1 {
+		font-size: clamp(2rem, 1.25rem + 3.2vw, 3.5rem);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		max-width: 20ch;
+	}
+	.hero-lead {
+		max-width: 680px;
+		font-size: var(--text-lg);
+		color: var(--text-mid);
+		line-height: 1.65;
+	}
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+		margin-top: var(--space-2);
+	}
+	.app-cta {
+		background: var(--app-action, var(--accent));
+	}
+	.app-cta:hover {
+		background: color-mix(in srgb, var(--app-action, var(--accent)) 88%, var(--ink));
+	}
+	.glass-btn {
+		background: color-mix(in srgb, var(--surface) 86%, transparent);
+	}
+	.highlights {
+		list-style: none;
+		margin: var(--space-2) 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px 18px;
+		max-width: 820px;
+		text-align: start;
+	}
+	.highlights li {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		padding: 10px 14px;
+		border: 1px solid color-mix(in srgb, var(--surface) 60%, var(--border));
+		border-radius: var(--radius);
+		background: color-mix(in srgb, var(--surface) 86%, transparent);
+		font-size: var(--text-sm);
+		color: var(--text);
+		line-height: 1.5;
+	}
+	.hl-ic {
+		width: 22px;
+		height: 22px;
+		flex: none;
+		display: grid;
+		place-items: center;
+		border-radius: var(--radius-full);
+		background: color-mix(in oklab, var(--app-tint, var(--ink)) 14%, var(--surface));
+		color: var(--app-tint-action, var(--ink));
+		margin-top: 1px;
+	}
+
+	/* Screenshots */
+	.hero-screen {
+		width: 100%;
+		max-width: 1080px;
+		margin-top: var(--space-6);
+		text-align: start;
+	}
+	.screen-stage {
+		padding: 8px;
+		border-radius: calc(var(--radius-lg) + 8px);
+		background: color-mix(in srgb, var(--surface) 60%, transparent);
+		border: 1px solid color-mix(in srgb, var(--surface) 75%, var(--border));
+		box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--ink) 18%, transparent);
+	}
+	.detail-screen {
+		margin-top: var(--space-8);
+		max-width: 1040px;
+		margin-inline: auto;
+	}
+
+	/* Roles & Value pillars */
+	.roles-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-4) var(--space-6);
+		margin-bottom: var(--space-6);
+		border: 1px solid color-mix(in oklab, var(--app-tint, var(--border)) 24%, var(--border));
+		border-radius: var(--radius-card);
+		background: var(--surface);
+	}
+	.roles-label {
+		font-size: var(--text-sm);
+		font-weight: 700;
+		color: var(--text-muted);
+	}
+	.roles-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.roles-list li {
+		padding: 4px 12px;
+		border-radius: var(--radius-full);
+		background: color-mix(in oklab, var(--app-tint, var(--ink)) 12%, var(--surface));
+		color: var(--app-tint-action, var(--ink));
+		font-size: var(--text-xs);
+		font-weight: 600;
+	}
+	.value-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-6);
+	}
+	.value-card {
+		display: grid;
+		align-content: start;
+		gap: var(--space-3);
+	}
+	.value-top {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+	}
+	.value-ic {
+		width: 44px;
+		height: 44px;
+		display: grid;
+		place-items: center;
+		border-radius: var(--radius);
+		background: color-mix(in oklab, var(--app-tint, var(--ink)) 12%, var(--surface));
+		color: var(--app-tint-action, var(--ink));
+	}
+	.value-impact {
+		padding: 4px 10px;
+		border-radius: var(--radius-full);
+		background: var(--surface-muted);
+		color: var(--text-mid);
+		font-size: var(--text-xs);
+		font-weight: 600;
+	}
+	.value-card h3 {
+		font-size: var(--text-xl);
+	}
+	.value-card p {
+		color: var(--text-mid);
+		font-size: var(--text-sm);
+	}
+
+	/* Capabilities */
+	.cap-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-6);
+	}
+	.cap-card {
+		display: grid;
+		align-content: start;
+		gap: var(--space-4);
+	}
+	.cap-head {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+	}
+	.cap-ic {
+		width: 40px;
+		height: 40px;
+		flex: none;
+		display: grid;
+		place-items: center;
+		border-radius: var(--radius);
+		background: var(--app-tile);
+		color: var(--app-on);
+	}
+	.cap-head h3 {
+		font-size: var(--text-lg);
+	}
+	.cap-points {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: var(--space-3);
+	}
+	.cap-points li {
+		display: flex;
+		align-items: flex-start;
+		gap: 10px;
+		font-size: var(--text-sm);
+		color: var(--text-mid);
+		line-height: 1.65;
+	}
+	.cap-points :global(svg) {
+		flex: none;
+		margin-top: 4px;
+		color: var(--app-tint-action, var(--accent));
+	}
+
+	/* Integrations */
+	.int-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-6);
+	}
+	.int-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		color: var(--text);
+		text-decoration: none;
+		transition:
+			transform var(--duration) var(--ease),
+			border-color var(--duration) var(--ease),
+			box-shadow var(--duration) var(--ease);
+	}
+	a.int-card:hover {
+		transform: translateY(-2px);
+		border-color: color-mix(in oklab, var(--app-tint, var(--border-strong)) 45%, var(--border));
+		box-shadow: var(--shadow);
+	}
+	.int-top {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+	}
+	.int-tile {
+		width: 42px;
+		height: 42px;
+		flex: none;
+		display: grid;
+		place-items: center;
+		border-radius: var(--radius);
+		background: var(--app-tile, var(--ink));
+		color: var(--app-on, var(--on-accent));
+	}
+	.int-tile.is-platform {
+		background: var(--ink);
+		color: var(--on-accent);
+	}
+	.int-meta {
+		display: grid;
+		margin-inline-end: auto;
+	}
+	.int-meta strong {
+		font-size: var(--text-base);
+	}
+	.int-meta span {
+		font-size: var(--text-xs);
+		color: var(--text-muted);
+		font-weight: 600;
+	}
+	.int-benefit {
+		color: var(--text-mid);
+		font-size: var(--text-sm);
+		line-height: 1.65;
+	}
+	.int-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: auto;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--app-tint-action, var(--accent));
+	}
+
+	/* Soon items */
+	.soon-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+	.soon-card {
+		display: grid;
+		align-content: start;
+		justify-items: start;
+		gap: var(--space-2);
+	}
+	.soon-card h3 {
+		font-size: var(--text-lg);
+	}
+	.soon-card p {
+		color: var(--text-mid);
+		font-size: var(--text-sm);
+	}
+
+	/* Other apps strip */
+	.other-apps {
+		padding-block: var(--space-12);
+		border-top: 1px solid var(--border);
+		background: var(--bg);
+	}
+	.other-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-3);
+		margin-bottom: var(--space-6);
+	}
+	.other-head h2 {
+		font-size: var(--text-2xl);
+	}
+	.other-all {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.other-all:hover {
+		text-decoration: underline;
+	}
+	.other-strip {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+	.other-strip a {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		padding: 8px 14px 8px 8px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--surface);
+		color: var(--text);
+		text-decoration: none;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		transition:
+			border-color var(--duration) var(--ease),
+			transform var(--duration) var(--ease);
+	}
+	.other-strip a:hover {
+		transform: translateY(-2px);
+		border-color: color-mix(in oklab, var(--app-tint, var(--border-strong)) 45%, var(--border));
+	}
+	.other-tile {
+		width: 32px;
+		height: 32px;
+		display: grid;
+		place-items: center;
+		border-radius: var(--radius-sm);
+		background: var(--app-tile);
+		color: var(--app-on);
+	}
+
+	/* Closing CTA */
+	.closing {
+		padding-block: clamp(4.5rem, 3rem + 5vw, 7rem);
+		background: var(--ink);
+		color: var(--on-accent);
+		text-align: center;
+	}
+	.closing-inner {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-4);
+	}
+	.closing h2 {
+		font-size: var(--text-display);
+		max-width: 24ch;
+	}
+	.closing p {
+		max-width: 38rem;
+		color: color-mix(in srgb, var(--on-accent) 85%, transparent);
+		font-size: var(--text-lg);
+	}
+	.closing-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-4);
+		margin-top: var(--space-3);
+	}
+	.button.white:not(.secondary):not(.ghost) {
+		background: var(--on-accent);
+		color: var(--ink);
+	}
+	.button.white:not(.secondary):not(.ghost):hover {
+		background: var(--surface-muted);
+	}
+	.button.outline {
+		background: transparent;
+		border-color: color-mix(in srgb, var(--on-accent) 68%, transparent);
+		color: var(--on-accent);
+	}
+	.button.outline:hover {
+		border-color: var(--on-accent);
+		background: color-mix(in srgb, var(--on-accent) 12%, transparent);
+	}
+
+	@media (max-width: 760px) {
+		.highlights,
+		.value-grid,
+		.cap-grid,
+		.int-grid,
+		.soon-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 560px) {
+		.hero-actions,
+		.closing-actions {
+			width: 100%;
+		}
+		.hero-actions .button,
+		.closing-actions .button {
+			flex: 1 1 100%;
+		}
+	}
+</style>

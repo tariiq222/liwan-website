@@ -2,7 +2,8 @@
 // Home closing call to action: an ink block. The footer that follows
 // belong to the layout.
 import Mark from '../Mark.astro';
-import { loginUrl, registerUrl } from '../../lib/links';
+import { loginUrl } from '../../lib/links';
+import { localePath } from '../../i18n';
 
 // The defaults are the home page's copy; application pages pass their own.
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 	button?: string;
 }
 
-const { title = 'جاهز تجمع شركتك في مكان واحد؟', line = 'جرّب كل التطبيقات 14 يومًا مجانًا.', button = 'جرّب 14 يومًا مجانًا' } = Astro.props;
+const { title = 'جاهز تجمع شركتك في مكان واحد؟', line = 'تواصل مع فريق المبيعات لتحديد التطبيقات وعدد المستخدمين المناسبين لشركتك.', button = 'تواصل مع المبيعات' } = Astro.props;
 ---
 
 <section class="closing">
@@ -22,7 +23,7 @@ const { title = 'جاهز تجمع شركتك في مكان واحد؟', line = 
 		<h2 data-reveal style="--i: 1">{title}</h2>
 		<p data-reveal style="--i: 2">{line}</p>
 		<div class="actions" data-reveal style="--i: 3">
-			<a class="button large white" href={registerUrl('ar')} data-app-link>{button}</a>
+			<a class="button large white" href={localePath('ar', '/contact/')}>{button}</a>
 			<a class="button large secondary outline" href={loginUrl('ar')} data-app-link>تسجيل الدخول</a>
 		</div>
 	</div>

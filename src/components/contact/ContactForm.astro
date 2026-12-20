@@ -6,6 +6,13 @@ import { localePath } from '../../i18n';
 
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const ready = Boolean(siteKey);
+const topics = [
+	'عرض مخصّص للنظام',
+	'تحديد التطبيقات وعدد المستخدمين',
+	'إعداد كامل مع فريقنا',
+	'استفسار تقني وأمني',
+	'استفسار عن التطبيقات',
+];
 ---
 
 <div class="card form-card">
@@ -20,6 +27,19 @@ const ready = Boolean(siteKey);
 					</p>
 				)
 			}
+
+			<div class="field">
+				<span class="field-label" id="c-topic-label">سبب التواصل <span class="opt">اختياري</span></span>
+				<div class="chips" role="group" aria-labelledby="c-topic-label" data-topic-group>
+					{
+						topics.map((topic) => (
+							<button type="button" class="chip" data-topic={topic} aria-pressed="false">
+								{topic}
+							</button>
+						))
+					}
+				</div>
+			</div>
 
 			<div class="row">
 				<div class="field">
@@ -131,8 +151,48 @@ const ready = Boolean(siteKey);
 	.narrow {
 		max-width: 16rem;
 	}
-	label {
+	label,
+	.field-label {
 		font-weight: 600;
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		min-height: 36px;
+		padding: 0.35rem 0.85rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius-sm);
+		background: var(--surface);
+		color: var(--text-mid);
+		font: inherit;
+		font-size: var(--text-sm);
+		font-weight: 500;
+		line-height: 1.4;
+		cursor: pointer;
+		transition:
+			background var(--duration) var(--ease),
+			border-color var(--duration) var(--ease),
+			color var(--duration) var(--ease);
+	}
+	.chip:hover:not(:disabled) {
+		border-color: var(--accent);
+		background: var(--surface-muted);
+		color: var(--text);
+	}
+	.chip[aria-pressed='true'] {
+		border-color: var(--accent);
+		background: var(--accent);
+		color: var(--on-accent);
+		font-weight: 600;
+	}
+	.chip:focus-visible {
+		outline: 2px solid var(--focus);
+		outline-offset: 2px;
 	}
 	.opt {
 		color: var(--text-muted);
