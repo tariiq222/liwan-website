@@ -29,7 +29,7 @@ if (entry.data.status === 'final' && /legal-gap/.test(entry.body ?? '')) {
 	throw new Error(`Legal entry ${entry.id} is status: final but still contains legal-gap placeholders.`);
 }
 const { Content, headings } = await render(entry);
-const { title, version, updated, status, summary } = entry.data;
+const { title, version, updated, summary } = entry.data;
 
 // Every legal page stays out of search engines while any one of them is still a draft.
 const noindex = all.some((e) => e.data.status === 'draft');
@@ -41,23 +41,19 @@ const readingAr = minutes === 1 ? 'دقيقة للقراءة' : minutes === 2 ? 
 
 const ui = {
 	ar: {
-		summary: 'بالمختصر',
 		toc: 'فهرس البنود',
 		updated: 'آخر تحديث',
 		version: 'الإصدار',
 		reading: readingAr,
-		draft: 'مسودة قيد المراجعة القانونية. بيانات الشركة النظامية لم تكتمل بعد، وقد يتغير النص قبل الإطلاق.',
 		question: 'سؤال عن هذه الوثيقة؟',
 		contact: 'تواصل معنا',
 		other: 'وثائق أخرى',
 	},
 	en: {
-		summary: 'In short',
 		toc: 'Contents',
 		updated: 'Last updated',
 		version: 'Version',
 		reading: `${minutes} min read`,
-		draft: 'Draft under legal review. The company details are still pending, and the text may change before launch.',
 		question: 'A question about this document?',
 		contact: 'Contact us',
 		other: 'Other documents',
@@ -82,11 +78,6 @@ const iso = updated.toISOString().slice(0, 10);
 				<span>{ui.updated}: <time datetime={iso}>{date}</time></span>
 				<span>{ui.reading}</span>
 			</p>
-			{status === 'draft' && <p class="draft" role="note">{ui.draft}</p>}
-			<section class="brief" aria-labelledby="brief-title">
-				<h2 id="brief-title">{ui.summary}</h2>
-				<ul>{summary.map((s) => <li>{s}</li>)}</ul>
-			</section>
 		</header>
 
 		<div class:list={['layout', { 'has-toc': toc.length > 0 }]}>
@@ -214,32 +205,6 @@ const iso = updated.toISOString().slice(0, 10);
 		color: var(--text-muted);
 		font-size: var(--text-sm);
 	}
-	.draft {
-		margin-block-start: var(--space-4);
-		padding: var(--space-3) var(--space-4);
-		border-radius: var(--radius-sm);
-		background: var(--warning-bg);
-		color: var(--warning-text);
-		font-size: var(--text-sm);
-	}
-	.brief {
-		margin-block-start: var(--space-6);
-		padding: var(--space-4) var(--space-6);
-		border-radius: var(--radius);
-		background: var(--surface-muted);
-		color: var(--text);
-	}
-	.brief h2 {
-		font-size: var(--text-lg);
-		margin-block-end: var(--space-2);
-	}
-	.brief ul {
-		margin: 0;
-		padding-inline-start: 1.25rem;
-		display: grid;
-		gap: var(--space-2);
-	}
-
 	.layout {
 		display: block;
 	}
