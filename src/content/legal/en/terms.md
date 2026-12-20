@@ -11,7 +11,7 @@ summary:
   - Your data is yours, and each company has its own separate database hosted in Saudi Arabia. A full refund is available within 14 days of the first payment under the Refund Policy.
 ---
 
-These terms govern the relationship between you and <mark class="legal-gap">To be completed before publication: the company's legal name</mark> (commercial registration no. <mark class="legal-gap">To be completed before publication: the commercial registration number</mark>, registered address: <mark class="legal-gap">To be completed before publication: the registered address</mark>), referred to in this document as "we" or "us".
+These terms govern the relationship between you and the Liwan platform, referred to in this document as "we" or "us".
 
 ## Definitions
 

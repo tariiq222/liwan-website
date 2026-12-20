@@ -2,8 +2,8 @@
 page: privacy
 locale: en
 title: Privacy Policy
-version: 0.2-draft
-updated: 2026-12-19
+version: 0.3-draft
+updated: 2026-12-20
 status: draft
 summary:
   - This website stores no personal data. The contact form sends your message straight to the LiwanOS platform.
@@ -11,7 +11,7 @@ summary:
   - Liwan AI may send data you have consented to an external model provider, and never without your consent.
 ---
 
-This policy explains what data we collect, why, who we share it with, and how to reach us about it. The responsible company is <mark class="legal-gap">To be completed before publication: the company's legal name</mark> (commercial registration no. <mark class="legal-gap">To be completed before publication: the commercial registration number</mark>, registered address: <mark class="legal-gap">To be completed before publication: the registered address</mark>), called "LiwanOS" below.
+This policy explains what data we collect, why, who we share it with, and how to reach us about it. The responsible party is LiwanOS.
 
 ## Our website
 

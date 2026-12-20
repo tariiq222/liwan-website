@@ -2,8 +2,8 @@
 page: dpa
 locale: en
 title: Data Processing Agreement
-version: 0.1-draft
-updated: 2026-11-08
+version: 0.2-draft
+updated: 2026-12-20
 status: draft
 summary:
   - You are the controller of your customers' data, and we process it for you and on your instructions only.
@@ -11,7 +11,7 @@ summary:
   - On request we return your data in a common format and then delete it.
 ---
 
-This agreement governs the processing of personal data that your company enters into LiwanOS. It is part of the [Terms and Conditions](/en/terms/) and applies to every customer using the platform. The parties are the customer ("controller") and <mark class="legal-gap">To be completed before publication: the company's legal name</mark> ("processor" or "LiwanOS"), commercial registration no. <mark class="legal-gap">To be completed before publication: the commercial registration number</mark>, registered address: <mark class="legal-gap">To be completed before publication: the registered address</mark>.
+This agreement governs the processing of personal data that your company enters into LiwanOS. It is part of the [Terms and Conditions](/en/terms/) and applies to every customer using the platform. The parties are the customer ("controller") and LiwanOS ("processor").
 
 ## Subject and duration
 
