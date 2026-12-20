@@ -2,8 +2,8 @@
 page: refund
 locale: en
 title: Refund Policy
-version: 0.2-draft
-updated: 2026-12-19
+version: 0.3-draft
+updated: 2026-12-20
 status: draft
 summary:
   - A full refund of your first payment if you ask within 14 days of its date, for monthly and annual subscriptions.
@@ -17,7 +17,7 @@ This policy is part of the [Terms and Conditions](/en/terms/), and the terms use
 
 You may get back the first payment you make to us in full, without giving a reason, if you ask within 14 days of its date. The rule applies to monthly and annual subscriptions.
 
-The first payment means the first amount with which you paid an invoice from us. This right arises once for each customer and does not start again when a new agreement is made.
+The first payment means the first amount with which you paid an invoice from us. This right arises once for each customer and does not start again when a new quote is accepted.
 
 ## What the refund covers
 

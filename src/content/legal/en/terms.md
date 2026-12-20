@@ -2,11 +2,11 @@
 page: terms
 locale: en
 title: Terms and Conditions
-version: 0.3-draft
-updated: 2026-12-19
+version: 0.4-draft
+updated: 2026-12-20
 status: draft
 summary:
-  - We agree the applications, users, storage, term and price with you in a written agreement, then issue your invoice.
+  - We set out the applications, users, storage, term and price in a written quote we send you, then issue your invoice.
   - The subscription renews for the same term and amount unless you cancel before the period ends or we agree otherwise. If an amount due is not paid, your account becomes read-only and you can still export your data.
   - Your data is yours, and each company has its own separate database hosted in Saudi Arabia. A full refund is available within 14 days of the first payment under the Refund Policy.
 ---
@@ -15,11 +15,11 @@ These terms govern the relationship between you and <mark class="legal-gap">To b
 
 ## Definitions
 
-- **You or the customer:** the company or professional organization that entered into the agreement with us.
+- **You or the customer:** the company or professional organization that subscribes to the platform.
 - **The platform:** LiwanOS, including its applications and the assistant Liwan AI.
-- **The agreement:** the quote or any other document we agreed with you in writing. It sets out the applications, number of users, storage, term, price and any setup fee or trial period.
+- **The quote:** the written quote we send you, with any change to it that we confirm in writing. It sets out the applications, number of users, storage, term, price and any setup fee or trial period.
 - **The account:** your company's account on the platform.
-- **The period:** the month or year your subscription covers under the agreement.
+- **The period:** the month or year your subscription covers under the quote.
 - **Read-only:** a state in which you can still sign in to the account, view data and export it, while adding, editing and sending from the platform stop.
 
 ## Who can use LiwanOS
@@ -28,9 +28,9 @@ The platform is for companies and professional organizations that use it for the
 
 You are responsible for the accuracy of the details you give us, for everyone you add to your account, including staff and users, and for protecting sign-in details. Tell us immediately if you learn of unauthorized access to your account.
 
-## How the agreement is formed
+## When these terms apply
 
-The agreement between us is formed, and these terms apply to it, at the first of the following:
+These terms apply to you at the first of the following:
 
 - you accept the quote;
 - you pay the invoice;
@@ -42,7 +42,7 @@ This must be done by a person authorized to contract on your company's behalf. W
 
 If the documents that govern our relationship conflict, the following applies:
 
-1. The agreement, on commercial matters, which are the applications, number of users, storage, term, price, setup fee, trial and payment dates.
+1. The quote, on commercial matters, which are the applications, number of users, storage, term, price, setup fee, trial and payment dates.
 2. The [Data Processing Agreement](/en/dpa/), on the processing of personal data.
 3. The [Refund Policy](/en/refund/), on refunds.
 4. These terms, on everything else.
@@ -51,19 +51,19 @@ The Refund Policy and the Data Processing Agreement are part of these terms.
 
 ## What the platform provides
 
-The platform is a set of applications that work together in one place, with the assistant Liwan AI. Your right of use is limited to the applications, number of users and storage set out in the agreement. If you need more, ask for a change to the agreement.
+The platform is a set of applications that work together in one place, with the assistant Liwan AI. Your right of use is limited to the applications, number of users and storage set out in the quote. If you need more, ask for a change to the quote.
 
 We may add applications or change features. If a change materially reduces what we agreed, we tell you a reasonable time before it takes effect.
 
 ## Price, invoices and tax
 
-- The price is the amount set out in the agreement, plus the setup fee if the agreement provides for one.
-- After the agreement we issue you an invoice with the amount and the due date.
+- The price is the amount set out in the quote, plus the setup fee if the quote provides for one.
+- After you accept the quote we issue you an invoice with the amount and the due date.
 - Prices and tax are as shown on the invoice. If a tax becomes due by law on our services, it applies from the date it becomes due and is shown on the invoice.
 
 ## Trial period
 
-A trial period is optional. It is granted only if the agreement provides for it, and for the period stated there. If it is granted, the following applies:
+A trial period is optional. It is granted only if the quote provides for it, and for the period stated there. If it is granted, the following applies:
 
 - Your account is active from the start of the trial.
 - We issue the invoice 7 days before the trial ends, or at its start if the trial is shorter than that. It is due on the day the trial ends.
@@ -79,7 +79,7 @@ A trial period is optional. It is granted only if the agreement provides for it,
 
 ## Renewal
 
-- The subscription renews automatically at the end of each period for the same term and amount, unless we make a new agreement with you or you cancel the subscription before the period ends.
+- The subscription renews automatically at the end of each period for the same term and amount, unless you accept a new quote from us or you cancel the subscription before the period ends.
 - We tell you the renewal date before it arrives.
 - The price changes only by prior notice before the next period begins, and you may cancel the subscription before it begins if the new price does not suit you.
 - We charge the renewal amount to your card automatically only if you saved the card and agreed to automatic charging. Otherwise we issue an invoice that you pay by card or bank transfer.
@@ -94,11 +94,11 @@ A trial period is optional. It is granted only if the agreement provides for it,
 - If you do not pay a renewal invoice on time, we tell you and allow a reasonable period, which is stated on the invoice. If that period ends without payment, your account becomes read-only.
 - The first invoice after a trial and the rejection of a transfer receipt follow the dates in the "Trial period" and "Payment methods" sections.
 - Your account is reopened after you pay the amount due.
-- If the first invoice remains unpaid 30 days after the trial ends, the invoice is cancelled and the agreement ends.
+- If the first invoice remains unpaid 30 days after the trial ends, the invoice is cancelled, the quote lapses and the subscription ends.
 
 ## Intellectual property and licence
 
-The platform, its design, logos and software belong to us or are licensed to us. We grant you a limited, non-exclusive, non-transferable licence to use the platform for your business, within the limits of the agreement and for as long as your subscription or trial lasts. You may not copy, resell or reverse-engineer the platform.
+The platform, its design, logos and software belong to us or are licensed to us. We grant you a limited, non-exclusive, non-transferable licence to use the platform for your business, within the limits of the quote and for as long as your subscription or trial lasts. You may not copy, resell or reverse-engineer the platform.
 
 ## Third-party fees and payment gateways
 
@@ -127,7 +127,7 @@ You may not use the platform to:
 
 ## Suspension for breach
 
-If you materially breach these terms, we send you a notice that describes the breach and allows a reasonable period to remedy it. If it is not remedied within that period, we may suspend the account or end the agreement.
+If you materially breach these terms, we send you a notice that describes the breach and allows a reasonable period to remedy it. If it is not remedied within that period, we may suspend the account or end the subscription.
 
 We may suspend the account immediately, only to the extent needed, if waiting would expose the platform or other customers to harm or if the law requires the suspension. We tell you the reason as soon as possible unless the law prevents us.
 
@@ -190,7 +190,7 @@ We may update these terms. When we make a material change, we send you a notice 
 
 - If any section becomes void or unenforceable, the other sections remain in force.
 - If you or we delay in claiming a right, this is not a waiver of it.
-- Sections that by their nature should continue after the agreement ends remain in force, including intellectual property, amounts due, data after the end, limits of liability and governing law.
+- Sections that by their nature should continue after the subscription ends remain in force, including intellectual property, amounts due, data after the end, limits of liability and governing law.
 
 ## Language
 
