@@ -26,7 +26,7 @@ export const en: Record<keyof typeof ar, string> = {
 	'page.apps': 'Apps',
 	'page.security': 'Security & Data',
 	'page.contact': 'Contact us',
-	'page.terms': 'Terms of Service',
+	'page.terms': 'Terms and Conditions',
 	'page.privacy': 'Privacy Policy',
 	'page.refund': 'Refund Policy',
 	'page.dpa': 'Data Processing Agreement',
