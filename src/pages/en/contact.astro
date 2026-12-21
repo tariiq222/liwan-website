@@ -7,8 +7,8 @@ import Base from '../../layouts/Base.astro';
 import HeroMesh from '../../components/HeroMesh.astro';
 import Section from '../../components/Section.astro';
 import Icon from '../../components/Icon.astro';
-import { APP_URL } from '../../config/site';
 import { localePath, t } from '../../i18n';
+import { CONTACT_LIMITS } from '../../scripts/contact-limits';
 import type { IconName } from '../../brand/icons';
 
 const platform = t('en', 'brand.platform');
@@ -17,7 +17,6 @@ const description = `Contact the ${platform} sales team to agree the right appli
 
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const ready = Boolean(siteKey);
-const contactEndpoint = `${APP_URL}/api/commercial/public/contact`;
 
 const topics = [
 	'Tailored product demo',
@@ -106,7 +105,6 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 					method="post"
 					novalidate
 					data-sitekey={siteKey}
-					data-endpoint={contactEndpoint}
 				>
 					<!-- Disabled in HTML; enabled by client script once Turnstile is configured so personal data is never posted natively. -->
 					<fieldset disabled>
@@ -139,32 +137,30 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 						<div class="row">
 							<div class="field">
 								<label for="en-name">Full name</label>
-								<input id="en-name" name="name" autocomplete="name" required aria-describedby="en-e-name" />
+								<input id="en-name" name="name" autocomplete="name" maxlength={CONTACT_LIMITS.name.max} required aria-describedby="en-e-name" />
 								<p class="error" id="en-e-name" data-error="name" role="alert"></p>
 							</div>
 							<div class="field">
 								<label for="en-company">Company name</label>
-								<input id="en-company" name="company" autocomplete="organization" required aria-describedby="en-e-company" />
+								<input id="en-company" name="company" autocomplete="organization" maxlength={CONTACT_LIMITS.company.max} required aria-describedby="en-e-company" />
 								<p class="error" id="en-e-company" data-error="company" role="alert"></p>
 							</div>
 						</div>
 
 						<div class="row">
 							<div class="field">
-								<label for="en-mobile">Saudi mobile number</label>
-								<div class="mobile">
-									<span class="prefix" aria-hidden="true">+966</span>
-									<input
-										id="en-mobile"
-										name="mobile"
-										type="tel"
-										inputmode="tel"
-										autocomplete="tel-national"
-										placeholder="5xxxxxxxx"
-										required
-										aria-describedby="en-e-mobile"
-									/>
-								</div>
+								<label for="en-mobile">Mobile number</label>
+								<input
+									id="en-mobile"
+									name="mobile"
+									type="tel"
+									inputmode="tel"
+									autocomplete="tel"
+									placeholder="05xxxxxxxx or +971501234567"
+									required
+									aria-describedby="en-h-mobile en-e-mobile"
+								/>
+								<p class="hint" id="en-h-mobile">Saudi number or international number with country code (e.g. +971).</p>
 								<p class="error" id="en-e-mobile" data-error="mobile" role="alert"></p>
 							</div>
 							<div class="field">
@@ -176,6 +172,7 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 									inputmode="email"
 									autocomplete="email"
 									placeholder="name@company.com"
+									maxlength={CONTACT_LIMITS.email.max}
 									required
 									aria-describedby="en-e-email"
 								/>
@@ -195,6 +192,7 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 								id="en-message"
 								name="message"
 								rows="5"
+								maxlength={CONTACT_LIMITS.message.max}
 								placeholder="Tell us about the apps you need, your team size, and your company requirements..."
 								required
 								aria-describedby="en-e-message"
@@ -236,22 +234,26 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 </Base>
 
 <script>
-	import { checkEmail, toE164, toLatinDigits } from '../../scripts/contact-validate';
+	import { CONTACT_ENDPOINT, SALES_EMAIL } from '../../config/site';
+	import { CONTACT_LIMITS } from '../../scripts/contact-limits';
+	import { checkCompany, checkEmail, checkMessage, checkName, parseUsers, toE164 } from '../../scripts/contact-validate';
 
+	const ENDPOINT = CONTACT_ENDPOINT;
 	const TURNSTILE_SRC =
 		'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=liwanTurnstileReadyEn';
 	const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
 	const EN_MESSAGES = {
 		name: 'Please enter your name.',
+		nameTooLong: `Your name is too long. The limit is ${CONTACT_LIMITS.name.max} characters.`,
 		company: 'Please enter your company name.',
-		mobile: 'Please enter a valid Saudi mobile number starting with 5.',
+		companyTooLong: `Your company name is too long. The limit is ${CONTACT_LIMITS.company.max} characters.`,
+		mobile: 'Please enter a Saudi mobile number or an international number with the country code (e.g. +971).',
 		emailEmpty: 'Please enter your work email address.',
 		emailMalformed: 'Please enter a valid email address.',
 		emailPersonal: 'Please use your company work email rather than a personal mailbox.',
-		users: 'Please enter a whole number of 1 or more.',
+		users: `Please enter a whole number between ${CONTACT_LIMITS.users.min} and ${CONTACT_LIMITS.users.max}.`,
 		message: 'Please enter your message.',
-		messageTooLong: 'Your message is too long. The limit is 2000 characters.',
 		consent: 'Please agree to the Privacy Policy to continue.',
 		turnstile: 'Please complete the security check.',
 	} as const;
@@ -271,6 +273,7 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 	const TURNSTILE_LOAD_ERROR = 'Unable to load the security check. Please reload the page.';
 	const GENERIC_ERROR = 'Unable to send your message right now. Please try again shortly.';
 	const NETWORK_ERROR = 'Could not reach the service. Please check your connection and try again.';
+	const salesEmail = SALES_EMAIL.trim();
 
 	declare global {
 		interface Window {
@@ -285,7 +288,6 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 	const form = document.querySelector<HTMLFormElement>('form[data-contact-en]');
 	if (form) {
 		const siteKey = form.dataset.sitekey ?? '';
-		const endpoint = form.dataset.endpoint ?? 'https://app.liwanos.com/api/commercial/public/contact';
 		const status = form.querySelector<HTMLElement>('[data-status]')!;
 		const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 		const widget = form.querySelector<HTMLElement>('[data-turnstile]');
@@ -303,17 +305,28 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 			if (input) input.setAttribute('aria-invalid', message ? 'true' : 'false');
 		};
 
+		const setStatusError = (message: string, withFallback = false) => {
+			status.replaceChildren(document.createTextNode(message));
+			if (withFallback && salesEmail) {
+				status.append(document.createTextNode(' Or write to us at '));
+				const link = document.createElement('a');
+				link.href = `mailto:${salesEmail}`;
+				link.textContent = salesEmail;
+				status.append(link, document.createTextNode('.'));
+			}
+			status.dataset.kind = 'error';
+		};
+
 		const clearErrors = () => {
 			for (const el of form.querySelectorAll<HTMLElement>('[data-error]')) {
 				setError(el.dataset.error!, '');
 			}
-			status.textContent = '';
+			status.replaceChildren();
 			status.dataset.kind = '';
 		};
 
 		const showLoadError = () => {
-			status.textContent = TURNSTILE_LOAD_ERROR;
-			status.dataset.kind = 'error';
+			setStatusError(TURNSTILE_LOAD_ERROR);
 		};
 
 		if (siteKey && widget) {
@@ -347,12 +360,18 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 			let message = '';
 			const value = name === 'consent' || name === 'turnstile' ? '' : field(name).value.trim();
 			switch (name) {
-				case 'name':
-					if (!value) message = EN_MESSAGES.name;
+				case 'name': {
+					const res = checkName(value);
+					if (res === 'empty') message = EN_MESSAGES.name;
+					else if (res === 'too_long') message = EN_MESSAGES.nameTooLong;
 					break;
-				case 'company':
-					if (!value) message = EN_MESSAGES.company;
+				}
+				case 'company': {
+					const res = checkCompany(value);
+					if (res === 'empty') message = EN_MESSAGES.company;
+					else if (res === 'too_long') message = EN_MESSAGES.companyTooLong;
 					break;
+				}
 				case 'mobile':
 					if (!toE164(value)) message = EN_MESSAGES.mobile;
 					break;
@@ -364,14 +383,19 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 					break;
 				}
 				case 'users':
-					if (value && (!/^\d{1,6}$/.test(toLatinDigits(value)) || Number(toLatinDigits(value)) < 1)) {
+					if (value && parseUsers(value) === null) {
 						message = EN_MESSAGES.users;
 					}
 					break;
-				case 'message':
-					if (!value) message = EN_MESSAGES.message;
-					else if (Array.from(topicPrefix() + value).length > 2000) message = EN_MESSAGES.messageTooLong;
+				case 'message': {
+					const prefix = topicPrefix();
+					const res = checkMessage(value, prefix);
+					if (res === 'empty') message = EN_MESSAGES.message;
+					else if (res === 'too_long') {
+						message = `Your message is too long. The limit is ${CONTACT_LIMITS.message.max - prefix.length} characters.`;
+					}
 					break;
+				}
 				case 'consent':
 					if (!(field('consent') as HTMLInputElement).checked) message = EN_MESSAGES.consent;
 					break;
@@ -413,10 +437,11 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 				invalid_mobile: 'mobile',
 				consent_required: 'consent',
 			};
-			const text = ERROR_TEXT[code] ?? (httpStatus === 429 ? ERROR_TEXT.rate_limited : GENERIC_ERROR);
-			if (fieldFor[code]) setError(fieldFor[code], text);
-			status.textContent = text;
-			status.dataset.kind = 'error';
+			const hasErrorText = Object.hasOwn(ERROR_TEXT, code);
+			const known = hasErrorText || httpStatus === 429;
+			const text = hasErrorText ? ERROR_TEXT[code] : httpStatus === 429 ? ERROR_TEXT.rate_limited : GENERIC_ERROR;
+			if (Object.hasOwn(fieldFor, code)) setError(fieldFor[code], text);
+			setStatusError(text, !known);
 		};
 
 		form.addEventListener('submit', async (event) => {
@@ -439,8 +464,8 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 				consent: true,
 				turnstile_token: token,
 			};
-			const users = toLatinDigits(field('users').value.trim());
-			if (users) payload.users = Number(users);
+			const users = parseUsers(field('users').value);
+			if (users !== null) payload.users = users;
 			for (const key of UTM_KEYS) {
 				const value = params.get(key);
 				if (value) payload[key] = value.slice(0, 200);
@@ -450,7 +475,7 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 			status.textContent = 'Sending your message...';
 			status.dataset.kind = 'info';
 			try {
-				const response = await fetch(endpoint, {
+				const response = await fetch(ENDPOINT, {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
 					signal: AbortSignal.timeout(15000),
@@ -469,12 +494,13 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 					code?: string;
 				} | null;
 				const code = typeof body?.error === 'string' ? body.error : (body?.error?.code ?? body?.code ?? '');
-				if (!ERROR_TEXT[code]) console.error(`[contact] ${endpoint} answered HTTP ${response.status}`, body);
+				if (!Object.hasOwn(ERROR_TEXT, code) && response.status !== 429) {
+					console.error(`[contact] ${ENDPOINT} answered HTTP ${response.status}`, body);
+				}
 				showFailure(code, response.status);
 			} catch (error) {
-				console.error(`[contact] ${endpoint} unreachable`, error);
-				status.textContent = NETWORK_ERROR;
-				status.dataset.kind = 'error';
+				console.error(`[contact] ${ENDPOINT} unreachable`, error);
+				setStatusError(NETWORK_ERROR, true);
 			} finally {
 				submit.disabled = false;
 				token = '';
@@ -737,23 +763,9 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 	[aria-invalid='true'] {
 		border-color: var(--warning) !important;
 	}
-	.mobile {
-		display: flex;
-		align-items: stretch;
-	}
-	.mobile .prefix {
-		display: grid;
-		place-items: center;
-		padding-inline: 0.9rem;
-		border: 1px solid var(--border-strong);
-		border-inline-end: 0;
-		border-radius: var(--radius) 0 0 var(--radius);
-		background: var(--surface-sunken);
+	.hint {
 		color: var(--text-muted);
-		font-size: var(--text-sm);
-	}
-	.mobile input {
-		border-radius: 0 var(--radius) var(--radius) 0 !important;
+		font-size: var(--text-xs);
 	}
 	.consent {
 		display: flex;
