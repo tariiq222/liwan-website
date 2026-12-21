@@ -2,9 +2,9 @@
 page: refund
 locale: en
 title: Refund Policy
-version: 0.5-draft
+version: "1.0"
 updated: 2026-12-21
-status: draft
+status: final
 summary:
   - This policy explains how to dispute an invoice or request a refund for LiwanOS services.
   - Eligibility depends on the reason, work delivered, contract and applicable law.

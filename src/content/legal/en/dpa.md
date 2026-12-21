@@ -2,9 +2,9 @@
 page: dpa
 locale: en
 title: Data Processing Agreement
-version: 0.4-draft
+version: "1.0"
 updated: 2026-12-21
-status: draft
+status: final
 summary:
   - This document explains the roles of an organization and the LiwanOS operator when processing personal data on the organization’s behalf.
   - The signed processing schedule specifies the data, instructions, subprocessors and duration.

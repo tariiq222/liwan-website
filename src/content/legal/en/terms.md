@@ -2,9 +2,9 @@
 page: terms
 locale: en
 title: Terms and Conditions
-version: 0.6-draft
+version: "1.0"
 updated: 2026-12-21
-status: draft
+status: final
 summary:
   - These terms govern use of the LiwanOS website and services and explain the responsibilities of customers and users.
   - The signed contract specifies service scope, fees, duration, renewal and support.
