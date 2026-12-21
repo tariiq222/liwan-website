@@ -1,6 +1,5 @@
-// Pure checks for the contact form. No DOM, no storage. Messages are the Arabic wording shown
-// under each field.
-import { CONTACT_LIMITS } from './contact-limits';
+// Pure checks for the contact form. No DOM, no storage, no copy.
+import { CONTACT_LIMITS } from './contact-limits.ts';
 
 const DIRECTION_MARKS = /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
 const SAUDI_E164 = /^\+9665[0-9]{8}$/;
@@ -81,18 +80,3 @@ export function toE164(raw: string): string | null {
 
 	return /^\+[1-9][0-9]{7,14}$/.test(intl) ? intl : null;
 }
-
-export const MESSAGES = {
-	name: 'اكتب اسمك',
-	nameTooLong: `الاسم أطول من المسموح. الحد الأقصى ${CONTACT_LIMITS.name.max} حرفًا.`,
-	company: 'اكتب اسم شركتك',
-	companyTooLong: `اسم الشركة أطول من المسموح. الحد الأقصى ${CONTACT_LIMITS.company.max} حرفًا.`,
-	mobile: 'اكتب رقمًا سعوديًا يبدأ بـ 5 أو رقمًا دوليًا مع رمز الدولة (مثل \u2066+971\u2069)',
-	emailEmpty: 'اكتب بريد شركتك',
-	emailMalformed: 'البريد غير صحيح',
-	emailPersonal: 'اكتب بريد شركتك، لا بريدًا شخصيًا',
-	users: `اكتب رقمًا صحيحًا بين ${CONTACT_LIMITS.users.min} و${CONTACT_LIMITS.users.max}`,
-	message: 'اكتب رسالتك',
-	consent: 'وافق على سياسة الخصوصية للمتابعة',
-	turnstile: 'أكّد أنك لست برنامجًا آليًا',
-} as const;

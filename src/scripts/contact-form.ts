@@ -1,29 +1,14 @@
-// The contact form: validates in the browser, then posts JSON straight to the product. The site
-// stores nothing: no cookies, no local storage, no copy of the message. utm_* parameters of the
-// page URL travel with the message.
+// The contact form: validates in the browser, enforces the request-size cap, and posts JSON
+// straight to the product. The site stores nothing: no cookies, no local storage, no copy of the
+// message. utm_* parameters of the page URL travel with the message when they fit within the cap.
 import { CONTACT_ENDPOINT, SALES_EMAIL } from '../config/site';
-import { CONTACT_LIMITS } from './contact-limits';
-import { checkCompany, checkEmail, checkMessage, checkName, MESSAGES, parseUsers, toE164 } from './contact-validate';
+import { CONTACT_LIMITS } from './contact-limits.ts';
+import { buildContactPayload, extractUtm, formatTemplate, type ContactLocale } from './contact-payload.ts';
+import { extractErrorCode, mapContactFailure, type ContactClientStrings } from './contact-response.ts';
+import { checkCompany, checkEmail, checkMessage, checkName, parseUsers, toE164 } from './contact-validate.ts';
 
 const ENDPOINT = CONTACT_ENDPOINT;
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=liwanTurnstileReady';
-
-// Product error codes -> Arabic. Anything unknown falls back to the generic message.
-const ERROR_TEXT: Record<string, string> = {
-	validation_failed: 'راجع بياناتك ثم أعد المحاولة.',
-	invalid_email: MESSAGES.emailMalformed,
-	business_email_required: MESSAGES.emailPersonal,
-	invalid_mobile: MESSAGES.mobile,
-	consent_required: MESSAGES.consent,
-	turnstile_failed: 'تعذّر التحقق الأمني. أعد المحاولة.',
-	turnstile_required: MESSAGES.turnstile,
-	rate_limited: 'أرسلت عدة رسائل خلال وقت قصير. حاول بعد قليل.',
-	too_many_requests: 'أرسلت عدة رسائل خلال وقت قصير. حاول بعد قليل.',
-};
-const TURNSTILE_LOAD_ERROR = 'تعذّر تحميل التحقق الأمني. أعد تحميل الصفحة.';
-const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
-const GENERIC_ERROR = 'تعذّر إرسال رسالتك الآن. حاول مرة أخرى بعد قليل.';
-const NETWORK_ERROR = 'تعذّر الوصول إلى الخدمة. تأكد من اتصالك وأعد المحاولة.';
 const salesEmail = SALES_EMAIL.trim();
 
 declare global {
@@ -40,14 +25,28 @@ const form = document.querySelector<HTMLFormElement>('form[data-contact]');
 if (form) init(form);
 
 function init(form: HTMLFormElement): void {
+	const rawStrings = form.dataset.strings;
+	if (!rawStrings) return;
+	let strings: ContactClientStrings;
+	try {
+		strings = JSON.parse(rawStrings) as ContactClientStrings;
+	} catch {
+		return;
+	}
+	const locale: ContactLocale = form.dataset.locale === 'en' ? 'en' : 'ar';
+
 	const siteKey = form.dataset.sitekey ?? '';
 	const status = form.querySelector<HTMLElement>('[data-status]')!;
 	const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 	const widget = form.querySelector<HTMLElement>('[data-turnstile]');
-	const success = document.querySelector<HTMLElement>('[data-success]');
+	const success =
+		form.parentElement?.querySelector<HTMLElement>('[data-success]') ?? document.querySelector<HTMLElement>('[data-success]');
 	let token = '';
 	let widgetId: string | undefined;
 	let selectedTopic = '';
+
+	const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+	const errorEl = (name: string) => form.querySelector<HTMLElement>(`[data-error="${name}"]`)!;
 
 	const topicButtons = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-topic]'));
 	for (const button of topicButtons) {
@@ -63,20 +62,18 @@ function init(form: HTMLFormElement): void {
 		});
 	}
 
-	const topicPrefix = () => (selectedTopic ? `[سبب التواصل: ${selectedTopic}]\n` : '');
-
-	const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
-	const errorEl = (name: string) => form.querySelector<HTMLElement>(`[data-error="${name}"]`)!;
+	const topicPrefix = () => (selectedTopic ? formatTemplate(strings.topicPrefix, { topic: selectedTopic }) : '');
 
 	function setError(name: string, message: string): void {
 		const input = name === 'turnstile' ? null : field(name);
 		errorEl(name).textContent = message;
 		if (input) input.setAttribute('aria-invalid', message ? 'true' : 'false');
 	}
+
 	function setStatusError(message: string, withFallback = false): void {
 		status.replaceChildren(document.createTextNode(message));
 		if (withFallback && salesEmail) {
-			status.append(document.createTextNode(' أو راسلنا على '));
+			status.append(document.createTextNode(` ${strings.errors.fallbackPrefix} `));
 			const link = document.createElement('a');
 			link.href = `mailto:${salesEmail}`;
 			link.dir = 'ltr';
@@ -85,23 +82,30 @@ function init(form: HTMLFormElement): void {
 		}
 		status.dataset.kind = 'error';
 	}
+
 	function clearErrors(): void {
 		for (const el of form.querySelectorAll<HTMLElement>('[data-error]')) setError(el.dataset.error!, '');
 		status.replaceChildren();
 		status.dataset.kind = '';
 	}
 
+	function showLoadError(): void {
+		setStatusError(strings.errors.turnstileLoad);
+	}
+
 	if (siteKey && widget) {
 		window.liwanTurnstileReady = () => {
 			widgetId = window.turnstile?.render(widget, {
 				sitekey: siteKey,
-				language: 'ar',
+				language: locale,
 				theme: 'light',
 				callback: (value: string) => {
 					token = value;
 					setError('turnstile', '');
 				},
-				'expired-callback': () => (token = ''),
+				'expired-callback': () => {
+					token = '';
+				},
 				'error-callback': () => {
 					token = '';
 					showLoadError();
@@ -116,10 +120,6 @@ function init(form: HTMLFormElement): void {
 		document.head.append(script);
 	}
 
-	function showLoadError(): void {
-		setStatusError(TURNSTILE_LOAD_ERROR);
-	}
-
 	// Check one field when the visitor leaves it, so errors appear where they are.
 	form.addEventListener('focusout', (event) => {
 		const target = event.target as HTMLInputElement;
@@ -130,49 +130,64 @@ function init(form: HTMLFormElement): void {
 		if (target.name && target.getAttribute('aria-invalid') === 'true') validate(target.name);
 	});
 
+	function validateMobile(): string | null {
+		const normalized = toE164(field('mobile').value);
+		setError('mobile', normalized ? '' : strings.errors.mobile);
+		return normalized;
+	}
+
 	function validate(name: string): boolean {
+		if (name === 'mobile') return validateMobile() !== null;
 		let message = '';
 		const value = name === 'consent' || name === 'turnstile' ? '' : field(name).value.trim();
 		switch (name) {
 			case 'name': {
 				const result = checkName(value);
-				if (result === 'empty') message = MESSAGES.name;
-				else if (result === 'too_long') message = MESSAGES.nameTooLong;
+				if (result === 'empty') message = strings.errors.name;
+				else if (result === 'too_long') {
+					message = formatTemplate(strings.errors.nameTooLong, { max: CONTACT_LIMITS.name.max });
+				}
 				break;
 			}
 			case 'company': {
 				const result = checkCompany(value);
-				if (result === 'empty') message = MESSAGES.company;
-				else if (result === 'too_long') message = MESSAGES.companyTooLong;
+				if (result === 'empty') message = strings.errors.company;
+				else if (result === 'too_long') {
+					message = formatTemplate(strings.errors.companyTooLong, { max: CONTACT_LIMITS.company.max });
+				}
 				break;
 			}
-			case 'mobile':
-				if (!toE164(value)) message = MESSAGES.mobile;
-				break;
 			case 'email': {
 				const result = checkEmail(value);
-				if (result === 'empty') message = MESSAGES.emailEmpty;
-				else if (result === 'malformed') message = MESSAGES.emailMalformed;
-				else if (result === 'personal') message = MESSAGES.emailPersonal;
+				if (result === 'empty') message = strings.errors.emailEmpty;
+				else if (result === 'malformed') message = strings.errors.emailMalformed;
+				else if (result === 'personal') message = strings.errors.emailPersonal;
 				break;
 			}
 			case 'users':
-				if (value && parseUsers(value) === null) message = MESSAGES.users;
+				if (value && parseUsers(value) === null) {
+					message = formatTemplate(strings.errors.users, {
+						min: CONTACT_LIMITS.users.min,
+						max: CONTACT_LIMITS.users.max,
+					});
+				}
 				break;
 			case 'message': {
 				const prefix = topicPrefix();
 				const result = checkMessage(value, prefix);
-				if (result === 'empty') message = MESSAGES.message;
+				if (result === 'empty') message = strings.errors.message;
 				else if (result === 'too_long') {
-					message = `الرسالة أطول من المسموح. الحد الأقصى ${CONTACT_LIMITS.message.max - prefix.length} حرفًا.`;
+					message = formatTemplate(strings.errors.messageTooLong, {
+						max: CONTACT_LIMITS.message.max - prefix.length,
+					});
 				}
 				break;
 			}
 			case 'consent':
-				if (!(field('consent') as HTMLInputElement).checked) message = MESSAGES.consent;
+				if (!(field('consent') as HTMLInputElement).checked) message = strings.errors.consent;
 				break;
 			case 'turnstile':
-				if (!token) message = MESSAGES.turnstile;
+				if (!token) message = strings.errors.turnstile;
 				break;
 		}
 		setError(name, message);
@@ -182,9 +197,10 @@ function init(form: HTMLFormElement): void {
 	form.addEventListener('submit', async (event) => {
 		event.preventDefault();
 		clearErrors();
-		const names = ['name', 'company', 'mobile', 'email', 'users', 'message', 'consent', 'turnstile'];
+		const mobile = validateMobile();
+		const names = ['name', 'company', 'email', 'users', 'message', 'consent', 'turnstile'];
 		const results = names.map(validate);
-		if (results.includes(false)) {
+		if (results.includes(false) || !mobile) {
 			const first = form.querySelector<HTMLElement>('[aria-invalid="true"]');
 			first?.focus();
 			return;
@@ -193,32 +209,33 @@ function init(form: HTMLFormElement): void {
 		const params = new URLSearchParams(window.location.search);
 		const rawMessage = field('message').value.trim();
 		const message = `${topicPrefix()}${rawMessage}`;
-		const payload: Record<string, unknown> = {
+		const built = buildContactPayload({
 			name: field('name').value.trim(),
 			company: field('company').value.trim(),
-			mobile: toE164(field('mobile').value),
+			mobile,
 			email: field('email').value.trim(),
 			message,
-			lang: 'ar',
+			lang: locale,
 			consent: true,
-			turnstile_token: token,
-		};
-		const users = parseUsers(field('users').value);
-		if (users !== null) payload.users = users;
-		for (const key of UTM_KEYS) {
-			const value = params.get(key);
-			if (value) payload[key] = value.slice(0, 200);
+			turnstileToken: token,
+			users: parseUsers(field('users').value),
+			utm: extractUtm(params),
+		});
+		if (!built.ok) {
+			setError('message', strings.errors.payloadTooLarge);
+			field('message').focus();
+			return;
 		}
 
 		submit.disabled = true;
-		status.textContent = 'نرسل رسالتك...';
+		status.textContent = strings.sending;
 		status.dataset.kind = 'info';
 		try {
 			const response = await fetch(ENDPOINT, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				signal: AbortSignal.timeout(15000),
-				body: JSON.stringify(payload),
+				body: built.body,
 			});
 			if (response.ok) {
 				form.hidden = true;
@@ -228,16 +245,20 @@ function init(form: HTMLFormElement): void {
 				}
 				return;
 			}
-			const body = (await response.json().catch(() => null)) as { error?: string | { code?: string }; code?: string } | null;
-			const code = typeof body?.error === 'string' ? body.error : (body?.error?.code ?? body?.code ?? '');
-			// An unknown refusal (404, 5xx) means the endpoint itself is wrong or down: say so where it can be seen.
-			if (!Object.hasOwn(ERROR_TEXT, code) && response.status !== 429) {
+			const body: unknown = await response.json().catch(() => null);
+			const code = extractErrorCode(body);
+			const failure = mapContactFailure({ kind: 'http', status: response.status, code });
+			// An unknown refusal (404, 5xx, unavailable) means the endpoint itself is wrong or down.
+			if (failure.logUnexpected) {
 				console.error(`[contact] ${ENDPOINT} answered HTTP ${response.status}`, body);
 			}
-			showFailure(code, response.status);
+			const text = strings.errors[failure.messageKey];
+			if (failure.field) setError(failure.field, text);
+			setStatusError(text, failure.showFallback);
 		} catch (error) {
 			console.error(`[contact] ${ENDPOINT} unreachable`, error);
-			setStatusError(NETWORK_ERROR, true);
+			const failure = mapContactFailure({ kind: 'network' });
+			setStatusError(strings.errors[failure.messageKey], failure.showFallback);
 		} finally {
 			submit.disabled = false;
 			// A Turnstile token is single-use.
@@ -245,20 +266,6 @@ function init(form: HTMLFormElement): void {
 			if (widgetId !== undefined) window.turnstile?.reset(widgetId);
 		}
 	});
-
-	function showFailure(code: string, httpStatus: number): void {
-		const fieldFor: Record<string, string> = {
-			invalid_email: 'email',
-			business_email_required: 'email',
-			invalid_mobile: 'mobile',
-			consent_required: 'consent',
-		};
-		const hasErrorText = Object.hasOwn(ERROR_TEXT, code);
-		const known = hasErrorText || httpStatus === 429;
-		const text = hasErrorText ? ERROR_TEXT[code] : httpStatus === 429 ? ERROR_TEXT.rate_limited : GENERIC_ERROR;
-		if (Object.hasOwn(fieldFor, code)) setError(fieldFor[code], text);
-		setStatusError(text, !known);
-	}
 
 	// Last step: only now may the visitor type. Without a site key the form stays disabled.
 	if (siteKey) form.querySelector('fieldset')!.disabled = false;
