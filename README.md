@@ -16,6 +16,7 @@ drives navigation and the application pages.
 | `npm run dev` | Dev server |
 | `npm run build` | Static build into `dist/` |
 | `npm run preview` | Serve the build |
+| `npm test` | Run unit tests (`node --test`) |
 
 ## Where decisions live
 

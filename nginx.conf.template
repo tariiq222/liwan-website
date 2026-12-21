@@ -1,5 +1,5 @@
-# Rendered by the nginx image entrypoint (envsubst). Only ${ROBOTS_TAG} is substituted;
-# nginx's own variables ($uri, ...) are left alone because they are not defined env vars.
+# Rendered by the nginx image entrypoint (envsubst). Only ${ROBOTS_TAG} and ${APP_ORIGIN} are
+# substituted; nginx's own variables ($uri, $csp, ...) are left alone because they are not defined env vars.
 server {
     listen 8080;
     server_name _;
@@ -15,7 +15,7 @@ server {
 
     # Security headers. Repeated in each location block that adds its own headers,
     # because nginx drops inherited add_header values when a block defines any.
-    set $csp "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://app.liwanos.com; form-action 'self' https://app.liwanos.com; frame-src https://challenges.cloudflare.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'";
+    set $csp "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' ${APP_ORIGIN}; form-action 'self' ${APP_ORIGIN}; frame-src https://challenges.cloudflare.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'";
 
     # The pricing pages are gone; send old links to sales.
     location = /pricing { return 301 /contact/; }

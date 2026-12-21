@@ -1,35 +1,87 @@
 ---
-// The only form on the site. It posts to the product (src/scripts/contact-form.ts); the Turnstile
-// site key comes from PUBLIC_TURNSTILE_SITE_KEY. Without a key the form is shown disabled.
+// The only form on the site. Shared by Arabic and English contact pages. It posts to the product
+// (src/scripts/contact-form.ts); the Turnstile site key comes from PUBLIC_TURNSTILE_SITE_KEY.
+// Without a key the form is shown disabled.
 import Icon from '../Icon.astro';
-import { localePath } from '../../i18n';
+import { localePath, t, type DictKey, type Locale } from '../../i18n';
+import { CONTACT_LIMITS } from '../../scripts/contact-limits.ts';
+import type { ContactClientStrings } from '../../scripts/contact-response.ts';
 
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const ready = Boolean(siteKey);
-const topics = [
-	'عرض مخصّص للنظام',
-	'تحديد التطبيقات وعدد المستخدمين',
-	'إعداد كامل مع فريقنا',
-	'استفسار تقني وأمني',
-	'استفسار عن التطبيقات',
+
+const topicKeys: readonly DictKey[] = [
+	'contact.topic.demo',
+	'contact.topic.scope',
+	'contact.topic.setup',
+	'contact.topic.technical',
+	'contact.topic.apps',
 ];
+const topics = topicKeys.map((key) => t(locale, key));
+
+const mobilePlaceholder = t(locale, 'contact.placeholder.mobile') || undefined;
+const emailPlaceholder = t(locale, 'contact.placeholder.email') || undefined;
+const usersPlaceholder = t(locale, 'contact.placeholder.users') || undefined;
+const messagePlaceholder = t(locale, 'contact.placeholder.message') || undefined;
+
+const clientStrings: ContactClientStrings = {
+	sending: t(locale, 'contact.sending'),
+	topicPrefix: t(locale, 'contact.topic.prefix'),
+	errors: {
+		name: t(locale, 'contact.error.name'),
+		nameTooLong: t(locale, 'contact.error.nameTooLong'),
+		company: t(locale, 'contact.error.company'),
+		companyTooLong: t(locale, 'contact.error.companyTooLong'),
+		mobile: t(locale, 'contact.error.mobile'),
+		emailEmpty: t(locale, 'contact.error.emailEmpty'),
+		emailMalformed: t(locale, 'contact.error.emailMalformed'),
+		emailPersonal: t(locale, 'contact.error.emailPersonal'),
+		users: t(locale, 'contact.error.users'),
+		message: t(locale, 'contact.error.message'),
+		messageTooLong: t(locale, 'contact.error.messageTooLong'),
+		payloadTooLarge: t(locale, 'contact.error.payloadTooLarge'),
+		consent: t(locale, 'contact.error.consent'),
+		turnstile: t(locale, 'contact.error.turnstile'),
+		validationFailed: t(locale, 'contact.error.validationFailed'),
+		turnstileFailed: t(locale, 'contact.error.turnstileFailed'),
+		turnstileLoad: t(locale, 'contact.error.turnstileLoad'),
+		rateLimited: t(locale, 'contact.error.rateLimited'),
+		generic: t(locale, 'contact.error.generic'),
+		network: t(locale, 'contact.error.network'),
+		fallbackPrefix: t(locale, 'contact.error.fallbackPrefix'),
+	},
+};
 ---
 
 <div class="card form-card">
-	<form data-contact method="post" novalidate data-sitekey={siteKey}>
+	<form
+		data-contact
+		method="post"
+		novalidate
+		data-sitekey={siteKey}
+		data-locale={locale}
+		data-strings={JSON.stringify(clientStrings)}
+	>
 		<!-- Disabled in the HTML; contact-form.ts enables it as its last step, so a failed script can never submit personal data natively. -->
 		<fieldset disabled>
-			<noscript><p class="off">يلزم تفعيل جافاسكربت لإرسال النموذج.</p></noscript>
+			<noscript><p class="off">{t(locale, 'contact.noscript')}</p></noscript>
 			{
 				!ready && (
 					<p class="off">
-						{import.meta.env.DEV ? 'التحقق الأمني غير مضبوط: عيّن PUBLIC_TURNSTILE_SITE_KEY لتفعيل النموذج.' : 'النموذج غير متاح الآن. حاول لاحقًا.'}
+						{import.meta.env.DEV ? t(locale, 'contact.unavailableDev') : t(locale, 'contact.unavailable')}
 					</p>
 				)
 			}
 
 			<div class="field">
-				<span class="field-label" id="c-topic-label">سبب التواصل <span class="opt">اختياري</span></span>
+				<span class="field-label" id="c-topic-label">
+					{t(locale, 'contact.label.topic')} <span class="opt">{t(locale, 'contact.optional')}</span>
+				</span>
 				<div class="chips" role="group" aria-labelledby="c-topic-label" data-topic-group>
 					{
 						topics.map((topic) => (
@@ -43,49 +95,88 @@ const topics = [
 
 			<div class="row">
 				<div class="field">
-					<label for="c-name">الاسم</label>
-					<input id="c-name" name="name" autocomplete="name" required aria-describedby="e-name" />
+					<label for="c-name">{t(locale, 'contact.label.name')}</label>
+					<input id="c-name" name="name" autocomplete="name" maxlength={CONTACT_LIMITS.name.max} required aria-describedby="e-name" />
 					<p class="error" id="e-name" data-error="name" role="alert"></p>
 				</div>
 				<div class="field">
-					<label for="c-company">الشركة</label>
-					<input id="c-company" name="company" autocomplete="organization" required aria-describedby="e-company" />
+					<label for="c-company">{t(locale, 'contact.label.company')}</label>
+					<input id="c-company" name="company" autocomplete="organization" maxlength={CONTACT_LIMITS.company.max} required aria-describedby="e-company" />
 					<p class="error" id="e-company" data-error="company" role="alert"></p>
 				</div>
 			</div>
 
 			<div class="row">
 				<div class="field">
-					<label for="c-mobile">الجوال</label>
-					<div class="mobile">
-						<span class="prefix" dir="ltr" aria-hidden="true">+966</span>
-						<input id="c-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel-national" dir="ltr" placeholder="5xxxxxxxx" required aria-describedby="e-mobile" />
-					</div>
+					<label for="c-mobile">{t(locale, 'contact.label.mobile')}</label>
+					<input
+						id="c-mobile"
+						name="mobile"
+						type="tel"
+						inputmode="tel"
+						autocomplete="tel"
+						dir="ltr"
+						placeholder={mobilePlaceholder}
+						required
+						aria-describedby="h-mobile e-mobile"
+					/>
+					<p class="hint" id="h-mobile">{t(locale, 'contact.hint.mobile')}</p>
 					<p class="error" id="e-mobile" data-error="mobile" role="alert"></p>
 				</div>
 				<div class="field">
-					<label for="c-email">بريد الشركة</label>
-					<input id="c-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required aria-describedby="e-email" />
+					<label for="c-email">{t(locale, 'contact.label.email')}</label>
+					<input
+						id="c-email"
+						name="email"
+						type="email"
+						inputmode="email"
+						autocomplete="email"
+						dir="ltr"
+						placeholder={emailPlaceholder}
+						maxlength={CONTACT_LIMITS.email.max}
+						required
+						aria-describedby="e-email"
+					/>
 					<p class="error" id="e-email" data-error="email" role="alert"></p>
 				</div>
 			</div>
 
 			<div class="field narrow">
-				<label for="c-users">عدد المستخدمين <span class="opt">اختياري</span></label>
-				<input id="c-users" name="users" type="text" inputmode="numeric" aria-describedby="e-users" />
+				<label for="c-users">
+					{t(locale, 'contact.label.users')} <span class="opt">{t(locale, 'contact.optional')}</span>
+				</label>
+				<input
+					id="c-users"
+					name="users"
+					type="text"
+					inputmode="numeric"
+					placeholder={usersPlaceholder}
+					aria-describedby="e-users"
+				/>
 				<p class="error" id="e-users" data-error="users" role="alert"></p>
 			</div>
 
 			<div class="field">
-				<label for="c-message">رسالتك</label>
-				<textarea id="c-message" name="message" rows="5" required aria-describedby="e-message"></textarea>
+				<label for="c-message">{t(locale, 'contact.label.message')}</label>
+				<textarea
+					id="c-message"
+					name="message"
+					rows="5"
+					placeholder={messagePlaceholder}
+					maxlength={CONTACT_LIMITS.message.max}
+					required
+					aria-describedby="e-message"
+				></textarea>
 				<p class="error" id="e-message" data-error="message" role="alert"></p>
 			</div>
 
 			<div class="field">
 				<label class="consent">
 					<input type="checkbox" name="consent" aria-describedby="e-consent" />
-					<span>أوافق على <a href={localePath('ar', '/privacy')} target="_blank" rel="noopener">سياسة الخصوصية</a></span>
+					<span>
+						{t(locale, 'contact.consent.prefix')}{' '}
+						<a href={localePath(locale, '/privacy')} target="_blank" rel="noopener">{t(locale, 'contact.consent.link')}</a>
+					</span>
 				</label>
 				<p class="error" id="e-consent" data-error="consent" role="alert"></p>
 			</div>
@@ -97,7 +188,7 @@ const topics = [
 
 			<p class="status" data-status role="status" aria-live="polite"></p>
 			<button class="button large" type="submit">
-				أرسل
+				{t(locale, 'contact.submit')}
 				<Icon name="send" size={18} />
 			</button>
 		</fieldset>
@@ -105,8 +196,8 @@ const topics = [
 
 	<div class="success" data-success hidden tabindex="-1">
 		<span class="ok"><Icon name="check" size={28} strokeWidth={2.4} /></span>
-		<h2>وصلتنا رسالتك</h2>
-		<p>نتواصل معك بأنفسنا على بريد شركتك أو جوالك.</p>
+		<h2>{t(locale, 'contact.success.title')}</h2>
+		<p>{t(locale, 'contact.success.body')}</p>
 	</div>
 </div>
 
@@ -223,24 +314,9 @@ const topics = [
 	[aria-invalid='true'] {
 		border-color: var(--warning) !important;
 	}
-	.mobile {
-		display: flex;
-		align-items: stretch;
-		direction: ltr;
-		gap: 0;
-	}
-	.mobile .prefix {
-		display: grid;
-		place-items: center;
-		padding-inline: 0.9rem;
-		border: 1px solid var(--border-strong);
-		border-inline-end: 0;
-		border-radius: var(--radius) 0 0 var(--radius);
-		background: var(--surface-sunken);
+	.hint {
 		color: var(--text-muted);
-	}
-	.mobile input {
-		border-radius: 0 var(--radius) var(--radius) 0 !important;
+		font-size: var(--text-xs);
 	}
 	.consent {
 		display: flex;

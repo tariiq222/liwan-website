@@ -1,9 +1,14 @@
-// Pure checks for the contact form. No DOM, no storage. Messages are the Arabic wording shown
-// under each field.
+// Pure checks for the contact form. No DOM, no storage, no copy.
+import { CONTACT_LIMITS } from './contact-limits.ts';
 
-export function toLatinDigits(value: string): string {
-	// Arabic-Indic digits are U+0660..U+0669.
-	return value.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660));
+const DIRECTION_MARKS = /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+const SAUDI_E164 = /^\+9665[0-9]{8}$/;
+
+function toLatinDigits(value: string): string {
+	// Arabic-Indic (U+0660..U+0669) and Persian (U+06F0..U+06F9) digits.
+	return value
+		.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660))
+		.replace(/[\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) - 0x6f0));
 }
 
 // Providers that sell personal mailboxes. A match is "provider.tld" (or provider.co.xx), so a
@@ -20,33 +25,58 @@ export function isPersonalMailDomain(domain: string): boolean {
 }
 
 export type EmailCheck = 'ok' | 'empty' | 'malformed' | 'personal';
+type TextCheck = 'ok' | 'empty' | 'too_long';
+
+export function checkName(raw: string): TextCheck {
+	const value = raw.trim();
+	if (value.length < CONTACT_LIMITS.name.min) return 'empty';
+	if (value.length > CONTACT_LIMITS.name.max) return 'too_long';
+	return 'ok';
+}
+
+export function checkCompany(raw: string): TextCheck {
+	const value = raw.trim();
+	if (!value) return 'empty';
+	if (value.length > CONTACT_LIMITS.company.max) return 'too_long';
+	return 'ok';
+}
+
+export function checkMessage(raw: string, prefix = ''): TextCheck {
+	const value = raw.trim();
+	if (value.length < CONTACT_LIMITS.message.min) return 'empty';
+	if ((prefix + value).trim().length > CONTACT_LIMITS.message.max) return 'too_long';
+	return 'ok';
+}
+
+export function parseUsers(raw: string): number | null {
+	const normalized = toLatinDigits(raw.replace(DIRECTION_MARKS, '').trim());
+	if (!/^\d+$/.test(normalized)) return null;
+	const count = Number(normalized);
+	return Number.isSafeInteger(count) && count >= CONTACT_LIMITS.users.min && count <= CONTACT_LIMITS.users.max ? count : null;
+}
 
 export function checkEmail(raw: string): EmailCheck {
 	const value = raw.trim();
 	if (!value) return 'empty';
-	if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return 'malformed';
+	if (value.length > CONTACT_LIMITS.email.max || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return 'malformed';
 	return isPersonalMailDomain(value.slice(value.lastIndexOf('@') + 1)) ? 'personal' : 'ok';
 }
 
-// A Saudi mobile: nine digits starting with 5, typed with or without 0, 966 or +966.
-// Returns the E.164 form, or null.
+// Normalises a mobile number to E.164, or returns null if invalid.
+// Accepts Saudi mobile numbers (05xxxxxxxx, 5xxxxxxxx, [+|00]966[0]5xxxxxxxx -> +9665xxxxxxxx)
+// and other international numbers typed with + or 00 and a country code matching ^\+[1-9][0-9]{7,14}$.
 export function toE164(raw: string): string | null {
-	let digits = toLatinDigits(raw).replace(/[\s\-().+]/g, '');
-	if (digits.startsWith('00966')) digits = digits.slice(5);
-	else if (digits.startsWith('966')) digits = digits.slice(3);
-	else if (digits.startsWith('0')) digits = digits.slice(1);
-	return /^5\d{8}$/.test(digits) ? `+966${digits}` : null;
-}
+	const cleaned = toLatinDigits(raw).replace(DIRECTION_MARKS, '').replace(/[\s\-().[\]]/g, '');
+	if (!cleaned) return null;
 
-export const MESSAGES = {
-	name: 'اكتب اسمك',
-	company: 'اكتب اسم شركتك',
-	mobile: 'اكتب جوالًا سعوديًا يبدأ بـ 5',
-	emailEmpty: 'اكتب بريد شركتك',
-	emailMalformed: 'البريد غير صحيح',
-	emailPersonal: 'اكتب بريد شركتك، لا بريدًا شخصيًا',
-	users: 'اكتب رقمًا صحيحًا من 1 فأكثر',
-	message: 'اكتب رسالتك',
-	consent: 'وافق على سياسة الخصوصية للمتابعة',
-	turnstile: 'أكّد أنك لست برنامجًا آليًا',
-} as const;
+	if (/^05[0-9]{8}$/.test(cleaned)) return `+966${cleaned.slice(1)}`;
+	if (/^5[0-9]{8}$/.test(cleaned)) return `+966${cleaned}`;
+
+	let intl = cleaned.startsWith('00') ? `+${cleaned.slice(2)}` : cleaned.startsWith('966') ? `+${cleaned}` : cleaned;
+	if (intl.startsWith('+966')) {
+		if (intl.startsWith('+9660')) intl = `+966${intl.slice(5)}`;
+		return SAUDI_E164.test(intl) ? intl : null;
+	}
+
+	return /^\+[1-9][0-9]{7,14}$/.test(intl) ? intl : null;
+}

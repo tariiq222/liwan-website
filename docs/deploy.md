@@ -33,22 +33,33 @@ and served by nginx with `nginx.conf.template`:
 - Everything else (HTML): `Cache-Control: public, max-age=0, must-revalidate`.
 - Security headers: `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`,
   `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, and a CSP that
-  allows `self`, Google Fonts, Cloudflare Turnstile and `https://app.liwanos.com`
-  (fetch and form posts).
+  allows `self`, Google Fonts, Cloudflare Turnstile and `${APP_ORIGIN}` (default
+  `https://app.liwanos.com`) for `connect-src` and `form-action`.
 - `X-Robots-Tag` comes from the `ROBOTS_TAG` environment variable. Staging sets it to
   `noindex, nofollow` in the Openship project env. Production leaves it unset (empty, header not sent).
+- `PUBLIC_APP_URL` (build argument, default `https://app.liwanos.com`) is read by Astro at build
+  time to configure the product origin and contact form endpoint. `APP_ORIGIN` (runtime
+  environment variable in the nginx container, default `https://app.liwanos.com`) is substituted
+  into nginx's CSP (`connect-src` and `form-action`) at start-up. **Staging must set both**
+  `PUBLIC_APP_URL` (build arg) and `APP_ORIGIN` (runtime env) to the staging app origin so the
+  contact form posts to staging and the CSP allows it; production uses the defaults.
 - Openship project settings: build kind `dockerfile`, runtime `docker` (not `bare`), port `8080`,
-  env `ROBOTS_TAG` (staging only).
+  build arguments `PUBLIC_TURNSTILE_SITE_KEY` and (on staging) `PUBLIC_APP_URL`, runtime env
+  `ROBOTS_TAG` and `APP_ORIGIN` (staging only).
 - `PUBLIC_TURNSTILE_SITE_KEY` (the public Turnstile site key, never the secret) is read at build
-  time, so Openship must pass it as a **build argument**, beside `ROBOTS_TAG`. A runtime env
+  time, so Openship must pass it as a **build argument**, beside `PUBLIC_APP_URL`. A runtime env
   variable is too late: without it the contact form is built disabled.
 - The container listens on port 8080 (port 80 belongs to the Openship edge on the server).
 
 Test locally:
 
 ```bash
-docker build -t liwan-site --build-arg PUBLIC_TURNSTILE_SITE_KEY="<site key>" .
-docker run --rm -p 8080:8080 -e ROBOTS_TAG="noindex, nofollow" liwan-site
+docker build -t liwan-site \
+  --build-arg PUBLIC_TURNSTILE_SITE_KEY="<site key>" \
+  --build-arg PUBLIC_APP_URL="https://app.staging.example" .
+docker run --rm -p 8080:8080 \
+  -e ROBOTS_TAG="noindex, nofollow" \
+  -e APP_ORIGIN="https://app.staging.example" liwan-site
 ```
 
 ## Staging domain on liwanos.com (owner chose `staging.liwanos.com`)
