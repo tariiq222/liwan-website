@@ -60,7 +60,7 @@ const cardSurfaces = [
 ];
 
 const typeScale = [
-	{ label: 'عرض', display: true, size: '--text-display', weight: 700, ar: 'كل أعمال شركتك في مكان واحد', en: 'Your whole company, one place' },
+	{ label: 'عرض', display: true, size: '--text-display', weight: 700, ar: t('ar', 'brand.tagline'), en: t('en', 'brand.tagline') },
 	{ label: 'عنوان 1', display: true, size: '--text-3xl', weight: 700, ar: 'تطبيقات تتكلم مع بعض', en: 'Apps that talk to each other' },
 	{ label: 'عنوان 2', size: '--text-2xl', weight: 700, ar: 'ابدأ العمل مع فريقك', en: 'Start working with your team' },
 	{ label: 'عنوان 3', size: '--text-xl', weight: 600, ar: 'رسائل عملائك في صندوق واحد', en: 'Every customer message in one inbox' },
@@ -101,8 +101,8 @@ const sampleApps = apps.slice(0, 3).map(({ data }) => ({
 				<div class="hero-copy">
 					<Mark size={64} animated />
 					<span class="badge available" data-reveal style="--i: 1">متاح الآن</span>
-					<h2 class="display" data-reveal style="--i: 2">كل أعمال شركتك في مكان واحد وبذكاء واحد</h2>
-					<p class="lead" data-reveal style="--i: 3">العملاء والرسائل والمهام والاجتماعات في نظام عربي واحد، يقرأ من بيانات واحدة.</p>
+					<h2 class="display" data-reveal style="--i: 2">{t('ar', 'brand.tagline')}</h2>
+					<p class="lead" data-reveal style="--i: 3">{t('ar', 'site.description')}</p>
 					<div class="actions" data-reveal style="--i: 4">
 						<a class="button large" href="#">تواصل مع المبيعات</a>
 						<a class="button secondary large" href="#">شاهد التطبيقات</a>

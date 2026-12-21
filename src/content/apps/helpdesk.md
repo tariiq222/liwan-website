@@ -9,9 +9,9 @@ name:
   ar: "تطبيق الدعم الفني"
   en: "Support Desk"
 headline:
-  ar: "تذاكر عملائك ومواعيد الاستجابة تحت سيطرة فريقك"
-  en: "Customer tickets and SLA targets under full team control"
+  ar: "متابعة طلبات الدعم"
+  en: "Track support requests"
 summary:
-  ar: "استلام التذاكر وبوابة العميل ودمج المكرر ومواعيد الاستجابة والحل وتقارير الأداء."
-  en: "Tickets, customer portal, merging, SLA deadlines and team performance reports."
+  ar: "أسند التذاكر إلى المختصين وراقب مواعيد الرد والحل."
+  en: "Assign tickets and track response and resolution deadlines."
 ---

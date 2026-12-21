@@ -9,9 +9,9 @@ name:
   ar: "تطبيق إدارة العملاء"
   en: "CRM"
 headline:
-  ar: "لا تضيع صفقة بعد اليوم"
-  en: "Never lose a deal again"
+  ar: "متابعة فرص البيع"
+  en: "Track sales opportunities"
 summary:
-  ar: "كل فرصة بمرحلتها ومسؤولها، أمام عينك."
-  en: "Every opportunity with its stage and owner, in plain sight."
+  ar: "حدّد مرحلة كل فرصة ومسؤولها وموعد التواصل التالي."
+  en: "See each deal’s stage, owner and next follow-up."
 ---

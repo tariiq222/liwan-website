@@ -14,26 +14,26 @@ const aiName = entries.find((e) => e.data.slug === 'ai')?.data.name.ar ?? 'لي�
 const capabilities: { icon: IconName; title: string; detail: string; accent: string }[] = [
 	{
 		icon: 'layers',
-		title: 'وكلاء لكل تطبيق مفعّل',
-		detail: 'المبيعات، المشاريع، المالية، الموارد البشرية، الدعم، المهام، الاجتماعات، والعمليات.',
+		title: 'متابعة العمل',
+		detail: 'يعرض مؤشرات من التطبيقات المفعّلة.',
 		accent: 'var(--app-crm)',
 	},
 	{
 		icon: 'settings',
-		title: 'مساعد الإعداد والدليل',
-		detail: 'يفحص الجاهزية ويشرح النظام بموافقتك.',
+		title: 'إرشادات الاستخدام',
+		detail: 'يشرح خطوات الإعداد والاستخدام.',
 		accent: 'var(--ink)',
 	},
 	{
 		icon: 'shield-check',
-		title: 'بصلاحياتك أنت فقط',
-		detail: 'لا يرى غير ما تراه ويحجب البيانات الحساسة.',
+		title: 'ضوابط الوصول',
+		detail: 'يعمل ضمن صلاحيات المستخدم.',
 		accent: 'var(--app-inbox-action)',
 	},
 	{
 		icon: 'check-circle',
 		title: 'موافقتك قبل التنفيذ',
-		detail: 'يعرض الإجابة بالمصدر ولا يغيّر إعدادًا دون تأكيدك.',
+		detail: 'يعرض التعديل المقترح لاعتماده.',
 		accent: 'var(--info)',
 	},
 ];
@@ -50,10 +50,10 @@ const capabilities: { icon: IconName; title: string; detail: string; accent: str
 					<span class="ai-label">{aiName}</span>
 				</div>
 
-				<h2 data-reveal style="--i: 1">يعمل مع كل موظف في شركتك، بصلاحياته</h2>
+				<h2 data-reveal style="--i: 1">إجابات من بيانات عملك</h2>
 
 				<p class="ai-lead" data-reveal style="--i: 2">
-					يفهم بيانات تطبيقاتك بالعربية، يجيب بالمصدر، ويضبط إعداداتك بموافقتك.
+					اسأل بالعربية عن مبيعاتك أو المهام المتأخرة وراجع مصادر الإجابة.
 				</p>
 
 				<ul class="cap-grid">

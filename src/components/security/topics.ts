@@ -48,21 +48,21 @@ export const pillars: Pillar[] = [
 		icon: 'map-pin',
 		tag: 'استضافة البيانات',
 		title: 'استضافة داخل السعودية',
-		line: 'خوادمك وبيانات شركتك داخل المملكة العربية السعودية.',
+		line: 'تُستضاف قواعد البيانات والملفات داخل المملكة.',
 		show: claim('saudiHosting') === 'available',
 	},
 	{
 		icon: 'database',
-		tag: 'عزل معماري',
+		tag: 'عزل البيانات',
 		title: 'قاعدة بيانات مستقلة لكل شركة',
-		line: 'قاعدة بيانات خاصة بشركتك لا تشاركها مع أي جهة أخرى.',
+		line: 'تتشارك تطبيقات المنشأة سجلاتها وفق صلاحيات المستخدمين.',
 		show: true,
 	},
 	{
 		icon: 'shield-check',
 		tag: 'حوكمة ليوان AI',
-		title: 'ذكاء اصطناعي بإقرار وضوابط',
-		line: 'مُعطّل افتراضيًا حتى التوقيع الرسمي، ويلتزم بصلاحيات كل موظف.',
+		title: 'التفعيل بموافقة المنشأة',
+		line: 'يتطلب التفعيل إقرارًا من ممثل مخوّل.',
 		show: true,
 	},
 ].filter((p) => p.show);
@@ -90,7 +90,7 @@ export async function getSummaryMatrix(): Promise<SummaryRow[]> {
 		{
 			icon: 'map-pin',
 			domain: 'الاستضافة',
-			status: 'متاح ومفعّل',
+			status: 'متاح',
 			tone: 'active',
 			mechanism: 'خوادم داخل السعودية لبياناتك وملفاتك.',
 			show: claim('saudiHosting') === 'available',
@@ -98,15 +98,15 @@ export async function getSummaryMatrix(): Promise<SummaryRow[]> {
 		{
 			icon: 'database',
 			domain: 'عزل البيانات',
-			status: 'متاح ومفعّل',
+			status: 'متاح',
 			tone: 'active',
-			mechanism: 'قاعدة بيانات مستقلة لكل شركة بلا جداول مشتركة.',
+			mechanism: 'فصل سجلات كل منشأة عن سجلات غيرها.',
 			show: true,
 		},
 		{
 			icon: 'lock',
 			domain: 'الصلاحيات',
-			status: 'متاح ومفعّل',
+			status: 'متاح',
 			tone: 'active',
 			mechanism: documents
 				? `صلاحيات لكل تطبيق ولكل مستند في ${documents} مع حفظ الإصدارات.`
@@ -124,7 +124,7 @@ export async function getSummaryMatrix(): Promise<SummaryRow[]> {
 		{
 			icon: 'clipboard-check',
 			domain: 'سجل التدقيق',
-			status: 'متاح ومفعّل',
+			status: 'متاح',
 			tone: 'active',
 			mechanism: `منع الاعتماد الذاتي وتوثيق كل موافقة داخل ${operations}.`,
 			show: Boolean(operations),
@@ -132,7 +132,7 @@ export async function getSummaryMatrix(): Promise<SummaryRow[]> {
 		{
 			icon: 'shield',
 			domain: 'القنوات الرسمية',
-			status: 'متاح ومفعّل',
+			status: 'متاح',
 			tone: 'active',
 			mechanism: `ربط مباشر عبر ${officialApis} داخل ${inbox}.`,
 			show: Boolean(inbox) && (hasWhatsapp || hasTiktok),
@@ -160,7 +160,7 @@ export async function getSections(): Promise<Topic[]> {
 			line: 'خوادم داخل المملكة مع شفافية حول أي ربط خارجي.',
 			points: [
 				'قواعد بياناتك وملفاتك مستضافة داخل المملكة العربية السعودية.',
-				'لا يخرج أي سياق إلا عبر قنواتك أو بعد تفعيل ليوان AI رسميًا.',
+				'تخضع معالجة البيانات لدى المزودين الخارجيين لضوابط النقل والإفصاح.',
 			],
 			show: claim('saudiHosting') === 'available',
 		},
@@ -214,7 +214,7 @@ export async function getSections(): Promise<Topic[]> {
 			icon: 'shield',
 			tag: 'القنوات الرسمية',
 			title: 'واجهات ربط معتمدة',
-			line: `اتصال رسمي داخل ${inbox} يحمي حساباتك من الحظر.`,
+			line: `ربط القنوات عبر ${inbox} وفق شروط مزوّديها.`,
 			points: [
 				...(channelDirectLine ? [`ربط مباشر عبر ${channelDirectLine}.`] : []),
 				'حسابات القنوات وبوابات الدفع باسم شركتك، ومحادثاتك محفوظة في قاعدتك المعزولة.',
@@ -241,13 +241,13 @@ export const legalDocs: LegalDoc[] = [
 		icon: 'book-marked',
 		route: '/terms/',
 		key: 'page.terms',
-		summary: 'الأحكام العامة لاستخدام منصة ليوان، والعقد الموقّع معك هو المرجع في التفاصيل.',
+		summary: 'قواعد الاستخدام والتعاقد ومسؤوليات الطرفين.',
 	},
 	{
 		icon: 'receipt',
 		route: '/refund/',
 		key: 'page.refund',
-		summary: 'كيف تطلب الاسترداد، ويُعالج وفق العقد الموقّع معك.',
+		summary: 'حالات الاسترداد وتقديم الطلب ومتابعته.',
 	},
 ];
 
@@ -258,7 +258,7 @@ export async function getFaq(): Promise<FaqItem[]> {
 		hasSaudiHosting
 			? {
 					q: 'هل تغادر بياناتنا المملكة العربية السعودية؟',
-					a: 'تُستضاف قاعدة بياناتك داخل السعودية، ولا تغادرها إلا عبر القنوات التي تربطها أو سياق ليوان AI بعد التوقيع الرسمي.',
+					a: 'نستضيف قواعد البيانات في السعودية. وقد تتطلب بعض الخدمات الخارجية معالجة بيانات خارج المملكة وفق الضوابط النظامية.',
 				}
 			: {
 					q: 'هل تتشارك الشركات قاعدة بيانات واحدة؟',
@@ -266,7 +266,7 @@ export async function getFaq(): Promise<FaqItem[]> {
 				},
 		{
 			q: 'هل ليوان AI مفعّل افتراضيًا عند فتح الحساب؟',
-			a: 'لا؛ يبقى مُعطّلًا حتى يوقّع مخوّل من شركتك الإقرار الرسمي، ويمكن إيقافه أو تعطيل أي أداة بأي وقت.',
+			a: 'لا. يتطلب التفعيل توقيع ممثل مخوّل، ويمكن للإدارة إيقافه.',
 		},
 		{
 			q: 'هل يطّلع ليوان AI على بيانات حساسة أو يعدّل السجلات؟',
@@ -274,7 +274,7 @@ export async function getFaq(): Promise<FaqItem[]> {
 		},
 		{
 			q: 'هل يمكننا ربط مفتاح مزود الذكاء الاصطناعي الخاص بنا؟',
-			a: 'نعم؛ تتيح لوحة الحوكمة ربط مفتاح مزود النموذج الخاص بشركتك مع الاحتفاظ بسجل التدقيق ومفاتيح التحكم.',
+			a: 'نعم، يمكن ربط مفتاح المنشأة من لوحة الحوكمة.',
 		},
 	];
 }

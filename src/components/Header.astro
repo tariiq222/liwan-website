@@ -4,7 +4,7 @@
 import { getCollection } from 'astro:content';
 import Mark from './Mark.astro';
 import Icon from './Icon.astro';
-import { localePath, otherLocale, t, type Locale } from '../i18n';
+import { hasTranslation, localePath, otherLocale, t, type Locale } from '../i18n';
 import { loginUrl } from '../lib/links';
 import { appColorStyle } from '../lib/app-color';
 
@@ -114,10 +114,12 @@ const dirArrow = isAr ? 'arrow-left' : 'arrow-right';
 		</nav>
 
 		<div class="actions">
-			<a class="lang" href={localePath(other, path)} hreflang={other} lang={other}>
-				<Icon name="globe" size={16} />
-				{t(locale, 'nav.language')}
-			</a>
+			{hasTranslation(path) && (
+				<a class="lang" href={localePath(other, path)} hreflang={other} lang={other}>
+					<Icon name="globe" size={16} />
+					{t(locale, 'nav.language')}
+				</a>
+			)}
 			<a class="button small ghost login" href={loginUrl(locale)} data-app-link>{t(locale, 'cta.login')}</a>
 			<a class="button small cta" href={contactHref}>{t(locale, 'cta.start')}</a>
 			<button
@@ -140,7 +142,9 @@ const dirArrow = isAr ? 'arrow-left' : 'arrow-right';
 		<nav class="container" aria-label={t(locale, 'nav.main')}>
 			{links.map((l) => <a href={l.href}>{l.label}</a>)}
 			<a href={loginUrl(locale)} data-app-link>{t(locale, 'cta.login')}</a>
-			<a href={localePath(other, path)} hreflang={other} lang={other}>{t(locale, 'nav.language')}</a>
+			{hasTranslation(path) && (
+				<a href={localePath(other, path)} hreflang={other} lang={other}>{t(locale, 'nav.language')}</a>
+			)}
 			<a class="button large" href={contactHref}>{t(locale, 'cta.start')}</a>
 		</nav>
 	</div>

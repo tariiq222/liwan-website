@@ -9,9 +9,9 @@ name:
   ar: "تطبيق المبيعات"
   en: "Sales"
 headline:
-  ar: "عروض أسعار وأوامر بيع وتقارير مندوبين بلا تشتّت"
-  en: "Quotations, sales orders and rep reports without clutter"
+  ar: "من عرض السعر إلى الفاتورة"
+  en: "From quotation to invoice"
 summary:
-  ar: "أصدر عروض الأسعار برابط مشاركة ودفع، وحوّلها لأوامر بيع وفواتير مباشرة."
-  en: "Send quotations with share & pay links, confirm orders and invoice directly."
+  ar: "شارك العرض مع العميل وتابع قبوله والدفع وإصدار الفاتورة."
+  en: "Share a quote, track acceptance and payment, then issue the invoice."
 ---

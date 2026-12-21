@@ -11,23 +11,23 @@ import type { IconName } from '../../brand/icons';
 
 const platform = t('en', 'brand.platform');
 const title = t('en', 'page.contact');
-const description = `Contact the ${platform} sales team to agree the right applications, users, storage, and price for your company.`;
+const description = `Contact ${platform} for a demonstration, a technical enquiry, a privacy request or a refund.`;
 
 const engagements: { icon: IconName; title: string; detail: string }[] = [
 	{
 		icon: 'sparkles',
 		title: 'Tailored product demo',
-		detail: 'A focused walkthrough covering the apps, permissions, and workflows your departments need.',
+		detail: 'Explore the apps relevant to your work.',
 	},
 	{
 		icon: 'layers',
 		title: 'Applications and capacity',
-		detail: 'Agree the right applications, number of users, storage, and price for your company.',
+		detail: 'Confirm user numbers, storage and cost.',
 	},
 	{
 		icon: 'building',
 		title: 'Workspace setup',
-		detail: 'Get your isolated company workspace ready with the apps and permissions your team needs.',
+		detail: 'Set up roles, permissions and workflows.',
 	},
 ];
 ---
@@ -38,11 +38,11 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 		<HeroMesh variant="brand" />
 		<div class="container hero-inner">
 			<span class="eyebrow-pill" data-reveal>
-				<b>Direct team response</b> No bots or third-party form vendors
+				Enquiries and requests
 			</span>
-			<h1 data-reveal style="--i: 1">Contact {platform} sales</h1>
+			<h1 data-reveal style="--i: 1">Contact {platform}</h1>
 			<p class="hero-lead" data-reveal style="--i: 2">
-				Tell us about your company, the applications you need, and your team size. A member of our sales team will reply directly.
+				Select a topic and provide your contact details.
 			</p>
 		</div>
 	</section>
@@ -52,8 +52,8 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 		<div class="cols">
 			<aside class="aside">
 				<header class="aside-head" data-reveal>
-					<span class="eyebrow">How we can help</span>
-					<h2>Tell us what your team needs</h2>
+					<span class="eyebrow">Sales services</span>
+					<h2>How can we help?</h2>
 				</header>
 
 				<ul class="engagements">
@@ -76,13 +76,13 @@ const engagements: { icon: IconName; title: string; detail: string }[] = [
 						<h3>How we handle your message</h3>
 					</div>
 					<p>
-						A member of our team replies directly to your work email or mobile—no automated call centers or third-party form processors. This website stores zero personal data; your submission posts directly to {platform}.
+						Our team will reply by work email or mobile.
 					</p>
 				</div>
 
 				<p class="note" data-reveal style="--i: 3">
 					<Icon name="circle-help" size={18} />
-					<span>Already a customer? Ask Liwan AI inside your workspace first for instant guided answers.</span>
+					<span>For privacy or refund requests, select the topic and include a reference if available.</span>
 				</p>
 			</aside>
 

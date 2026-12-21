@@ -9,9 +9,9 @@ name:
   ar: "تطبيق المواعيد"
   en: "Appointments"
 headline:
-  ar: "حجوزات عملائك ومواردك في تقويم واحد منظّم"
-  en: "Customer bookings and resources in one organized calendar"
+  ar: "تقويم موحّد للحجوزات"
+  en: "One calendar for bookings"
 summary:
-  ar: "صفحة حجز للعملاء، إدارة أنواع المواعيد والموارد، ومتابعة الحضور بلا تعارض."
-  en: "Public booking, appointment types, resource scheduling and attendance tracking."
+  ar: "اعرض الأوقات المتاحة للعملاء ونسّق مواعيد الموظفين والقاعات."
+  en: "Let customers book available times and coordinate staff and rooms."
 ---

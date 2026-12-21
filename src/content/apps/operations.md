@@ -8,9 +8,9 @@ name:
   ar: "تطبيق العمليات"
   en: "Operations"
 headline:
-  ar: "طلبات وموافقات بلا ملاحقة ولا أوراق"
-  en: "Requests and approvals without chasing or paper"
+  ar: "تنظيم الطلبات والموافقات"
+  en: "Manage requests and approvals"
 summary:
-  ar: "مسارات موافقة بمراحل ومراجعين وسجل كامل."
-  en: "Approval flows with stages, reviewers and a full trail."
+  ar: "حدّد مراحل المراجعة وتابع حالة كل طلب وسجل القرارات."
+  en: "Set review stages and follow each request and decision."
 ---

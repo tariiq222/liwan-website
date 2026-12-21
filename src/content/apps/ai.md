@@ -8,9 +8,9 @@ name:
   ar: "ليوان AI"
   en: "Liwan AI"
 headline:
-  ar: "مساعد ذكاء اصطناعي بالعربي، يعرف شركتك كلها"
-  en: "An AI assistant in Arabic that knows your whole company"
+  ar: "مساعد ذكي يجيب من بيانات عملك"
+  en: "Ask questions about your work"
 summary:
-  ar: "يعمل عبر تطبيقاتك بصلاحياتك أنت، ولا يغيّر شيئًا إلا بموافقتك."
-  en: "Works across your apps with your own permissions, and changes nothing without your approval."
+  ar: "اطرح سؤالك بالعربية وراجع مصادر الإجابة ضمن صلاحياتك."
+  en: "Ask in Arabic and check the answer against records you can access."
 ---

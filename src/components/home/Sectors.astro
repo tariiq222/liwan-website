@@ -1,6 +1,5 @@
 ---
 // «Who is it for» sector cards on the home page, in both languages.
-import { getCollection } from 'astro:content';
 import Icon from '../Icon.astro';
 import type { IconName } from '../../brand/icons';
 import { t, type Locale } from '../../i18n';
@@ -11,10 +10,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const platform = t(locale, 'brand.platform');
-const entries = await getCollection('apps', ({ data }) => data.status === 'available');
-const bySlug = new Map(entries.map((e) => [e.data.slug, e.data.name[locale]]));
-const appName = (slug: string) => bySlug.get(slug) ?? slug;
-
 interface Sector {
 	title: string;
 	line: string;
@@ -26,25 +21,25 @@ const sectorsByLocale: Record<Locale, Sector[]> = {
 	ar: [
 		{
 			title: 'شركات الخدمات والمقاولات',
-			line: `اجمع ${appName('projects')} و${appName('sales')} و${appName('finance')} و${appName('operations')} لمتابعة التنفيذ والفواتير في مكان واحد.`,
+			line: 'تابع تنفيذ المشاريع وطلبات الاعتماد وفواتير العملاء.',
 			icon: 'folder-kanban',
 			accent: 'var(--app-projects)',
 		},
 		{
 			title: 'التجارة والتوريد',
-			line: `اربط ${appName('crm')} و${appName('sales')} و${appName('inbox')} و${appName('finance')} من أول استفسار حتى التحصيل.`,
+			line: 'تابع طلبات العملاء من الاستفسار حتى التحصيل.',
 			icon: 'receipt',
 			accent: 'var(--app-sales)',
 		},
 		{
 			title: 'العيادات والمراكز',
-			line: `نظّم الحجوزات والردود بـ ${appName('appointments')} و${appName('inbox')} و${appName('telephony')} مع ${appName('hr')} للمناوبات.`,
+			line: 'نسّق الحجوزات ومواعيد المختصين ومناوبات الفريق.',
 			icon: 'calendar-clock',
 			accent: 'var(--app-appointments-action)',
 		},
 		{
-			title: 'الفرق النامية والمتوسطة',
-			line: `ابدأ بـ ${appName('tasks')} و${appName('chat')} و${appName('documents')}، وأضف ${appName('hr')} و${appName('helpdesk')} مع توسّعك.`,
+			title: 'فرق العمل',
+			line: 'وزّع المهام وشارك الملفات وتابع قرارات الاجتماعات.',
 			icon: 'building',
 			accent: 'var(--app-hr)',
 		},
@@ -52,25 +47,25 @@ const sectorsByLocale: Record<Locale, Sector[]> = {
 	en: [
 		{
 			title: 'Service and contracting companies',
-			line: `Combine ${appName('projects')}, ${appName('sales')}, ${appName('finance')} and ${appName('operations')} to follow delivery and invoices in one place.`,
+			line: 'Track projects, approvals and invoices.',
 			icon: 'folder-kanban',
 			accent: 'var(--app-projects)',
 		},
 		{
 			title: 'Trade and supply',
-			line: `Connect ${appName('crm')}, ${appName('sales')}, ${appName('inbox')} and ${appName('finance')} from the first enquiry to collection.`,
+			line: 'Follow orders from enquiry to collection.',
 			icon: 'receipt',
 			accent: 'var(--app-sales)',
 		},
 		{
 			title: 'Clinics and service centers',
-			line: `Organize bookings and replies with ${appName('appointments')}, ${appName('inbox')} and ${appName('telephony')}, and use ${appName('hr')} for shifts.`,
+			line: 'Coordinate bookings, staff availability and shifts.',
 			icon: 'calendar-clock',
 			accent: 'var(--app-appointments-action)',
 		},
 		{
-			title: 'Growing and mid-sized teams',
-			line: `Start with ${appName('tasks')}, ${appName('chat')} and ${appName('documents')}, then add ${appName('hr')} and ${appName('helpdesk')} as you grow.`,
+			title: 'Business teams',
+			line: 'Assign tasks, share documents and track meeting decisions.',
 			icon: 'building',
 			accent: 'var(--app-hr)',
 		},

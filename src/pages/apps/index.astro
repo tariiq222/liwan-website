@@ -26,7 +26,7 @@ const appCount = apps.length;
 
 const platform = t('ar', 'brand.platform');
 // Application names come from the content collection, never retyped.
-const description = `${platform}: منظومة واحدة تجمع ${all.map((data) => data.name.ar).join('، ')} بحساب واحد وبيانات موحّدة.`;
+const description = `استعرض تطبيقات ${platform} واختر ما يناسب احتياجات منشأتك.`;
 
 const PILLARS: { icon: IconName; title: string; line: string; tone: string }[] = [
 	{
@@ -37,20 +37,20 @@ const PILLARS: { icon: IconName; title: string; line: string; tone: string }[] =
 	},
 	{
 		icon: 'shield',
-		title: 'صلاحيات واحدة',
-		line: 'تُضبط مرة واحدة وتسري على المنصة كلها.',
+		title: 'إدارة الصلاحيات',
+		line: 'حدّد صلاحيات كل مستخدم.',
 		tone: 'var(--ink)',
 	},
 	{
 		icon: 'sparkles',
-		title: ai ? `${ai.name.ar} معك` : 'مساعد ذكي معك',
-		line: 'يجيب من بياناتك بصلاحياتك وبموافقتك.',
+		title: ai ? `${ai.name.ar}` : 'مساعد ذكي معك',
+		line: 'يجيب ضمن صلاحيات المستخدم.',
 		tone: 'var(--info)',
 	},
 	{
 		icon: 'database',
-		title: 'بيانات خاصة وموحدة',
-		line: 'قاعدة بيانات معزولة تجمع كل التطبيقات معًا.',
+		title: 'قاعدة بيانات مستقلة',
+		line: 'تتشارك تطبيقات منشأتك سجلاتها.',
 		tone: 'var(--app-inbox-action)',
 	},
 ];
@@ -59,7 +59,7 @@ const PILLARS: { icon: IconName; title: string; line: string; tone: string }[] =
 const PERSONA_TAGS: Record<string, string> = {
 	crm: 'لفريق المبيعات',
 	inbox: 'لخدمة العملاء والمبيعات',
-	projects: 'لإدارة المشاريع وPMO',
+	projects: 'لفرق المشاريع',
 	hr: 'للموارد البشرية والموظفين',
 	finance: 'للمالية والمحاسبة',
 	sales: 'لفريق المبيعات',
@@ -92,9 +92,9 @@ const href = (slug: string) => localePath('ar', `/apps/${slug}/`);
 		<HeroMesh variant="brand" />
 		<div class="container inner">
 			<span class="eyebrow-pill" data-reveal><b>{appCountLabel}</b> ومعها {ai?.name.ar}</span>
-			<h1 data-reveal style="--i: 1">تطبيقاتك كلها في ليوان واحد</h1>
+			<h1 data-reveal style="--i: 1">{t('ar', 'brand.tagline')}</h1>
 			<p class="lead" data-reveal style="--i: 2">
-				تطبيقات مترابطة بحساب واحد وبيانات موحّدة تناسب احتياج شركتك.
+				ابدأ بالتطبيقات التي يحتاجها فريقك، وأضف غيرها مع توسّع منشأتك.
 			</p>
 			<div class="actions" data-reveal style="--i: 3">
 				<a class="button" href={localePath('ar', '/contact/')}>تواصل مع المبيعات</a>
@@ -136,8 +136,8 @@ const href = (slug: string) => localePath('ar', `/apps/${slug}/`);
 
 	<section class="apps" id="grid">
 		<div class="container">
-			<h2 class="sec" data-reveal>اختر ما يحتاجه فريقك</h2>
-			<p class="sec-lead" data-reveal style="--i: 1">كل تطبيق بصفحته وشاشاته، وتعمل جميعها على بيانات واحدة.</p>
+			<h2 class="sec" data-reveal>دليل التطبيقات</h2>
+			<p class="sec-lead" data-reveal style="--i: 1">اختر تطبيقًا للاطلاع على وظائفه وشاشاته.</p>
 
 			{
 				apps.length > 0 && (
@@ -171,7 +171,6 @@ const href = (slug: string) => localePath('ar', `/apps/${slug}/`);
 											</span>
 										</span>
 										<span class="name">{a.name.ar}</span>
-										<strong class="headline">{a.headline.ar}</strong>
 										<span class="summary">{a.summary.ar}</span>
 										<span class="thumb">
 											<img
@@ -187,7 +186,7 @@ const href = (slug: string) => localePath('ar', `/apps/${slug}/`);
 										</span>
 										<span class="app-foot">
 											<span class="more app-more">
-												التفاصيل والشاشات <Icon name="arrow-left" size={16} />
+												عرض التفاصيل <Icon name="arrow-left" size={16} />
 											</span>
 										</span>
 									</a>
@@ -203,9 +202,9 @@ const href = (slug: string) => localePath('ar', `/apps/${slug}/`);
 					<div class="group">
 						<header class="group-head" data-reveal>
 							<div class="group-title">
-								<h3>في قلب المنصة: {ai.name.ar}</h3>
+								<h3>{ai.name.ar}</h3>
 							</div>
-							<p>مساعد ذكي مدمج عبر تطبيقاتك، يعمل بصلاحيات كل موظف وبموافقته.</p>
+							<p>يعمل المساعد ضمن صلاحيات كل مستخدم.</p>
 						</header>
 						<a class="ai-feature" href={href(ai.slug)} data-reveal style={appColorStyle(ai)}>
 							<span class="ai-body">
@@ -251,8 +250,8 @@ const href = (slug: string) => localePath('ar', `/apps/${slug}/`);
 
 	<Compare />
 	<ClosingCta
-		title="جاهز لمنظومة واحدة بدل الأدوات المتفرقة؟"
-		line="تواصل مع فريق المبيعات لتحديد التطبيقات وعدد المستخدمين المناسبين لشركتك."
+		title="اطلب عرضًا توضيحيًا"
+		line="نساعدك في اختيار التطبيقات المناسبة لفريقك."
 		button="تواصل مع المبيعات"
 	/>
 </Base>
@@ -537,14 +536,6 @@ const href = (slug: string) => localePath('ar', `/apps/${slug}/`);
 	}
 	.is-dark .name {
 		color: color-mix(in srgb, var(--on-accent) 74%, transparent);
-	}
-	.headline {
-		font-family: var(--font-display);
-		font-size: var(--text-xl);
-		line-height: 1.3;
-	}
-	.is-dark .headline {
-		color: var(--on-accent);
 	}
 	.summary {
 		color: var(--text-mid);

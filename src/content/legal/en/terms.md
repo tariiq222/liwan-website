@@ -2,57 +2,80 @@
 page: terms
 locale: en
 title: Terms and Conditions
-version: 0.5-draft
-updated: 2026-12-20
+version: 0.6-draft
+updated: 2026-12-21
 status: draft
 summary:
-  - The general rules for using the LiwanOS platform. Commercial and operational details are in the contract signed with you.
-  - If this page differs from the contract signed with you, the contract prevails.
-  - Your company's data is yours, and we process it on your behalf.
+  - These terms govern use of the LiwanOS website and services and explain the responsibilities of customers and users.
+  - The signed contract specifies service scope, fees, duration, renewal and support.
+  - Mandatory legal rights remain protected.
 ---
 
-These terms and conditions set out the general rules for using the LiwanOS platform and its website. "We" means LiwanOS, and "you" means the company or professional organisation that uses the platform.
+## Definitions and scope
 
-## The contract signed with you
+The website consists of LiwanOS information pages and the contact form. The service comprises the applications and functions the operator provides under an agreement with a customer. A customer is the contracting business or professional organization. A user is a person it authorizes to access its workspace.
 
-Our relationship with you rests on a contract signed with you. It governs commercial and operational matters such as prices, the term of the subscription and its renewal, payment, refunds, service levels, liability, notices and data retention. These terms are general. If they differ from the contract signed with you, the contract prevails. The same applies to all our other legal pages.
+Website and enquiry provisions apply to visitors according to their activities. Subscription and account provisions apply to customers and users within the contractual relationship. Anyone acting for a customer must have authority for the action concerned.
 
-## Who can use the platform
+## Enquiries and contracting
 
-The platform is for companies and professional organisations, for the purposes of their business. Whoever accepts these terms or opens an account on behalf of your company must be authorised to do so.
+The website describes general platform functions. Requesting a demonstration or sending an enquiry does not create a subscription or payment obligation. Documents provided before contracting identify the service provider, its details and the proposed scope.
 
-## Responsibility for the account
+The contract and schedules specify applications, user numbers, storage, setup, support and special requirements. The agreed order of precedence governs conflicts. Signed specific provisions take priority over general wording on the same subject, subject to rights that cannot be waived.
 
-You are responsible for the accuracy of the information you give us, for the users you add to your account, and for keeping sign-in details safe. Tell us without delay if you learn of unauthorised access to your account.
+## Accounts and permissions
+
+The customer provides accurate information, maintains representative details and designates account administrators. It assigns permissions appropriate to users’ duties, reviews them and withdraws access when no longer needed, including when employees change roles or leave.
+
+Users must protect credentials and avoid sharing them or allowing another person to act under their identity. Suspected unauthorized access or loss of an access method must be reported promptly to the administrator and operator. Users must cooperate in limiting the impact.
 
 ## Acceptable use
 
-You may not use the platform in breach of the law, try to reach other people's data or anything you have not been given access to, disrupt or endanger the service, or use it to send abusive, misleading or unsolicited content.
+Use the service for lawful professional purposes within the authority granted. Prohibited activities include the following.
 
-## Your data
+- Accessing accounts or records without authorization, bypassing permissions or disabling safeguards.
+- Introducing malicious software, disrupting service or generating traffic that impairs availability for others.
+- Impersonating another person, sending unlawful or misleading communications or using contact details without lawful grounds.
+- Uploading content that infringes intellectual property, privacy or confidentiality, or reselling or sharing the service outside the license.
 
-Your company's data, and its customers' data, is yours. We process it on your behalf to run the platform, in line with the [Privacy Policy](/privacy/) and the [Data Processing Agreement](/dpa/). We do not sell it and we do not use it for advertising.
+## Customer data and confidentiality
+
+Customers and other rights holders retain their rights in the data and content they provide. The operator uses that content only as needed to provide the service, follow lawful instructions and meet legal obligations. Individuals retain rights in their personal data.
+
+Each party protects nonpublic information received during the relationship and restricts access to people who need it for their duties. Disclosure is permitted to the extent required by law. The [Privacy Policy](/en/privacy/) and [Data Processing Agreement](/en/dpa/) describe processing and responsibilities.
 
 ## Intellectual property
 
-The platform, its applications, design, logos, software and content belong to us or are licensed to us. Using them does not transfer any ownership to you. You use the platform for your business under the contract signed with you.
+Software, designs, marks and website materials belong to their respective rights holders or licensors. A subscription permits use of agreed functions during the contract period without transferring ownership. Copying or distributing content and using trademarks are subject to the rights holder’s permission and applicable legal exceptions.
 
-## Availability
+## External services and artificial intelligence
 
-We make reasonable efforts to keep the platform available and secure. The service may sometimes stop for maintenance or for reasons beyond our control. What the parties commit to on service levels is set out in the contract signed with you.
+Connecting a communications channel, payment gateway or external provider may require a separate account and acceptance of provider terms. Before activation, the customer checks authorization, information exchanged and external charges. It meets applicable notice and consent requirements for communications and recordings.
 
-## Suspension for misuse
+Liwan AI requires approval from an authorized representative and operates under access controls. Outputs can contain mistakes or omissions. Users must check sources and results before relying on them, particularly for decisions affecting individual rights or financial or professional obligations.
 
-We may suspend access to all or part of your account if you breach these terms or the contract signed with you, or if your use puts the platform or others at risk, to the extent needed to deal with it. We will tell you about a suspension where we can.
+## Fees, invoices and renewal
 
-## Changes to these terms
+The contract sets fees, billing cycle, due dates, applicable taxes and approval procedures for scope changes. It also specifies subscription duration, renewal terms, notice periods and channels for nonrenewal.
 
-We may change these terms. The version and the date of the last update are shown at the top of the page. A change does not alter the contract signed with you unless we agree to it.
+For invoice discrepancies, identify the disputed item and its reference through the agreed channel. Financial adjustments follow the contract, [Refund Policy](/en/refund/) and applicable law.
 
-## Governing law
+## Availability and support
 
-These terms are governed by the laws of the Kingdom of Saudi Arabia. Any dispute is for the competent judicial authority named in the contract signed with you.
+Support and maintenance follow the scope, hours and service levels agreed in the contract. Maintenance, external provider updates and connectivity failures may affect some functions. Outage notices, ticket handling and remedies for service failures follow agreed service levels and applicable law.
 
-## Contact
+## Suspension and termination
 
-For any question about these terms, reach us through the [contact page](/contact/).
+Access may be restricted for a security risk or breach where justified under the contract or law. Restrictions are limited to what is necessary in scope and duration. Where circumstances and law allow, the customer receives the reason and corrective steps. Restrictions are reviewed once the cause is resolved.
+
+The contract governs termination grounds, notice, cure periods and settlement. Customers should arrange data retrieval within the agreed period. The processing schedule governs return and destruction. Confidentiality, accrued rights and outstanding payments survive as appropriate to their nature.
+
+## Liability and disputes
+
+Each party is responsible for its breaches under the law and contract, taking account of causation, extent of harm and mitigation. Liability limits, compensation and events beyond reasonable control are governed by the agreement to the extent legally permitted. No provision excludes liability that cannot lawfully be excluded.
+
+Saudi law governs these terms. Parties may pursue an amicable resolution without affecting legal deadlines or urgent relief. Disputes follow any lawfully agreed procedure or, in its absence, go to the competent authority under applicable law.
+
+## Updates and notices
+
+The version and revision date appear above. Website updates change a signed agreement only through its agreed amendment process. Send contractual notices to the designated addresses and general enquiries through the [contact page](/en/contact/).

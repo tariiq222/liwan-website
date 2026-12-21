@@ -8,9 +8,9 @@ name:
   ar: "تطبيق المهام"
   en: "Tasks"
 headline:
-  ar: "مهام فريقك واضحة، ولكل مهمة مسؤول"
-  en: "Your team's tasks, each with a clear owner"
+  ar: "تنظيم مهام الفريق"
+  en: "Organize team tasks"
 summary:
-  ar: "وزّع العمل على فريقك وتابعه حتى يكتمل."
-  en: "Assign work to your team and follow it until it is done."
+  ar: "حدّد المسؤول عن كل مهمة وموعد تسليمها وتابع إنجازها."
+  en: "Assign owners, set deadlines and track progress."
 ---

@@ -26,7 +26,7 @@ const apps = all.filter((a) => a.slug !== 'ai');
 const ai = all.find((a) => a.slug === 'ai');
 const appCount = apps.length;
 
-const description = `${platform} apps directory: ${all.map((a) => a.name.en).join(', ')}, all unified on one company database with single sign-in and permissions.`;
+const description = `Explore ${platform} apps and choose the tools your team needs.`;
 
 const pillars: { icon: IconName; title: string; line: string; tone: string }[] = [
 	{
@@ -38,7 +38,7 @@ const pillars: { icon: IconName; title: string; line: string; tone: string }[] =
 	{
 		icon: 'shield',
 		title: 'Unified permissions',
-		line: 'Set roles once and enforce them consistently across the entire platform.',
+		line: 'Manage access by user and role.',
 		tone: 'var(--ink)',
 	},
 	{
@@ -50,7 +50,7 @@ const pillars: { icon: IconName; title: string; line: string; tone: string }[] =
 	{
 		icon: 'database',
 		title: 'Isolated company database',
-		line: 'One dedicated database unites all your apps without sharing tables with anyone else.',
+		line: 'Your apps share a dedicated database.',
 		tone: 'var(--app-inbox-action)',
 	},
 ];
@@ -66,9 +66,9 @@ const href = (slug: string) => localePath('en', `/apps/${slug}/`);
 			<span class="eyebrow-pill" data-reveal>
 				<b>{appCount} apps</b> plus {ai?.name.en ?? 'Liwan AI'}
 			</span>
-			<h1 data-reveal style="--i: 1">All your business apps in one unified platform</h1>
+			<h1 data-reveal style="--i: 1">{t('en', 'brand.tagline')}</h1>
 			<p class="lead" data-reveal style="--i: 2">
-				Connected apps on a single company database with unified permissions, tailored to what your company needs.
+				Start with the apps your team needs and add more as you grow.
 			</p>
 			<div class="actions" data-reveal style="--i: 3">
 				<a class="button" href={contact}>Contact sales</a>
@@ -112,9 +112,9 @@ const href = (slug: string) => localePath('en', `/apps/${slug}/`);
 	{/* 3. APPS DIRECTORY GROUPS */}
 	<section class="apps" id="grid">
 		<div class="container">
-			<h2 class="sec" data-reveal>Choose the modules your team needs</h2>
+			<h2 class="sec" data-reveal>App directory</h2>
 			<p class="sec-lead" data-reveal style="--i: 1">
-				Each app has its own dedicated overview and connects automatically to the same company records. {ARABIC_UI_NOTE}
+				Select an app to see features and screens. {ARABIC_UI_NOTE}
 			</p>
 
 			{/* All Applications */}
@@ -149,7 +149,6 @@ const href = (slug: string) => localePath('en', `/apps/${slug}/`);
 										</span>
 									</span>
 									<span class="name">{a.name.en}</span>
-									<strong class="headline">{a.headline.en}</strong>
 									<span class="summary">{a.summary.en}</span>
 									<span class="thumb">
 										<img
@@ -231,9 +230,9 @@ const href = (slug: string) => localePath('en', `/apps/${slug}/`);
 	<section class="closing">
 		<div class="container closing-inner">
 			<Mark size={92} inverted animated />
-			<h2 data-reveal>Replace disconnected tools with one unified platform</h2>
+			<h2 data-reveal>Request a demonstration</h2>
 			<p data-reveal style="--i: 1">
-				Contact our sales team to agree the right applications, users, storage, and price for your company.
+				We can help you choose the right apps for your team.
 			</p>
 			<div class="closing-actions" data-reveal style="--i: 2">
 				<a class="button large white" href={contact}>Contact sales</a>
@@ -504,14 +503,6 @@ const href = (slug: string) => localePath('en', `/apps/${slug}/`);
 	}
 	.is-dark .name {
 		color: color-mix(in srgb, var(--on-accent) 76%, transparent);
-	}
-	.headline {
-		font-family: var(--font-display);
-		font-size: var(--text-xl);
-		line-height: 1.28;
-	}
-	.is-dark .headline {
-		color: var(--on-accent);
 	}
 	.summary {
 		color: var(--text-mid);

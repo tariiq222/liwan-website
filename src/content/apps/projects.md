@@ -9,9 +9,9 @@ name:
   ar: "تطبيق المشاريع"
   en: "Projects"
 headline:
-  ar: "كل مشاريعك ومواعيدها وميزانياتها في لوحة واحدة"
-  en: "All your projects, deadlines and budgets in one workspace"
+  ar: "متابعة تنفيذ المشاريع"
+  en: "Track project delivery"
 summary:
-  ar: "خطّط للمشاريع وتابع المهام والمخاطر وطلبات التغيير وخطوط الأساس."
-  en: "Plan projects and track tasks, risks, change requests and baselines."
+  ar: "قارن التقدّم بالخطة وراجع المواعيد والتكاليف والمخاطر."
+  en: "Compare progress with the plan and review costs, deadlines and risks."
 ---
