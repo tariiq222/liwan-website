@@ -9,9 +9,9 @@ name:
   ar: "تطبيق رسائل العملاء"
   en: "Customer messages"
 headline:
-  ar: "كل قنوات عملائك في صندوق واحد لفريقك"
-  en: "All your customer channels in one inbox for your team"
+  ar: "صندوق مشترك لرسائل العملاء"
+  en: "One inbox for customer conversations"
 summary:
-  ar: "واتساب وتيك توك في مكان واحد، وفريقك يرد من صندوق مشترك."
-  en: "WhatsApp and TikTok in one place, answered from a shared inbox."
+  ar: "وزّع المحادثات على فريقك وتابع الردود من مكان واحد."
+  en: "Assign conversations and track replies across your team."
 ---

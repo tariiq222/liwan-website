@@ -4,7 +4,7 @@
 // Application names are read dynamically from src/content/apps.
 import { getCollection } from 'astro:content';
 import Mark from './Mark.astro';
-import { localePath, otherLocale, t, type DictKey, type Locale } from '../i18n';
+import { hasTranslation, localePath, otherLocale, t, type DictKey, type Locale } from '../i18n';
 import { WHATSAPP_URL } from '../config/site';
 import { loginUrl } from '../lib/links';
 
@@ -77,7 +77,9 @@ const columns: { title: DictKey; links: FooterLink[]; twoCol?: boolean }[] = [
 		<span>{t(locale, 'footer.copyright')}</span>
 		<div class="bottom-links">
 			{WHATSAPP_URL && <a href={WHATSAPP_URL} rel="noopener">{t(locale, 'footer.whatsapp')}</a>}
-			<a href={localePath(other, path)} hreflang={other} lang={other}>{t(locale, 'nav.language')}</a>
+			{hasTranslation(path) && (
+				<a href={localePath(other, path)} hreflang={other} lang={other}>{t(locale, 'nav.language')}</a>
+			)}
 		</div>
 	</div>
 </footer>

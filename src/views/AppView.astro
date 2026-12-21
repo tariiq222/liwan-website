@@ -1,8 +1,4 @@
 ---
-// Standalone application page (/apps/[slug]):
-// Full persona-targeted sales sequence with real system screenshots, Before -> With Liwan
-// transformation, concrete company value-add, deep verified capabilities, channel/AI governance
-// blocks, ecosystem integration map, customization, claim-gated roadmap, persona FAQ, and CTA.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import HeroMesh from '../components/HeroMesh.astro';
@@ -10,7 +6,6 @@ import Section from '../components/Section.astro';
 import Icon from '../components/Icon.astro';
 import ChannelList from '../components/ChannelList.astro';
 import SystemFrame from '../components/apps/SystemFrame.astro';
-import BeforeAfter from '../components/apps/BeforeAfter.astro';
 import ClosingCta from '../components/home/ClosingCta.astro';
 import { getAppPage } from '../data/apps';
 import { claim } from '../config/claims';
@@ -24,7 +19,7 @@ interface Props {
 }
 
 const { app } = Astro.props;
-const { name, headline, slug, icon, group, status } = app.data;
+const { name, headline, summary, slug, icon, group, status } = app.data;
 
 const page = getAppPage(slug);
 const heroVariant = slug === 'ai' ? 'ai' : group === 'specialized' ? 'app' : 'base';
@@ -33,7 +28,6 @@ const all = (await getCollection('apps', ({ data }) => data.status !== 'hidden')
 	.map((entry) => entry.data)
 	.sort((a, b) => a.order - b.order);
 const bySlug = new Map(all.map((entry) => [entry.slug, entry]));
-const otherApps = all.filter((entry) => entry.slug !== slug);
 const platform = t('ar', 'brand.platform');
 
 const integrations = (page?.integrations.items ?? []).flatMap((item) => {
@@ -75,7 +69,7 @@ const structuredData =
 					applicationCategory: 'BusinessApplication',
 					operatingSystem: 'Web',
 					inLanguage: 'ar',
-					description: page.seo.description,
+					description: summary.ar,
 					url: pageUrl,
 				},
 				...(page.faq.items.length > 0
@@ -97,12 +91,10 @@ const structuredData =
 
 {
 	page && (
-		<Base locale="ar" title={name.ar} description={page.seo.description} path={`/apps/${slug}/`}>
+		<Base locale="ar" title={name.ar} description={summary.ar} path={`/apps/${slug}/`}>
 			{structuredData.map((schema) => (
 				<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
 			))}
-
-			{/* 1. HERO: Contextual flowing app-colour mesh + crisp outcome promise + elevated system screen */}
 			<section class="hero" style={appColorStyle({ slug, group })}>
 				<HeroMesh variant={heroVariant} />
 				<div class="container hero-inner">
@@ -128,8 +120,8 @@ const structuredData =
 						</span>
 					</div>
 
-					<h1>{page.hero.headline ?? headline.ar}</h1>
-					<p class="hero-lead">{page.hero.subline}</p>
+					<h1>{headline.ar}</h1>
+					<p class="hero-lead">{summary.ar}</p>
 
 					{slug === 'inbox' && (
 						<div class="hero-channels">
@@ -159,52 +151,7 @@ const structuredData =
 					</div>
 				</div>
 			</section>
-
-			{/* 2. TARGET PERSONA & BEFORE -> WITH TRANSFORMATION */}
-			<Section class="app-section" id="before-after" eyebrow="لمن صُمِّم وماذا يغيّر" title={page.pains.title} lead={page.pains.lead}>
-				<div class="persona-bar" style={appColorStyle({ slug, group })} data-reveal>
-					<div class="persona-roles">
-						<span class="persona-label">الأكثر استفادة في الشركة:</span>
-						<ul>
-							{page.persona.roles.map((role) => (
-								<li>{role}</li>
-							))}
-						</ul>
-					</div>
-					<p class="persona-promise">{page.persona.promise}</p>
-				</div>
-
-				<BeforeAfter
-					items={page.pains.rows}
-					appName={name.ar}
-					appIcon={icon}
-					beforeLabel={`قبل ${platform}`}
-					afterLabel={`مع ${name.ar}`}
-					dir="rtl"
-					style={appColorStyle({ slug, group })}
-				/>
-			</Section>
-
-			{/* 3. COMPANY VALUE-ADD (ROI & STRATEGIC IMPACT) */}
-			<Section class="app-section" id="value" tone="sunken" eyebrow="القيمة المضافة لشركتك" title={page.valueAdd.title} lead={page.valueAdd.lead}>
-				<div class="value-grid" style={appColorStyle({ slug, group })}>
-					{page.valueAdd.pillars.map((pillar, i) => (
-						<article class="value-card card" data-reveal style={`--i: ${i % 2}`}>
-							<div class="value-top">
-								<span class="value-ic">
-									<Icon name={pillar.icon} size={22} />
-								</span>
-								<span class="value-impact">{pillar.impact}</span>
-							</div>
-							<h3>{pillar.title}</h3>
-							<p>{pillar.detail}</p>
-						</article>
-					))}
-				</div>
-			</Section>
-
-			{/* 4. DEEP CAPABILITIES + SECOND SYSTEM SCREENSHOT */}
-			<Section class="app-section" id="capabilities" eyebrow="تفاصيل من داخل النظام" title={page.capabilities.title} lead={page.capabilities.lead}>
+			<Section class="app-section" id="capabilities" title="الوظائف الرئيسية">
 				<div class="detail-screen">
 					<SystemFrame
 						src={page.screens.detail.src}
@@ -223,7 +170,6 @@ const structuredData =
 								</span>
 								<h3>{group.title}</h3>
 							</div>
-							<p class="cap-summary">{group.summary}</p>
 							<ul class="cap-points">
 								{group.points.map((point) => (
 									<li>
@@ -236,10 +182,8 @@ const structuredData =
 					))}
 				</div>
 			</Section>
-
-			{/* 5A. INBOX-SPECIFIC CHANNEL DEPTH */}
 			{page.channelShowcase && availableChannels.length > 0 && (
-				<Section class="app-section" id="channels" tone="sunken" eyebrow="القنوات الرسمية" title={page.channelShowcase.title} lead={page.channelShowcase.lead}>
+				<Section class="app-section" id="channels" tone="sunken" title="قنوات التواصل">
 					<div class="channels-grid">
 						{availableChannels.map((ch, i) => (
 							<article class="channel-card card" data-reveal style={`--i: ${i}`}>
@@ -264,12 +208,11 @@ const structuredData =
 					</div>
 					{soonChannels.length > 0 && (
 						<div class="soon-channels" data-reveal>
-							<span class="soon-channels-label">قنوات قادمة إلى الصندوق نفسه:</span>
+							<span class="soon-channels-label">قنوات إضافية</span>
 							<div class="soon-channels-list">
 								{soonChannels.map((ch) => (
 									<div class="soon-ch-chip">
 										<strong>{ch.name}</strong>
-										<span>{ch.headline}</span>
 										<span class="badge soon">قريبًا</span>
 									</div>
 								))}
@@ -278,15 +221,11 @@ const structuredData =
 					)}
 				</Section>
 			)}
-
-			{/* 5B. AI-SPECIFIC GOVERNANCE & SAFETY BY DESIGN */}
 			{page.safetyShowcase && (
 				<section class="safety-band" id="safety">
 					<div class="container">
 						<header class="safety-head" data-reveal>
-							<span class="safety-eyebrow">آمن بالتصميم</span>
 							<h2>{page.safetyShowcase.title}</h2>
-							<p>{page.safetyShowcase.lead}</p>
 						</header>
 						<div class="safety-grid">
 							{page.safetyShowcase.pillars.map((item, i) => (
@@ -302,27 +241,13 @@ const structuredData =
 					</div>
 				</section>
 			)}
-
-			{/* 6. ECOSYSTEM INTEGRATIONS: HOW IT CONNECTS WITH THE REST OF LIWAN */}
 			{integrations.length > 0 && (
 				<Section
 					class="app-section"
 					id="integrations"
 					tone={page.channelShowcase || page.safetyShowcase ? 'plain' : 'sunken'}
-					eyebrow={`الارتباط داخل ${platform}`}
-					title={page.integrations.title}
-					lead={page.integrations.lead}
+					title="التكامل مع المنصة"
 				>
-					<div class="eco-hub" style={appColorStyle({ slug, group })} data-reveal>
-						<span class="eco-hub-tile">
-							<Icon name={icon} size={22} />
-						</span>
-						<div>
-							<strong>{name.ar}</strong>
-							<span>يعمل على قاعدة البيانات نفسها وبنفس الصلاحيات مع بقية أجزاء {platform}</span>
-						</div>
-					</div>
-
 					<ul class="eco-grid">
 						{integrations.map((item, i) => {
 							const Tag = item.target ? 'a' : 'div';
@@ -346,13 +271,6 @@ const structuredData =
 											</div>
 											{item.soon && <span class="badge soon">قريبًا</span>}
 										</div>
-										<p class="eco-benefit">{item.benefit}</p>
-										{item.target && (
-											<span class="eco-link">
-												{item.to === 'ai' ? `تعرّف على ${item.target.name.ar}` : `استكشف ${item.target.name.ar}`}
-												<Icon name="arrow-left" size={15} />
-											</span>
-										)}
 									</Tag>
 								</li>
 							);
@@ -360,42 +278,13 @@ const structuredData =
 					</ul>
 				</Section>
 			)}
-
-			{/* 7. ADMIN CUSTOMIZATION ("على طريقة شركتك") */}
-			{page.customization && page.customization.items.length > 0 && (
-				<Section
-					class="app-section"
-					id="customization"
-					tone={page.channelShowcase ? 'sunken' : 'plain'}
-					eyebrow="مرونة التخصيص"
-					title={page.customization.title}
-					lead={page.customization.lead}
-				>
-					<div class="custom-grid" style={appColorStyle({ slug, group })}>
-						{page.customization.items.map((item, i) => (
-							<article class="custom-card card" data-reveal style={`--i: ${i % 2}`}>
-								<span class="custom-ic">
-									<Icon name="settings" size={18} />
-								</span>
-								<div>
-									<h3>{item.title}</h3>
-									<p>{item.detail}</p>
-								</div>
-							</article>
-						))}
-					</div>
-				</Section>
-			)}
-
-			{/* 8. CLAIM-GATED COMING SOON */}
 			{soonItems.length > 0 && page.soon && (
-				<Section class="app-section" id="soon" tone="sunken" eyebrow="قريبًا" title={page.soon.title} lead={page.soon.lead}>
+				<Section class="app-section" id="soon" tone="sunken" title="ميزات قادمة">
 					<ul class="soon-list">
 						{soonItems.map((item, i) => (
 							<li class="soon-item" data-reveal style={`--i: ${i % 2}`}>
 								<div>
 									<strong>{item.title}</strong>
-									<p>{item.line}</p>
 								</div>
 								<span class="badge soon">قريبًا</span>
 							</li>
@@ -403,10 +292,8 @@ const structuredData =
 					</ul>
 				</Section>
 			)}
-
-			{/* 9. PERSONA-SPECIFIC FAQ */}
 			{page.faq.items.length > 0 && (
-				<Section class="app-section" id="faq" eyebrow="أسئلة قبل القرار" title={page.faq.title} align="center">
+				<Section class="app-section" id="faq" title="الأسئلة الشائعة" align="center">
 					<div class="faq-col">
 						<div class="faq-list">
 							{page.faq.items.map((item, i) => (
@@ -421,38 +308,12 @@ const structuredData =
 								</details>
 							))}
 						</div>
-						<div class="faq-more" data-reveal>
-							<span>هل لديك سؤال خاص بطبيعة عمل شركتك؟</span>
-							<a class="button small secondary" href={localePath('ar', '/contact/')}>تواصل مع المبيعات</a>
-						</div>
 					</div>
 				</Section>
 			)}
-
-			{/* 10. EXPLORE OTHER APPS IN LIWANOS */}
-			<Section class="app-section" tone="sunken" eyebrow="المنظومة الكاملة" title={`بقية تطبيقات ${platform}`}>
-				<ul class="siblings">
-					{otherApps.map((other) => (
-						<li>
-							<a class="sibling" href={localePath('ar', `/apps/${other.slug}/`)} style={appColorStyle(other)}>
-								<span class="sibling-tile">
-									<Icon name={other.icon} size={18} />
-								</span>
-								<span class="sibling-text">
-									<strong>{other.name.ar}</strong>
-									<small>{getAppPage(other.slug)?.persona.badge ?? (other.status === 'soon' ? 'قريبًا' : 'متاح الآن')}</small>
-								</span>
-								<Icon name="arrow-left" size={16} class="sibling-arrow" />
-							</a>
-						</li>
-					))}
-				</ul>
-			</Section>
-
-			{/* 11. TAILORED CLOSING CTA */}
 			<ClosingCta
-				title={page.closing.title}
-				line={page.closing.line}
+				title={`${name.ar} في منشأتك`}
+				line="نستعرض معك الوظائف التي يحتاجها فريقك."
 				button="تواصل مع المبيعات"
 			/>
 		</Base>
@@ -593,103 +454,6 @@ const structuredData =
 		box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--ink) 18%, transparent);
 	}
 
-	/* 2. Persona & Before/After */
-	.persona-bar {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-4) var(--space-8);
-		padding: var(--space-6);
-		margin-bottom: var(--space-6);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-card);
-		background: var(--surface);
-	}
-	.persona-roles {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
-	}
-	.persona-label {
-		font-size: var(--text-sm);
-		font-weight: 600;
-		color: var(--text-muted);
-	}
-	.persona-roles ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-	.persona-roles li {
-		padding: 4px 12px;
-		border-radius: var(--radius-sm);
-		background: var(--surface);
-		border: 1px solid var(--border);
-		font-size: var(--text-sm);
-		font-weight: 600;
-		color: var(--text);
-	}
-	.persona-promise {
-		flex: 1 1 280px;
-		color: var(--text-mid);
-		font-size: var(--text-base);
-		font-weight: 500;
-	}
-
-	/* 3. Value-Add Pillars */
-	.value-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-6);
-	}
-	.value-card {
-		display: grid;
-		align-content: start;
-		gap: var(--space-3);
-		padding: var(--space-6);
-		background:
-			radial-gradient(90% 60% at 100% 0%, color-mix(in oklab, var(--app-tint) 10%, transparent), transparent 65%),
-			var(--surface);
-		border-color: color-mix(in oklab, var(--app-tint) 18%, var(--border));
-	}
-	.value-top {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-3);
-	}
-	.value-ic {
-		width: 44px;
-		height: 44px;
-		border-radius: var(--radius);
-		display: grid;
-		place-items: center;
-		background: var(--app-tile);
-		color: var(--app-on);
-		flex: none;
-	}
-	.value-impact {
-		padding: 4px 12px;
-		border-radius: var(--radius-full);
-		background: color-mix(in oklab, var(--app-tint) 12%, var(--surface));
-		color: var(--app-tint-action);
-		font-size: var(--text-xs);
-		font-weight: 700;
-	}
-	.value-card h3 {
-		font-family: var(--font-display);
-		font-size: var(--text-xl);
-	}
-	.value-card p {
-		color: var(--text-mid);
-		font-size: var(--text-base);
-	}
-
 	/* 4. Capabilities + Detail Screen */
 	.detail-screen {
 		max-width: 1000px;
@@ -724,10 +488,6 @@ const structuredData =
 	}
 	.cap-card h3 {
 		font-size: var(--text-xl);
-	}
-	.cap-summary {
-		color: var(--text-mid);
-		font-size: var(--text-sm);
 	}
 	.cap-points {
 		list-style: none;
@@ -838,17 +598,6 @@ const structuredData =
 		display: grid;
 		gap: var(--space-3);
 	}
-	.safety-eyebrow {
-		display: inline-flex;
-		justify-self: start;
-		padding: 3px 12px;
-		border-radius: var(--radius-full);
-		background: color-mix(in oklab, var(--app-crm) 12%, var(--surface));
-		border: 1px solid color-mix(in oklab, var(--app-crm) 24%, var(--border));
-		font-size: var(--text-xs);
-		font-weight: 700;
-		color: var(--app-crm-action);
-	}
 	.safety-head h2 {
 		font-size: var(--text-3xl);
 		color: var(--text);
@@ -899,38 +648,6 @@ const structuredData =
 	}
 
 	/* 6. Ecosystem Integrations */
-	.eco-hub {
-		display: flex;
-		align-items: center;
-		gap: var(--space-4);
-		padding: var(--space-4) var(--space-6);
-		margin-bottom: var(--space-6);
-		border: 1px solid color-mix(in oklab, var(--app-tint) 28%, var(--border));
-		border-radius: var(--radius-card);
-		background: linear-gradient(
-			100deg,
-			color-mix(in oklab, var(--app-tint) 10%, var(--surface)),
-			var(--surface) 60%
-		);
-	}
-	.eco-hub-tile {
-		width: 46px;
-		height: 46px;
-		border-radius: var(--radius);
-		display: grid;
-		place-items: center;
-		background: var(--app-tile);
-		color: var(--app-on);
-		flex: none;
-	}
-	.eco-hub strong {
-		display: block;
-		font-size: var(--text-lg);
-	}
-	.eco-hub span {
-		color: var(--text-muted);
-		font-size: var(--text-sm);
-	}
 	.eco-grid {
 		list-style: none;
 		margin: 0;
@@ -981,54 +698,8 @@ const structuredData =
 		font-size: var(--text-xs);
 		color: var(--text-muted);
 	}
-	.eco-benefit {
-		font-size: var(--text-sm);
-		color: var(--text-mid);
-	}
-	.eco-link {
-		margin-top: auto;
-		padding-top: var(--space-2);
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		font-size: var(--text-sm);
-		font-weight: 600;
-		color: var(--text);
-		transition: color var(--duration) var(--ease);
-	}
 	.eco-card:hover .eco-link {
 		color: var(--app-tint-action);
-	}
-
-	/* 7. Customization */
-	.custom-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-4);
-	}
-	.custom-card {
-		display: flex;
-		align-items: flex-start;
-		gap: var(--space-4);
-	}
-	.custom-ic {
-		width: 38px;
-		height: 38px;
-		border-radius: var(--radius-sm);
-		display: grid;
-		place-items: center;
-		background: color-mix(in oklab, var(--app-tint) 13%, var(--surface));
-		color: var(--app-tint-action);
-		border: 1px solid color-mix(in oklab, var(--app-tint) 20%, transparent);
-		flex: none;
-	}
-	.custom-card h3 {
-		font-size: var(--text-lg);
-		margin-bottom: 4px;
-	}
-	.custom-card p {
-		font-size: var(--text-sm);
-		color: var(--text-mid);
 	}
 
 	/* 8. Soon */
@@ -1106,73 +777,6 @@ const structuredData =
 		padding: 0 var(--space-6) var(--space-6);
 		color: var(--text-mid);
 	}
-	.faq-more {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-4);
-		padding: var(--space-4) var(--space-6);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-card);
-		background: var(--surface);
-		font-weight: 600;
-	}
-
-	/* 10. Sibling apps strip */
-	.siblings {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-		gap: var(--space-4);
-	}
-	.sibling {
-		display: flex;
-		align-items: center;
-		gap: var(--space-3);
-		padding: var(--space-4);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-card);
-		background: var(--surface);
-		color: var(--text);
-		text-decoration: none;
-		transition:
-			transform var(--duration) var(--ease),
-			border-color var(--duration) var(--ease);
-	}
-	.sibling:hover {
-		transform: translateY(-2px);
-		border-color: color-mix(in oklab, var(--app-tint) 40%, var(--border));
-	}
-	.sibling-tile {
-		width: 38px;
-		height: 38px;
-		border-radius: var(--radius-sm);
-		display: grid;
-		place-items: center;
-		background: var(--app-tile);
-		color: var(--app-on);
-		flex: none;
-	}
-	.sibling-text {
-		display: grid;
-		min-width: 0;
-		flex: 1;
-	}
-	.sibling-text strong {
-		font-size: var(--text-sm);
-		line-height: 1.3;
-	}
-	.sibling-text small {
-		font-size: var(--text-xs);
-		color: var(--text-muted);
-	}
-	.sibling :global(.sibling-arrow) {
-		color: var(--text-muted);
-		flex: none;
-	}
 
 	@media (max-width: 960px) {
 		.eco-grid,
@@ -1181,15 +785,12 @@ const structuredData =
 		}
 	}
 	@media (max-width: 760px) {
-		.value-grid,
 		.cap-grid,
 		.channels-grid,
 		.eco-grid,
-		.safety-grid,
-		.custom-grid {
+		.safety-grid {
 			grid-template-columns: 1fr;
 		}
-		.value-card,
 		.channel-card {
 			padding: var(--space-6);
 		}
@@ -1205,9 +806,5 @@ const structuredData =
 			flex: 1 1 100%;
 		}
 	}
-	@media (prefers-reduced-motion: reduce) {
-		.sibling:hover {
-			transform: none;
-		}
-	}
+
 </style>

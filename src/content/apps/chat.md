@@ -8,9 +8,9 @@ name:
   ar: "تطبيق المحادثات"
   en: "Team chat"
 headline:
-  ar: "محادثات فريقك في مكان واحد"
-  en: "Your team's conversations in one place"
+  ar: "التواصل الداخلي بين الفرق"
+  en: "Team conversations"
 summary:
-  ar: "محادثات فردية ومجموعات وقنوات، داخل النظام نفسه."
-  en: "Direct chats, groups and channels, inside the same system."
+  ar: "نظّم النقاشات في محادثات خاصة ومجموعات وقنوات عمل."
+  en: "Use direct messages, groups and channels to organize discussions."
 ---

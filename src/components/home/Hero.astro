@@ -30,7 +30,7 @@ const trustItems: TrustItem[] = [
 	},
 	{
 		icon: 'database',
-		label: 'قاعدة بيانات خاصة لشركتك',
+		label: 'قاعدة بيانات مستقلة',
 		accent: 'var(--app-crm)',
 		show: true,
 	},
@@ -53,9 +53,9 @@ const trustItems: TrustItem[] = [
 	<HeroMesh variant="brand" />
 
 	<div class="container head">
-		<h1>{platform} تجمع أعمال شركتك في نظام واحد</h1>
+		<h1>{t('ar', 'brand.tagline')}</h1>
 		<p class="lead">
-			مبيعاتك، مشاريعك، ماليتك، شؤون موظفيك، ورسائل عملائك في نظام عربي واحد مع {aiName}.
+			{t('ar', 'site.description')}
 		</p>
 		<div class="cta">
 			<a class="button large" href={localePath('ar', '/contact/')}>تواصل مع المبيعات</a>

@@ -8,9 +8,9 @@ name:
   ar: "تطبيق المستندات"
   en: "Documents"
 headline:
-  ar: "ملفات شركتك مرتبة، وكل موظف يرى ما يخصه"
-  en: "Your company files in order, each person sees only theirs"
+  ar: "إدارة مستندات المنشأة"
+  en: "Manage business documents"
 summary:
-  ar: "مستندات بإصدارات وصلاحيات وتاريخ انتهاء."
-  en: "Documents with versions, permissions and expiry dates."
+  ar: "احفظ الإصدارات وحدّد صلاحيات القراءة والتعديل وتابع تواريخ الانتهاء."
+  en: "Keep versions, set access rights and track expiry dates."
 ---

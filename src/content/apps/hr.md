@@ -9,9 +9,9 @@ name:
   ar: "تطبيق الموارد البشرية"
   en: "HR & Payroll"
 headline:
-  ar: "شؤون موظفيك ورواتبهم وإجازاتهم في نظام واحد"
-  en: "Employees, payroll, leave and shifts in one system"
+  ar: "إدارة شؤون الموظفين"
+  en: "Manage employee records and payroll"
 summary:
-  ar: "التوظيف، دليل الموظفين، الورديات والإجازات، العهد والتأمين ومسيّرات الرواتب."
-  en: "Recruitment, directory, shifts, leave, assets, insurance and payroll."
+  ar: "نظّم الورديات والإجازات وأعدّ مسيرات الرواتب."
+  en: "Schedule shifts, review leave requests and prepare payroll."
 ---

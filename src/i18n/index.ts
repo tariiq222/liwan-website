@@ -13,6 +13,11 @@ export function t(locale: Locale, key: DictKey): string {
 	return dictionaries[locale][key];
 }
 
+// The internal identity reference is available only in Arabic.
+export function hasTranslation(path: string): boolean {
+	return path !== '/brand-kit/';
+}
+
 export function otherLocale(locale: Locale): Locale {
 	return locale === 'ar' ? 'en' : 'ar';
 }

@@ -8,9 +8,9 @@ name:
   ar: "تطبيق الاجتماعات"
   en: "Meetings"
 headline:
-  ar: "اجتماعات تنتهي بقرارات تُنفَّذ"
-  en: "Meetings that end in decisions that get done"
+  ar: "توثيق الاجتماعات ومتابعة القرارات"
+  en: "Record minutes and follow up on decisions"
 summary:
-  ar: "جدولة ومحاضر وتوصيات بمسؤول وموعد."
-  en: "Scheduling, minutes and recommendations with an owner and a deadline."
+  ar: "دوّن التوصيات وحدّد مسؤول التنفيذ والموعد لكل توصية."
+  en: "Give each action item an owner and a deadline."
 ---

@@ -64,26 +64,26 @@ const trustItems: { icon: IconName; label: string; accent: string; show: boolean
 const aiCapabilities: { icon: IconName; title: string; detail: string; accent: string }[] = [
 	{
 		icon: 'layers',
-		title: 'Specialist agents per app',
-		detail: 'CRM, Projects, Finance (read-only), HR, Support Desk, Tasks, Meetings, and Operations.',
+		title: 'Business insights',
+		detail: 'Check figures across enabled apps.',
 		accent: 'var(--app-crm)',
 	},
 	{
 		icon: 'settings',
-		title: 'Setup & Guide assistants',
-		detail: 'Checks workspace readiness and explains workflows, changing nothing without your confirmation.',
+		title: 'Setup guidance',
+		detail: 'Get step-by-step instructions.',
 		accent: 'var(--ink)',
 	},
 	{
 		icon: 'shield-check',
-		title: 'Your permissions & data masking',
-		detail: 'Sees only what you can access and masks national IDs, bank accounts, and salaries automatically.',
+		title: 'Access controls',
+		detail: 'Access stays within your permissions.',
 		accent: 'var(--app-inbox-action)',
 	},
 	{
 		icon: 'check-circle',
 		title: 'Confirmation before any change',
-		detail: 'Shows answers with sources and never changes a setting or record without your approval.',
+		detail: 'Review proposed changes before approval.',
 		accent: 'var(--info)',
 	},
 ];
@@ -92,19 +92,19 @@ const steps = [
 	{
 		num: '01',
 		title: 'Contact us',
-		desc: 'Tell our sales team about your company and the applications your team needs through the contact page.',
+		desc: 'Tell us what your team needs.',
 		accent: 'var(--app-crm)',
 	},
 	{
 		num: '02',
-		title: 'Agree your apps and users',
-		desc: 'We agree the right applications, number of users, storage, and price for your company.',
+		title: 'Define the scope',
+		desc: 'Confirm apps, users, storage and cost.',
 		accent: 'var(--app-inbox-action)',
 	},
 	{
 		num: '03',
 		title: 'Start working',
-		desc: 'Your workspace is prepared on its own isolated company database so your team can start.',
+		desc: 'We prepare your workspace for use.',
 		accent: 'var(--ink)',
 	},
 ];
@@ -112,12 +112,12 @@ const steps = [
 const faqs = [
 	{
 		q: `How do we get started with ${platform}?`,
-		a: 'Contact our sales team through the contact page. We agree the applications, users, storage, and price for your company, then prepare your workspace so your team can start.',
+		a: 'Our sales team confirms the scope with you and arranges setup.',
 		show: true,
 	},
 	{
 		q: 'Do we have to activate every application at once?',
-		a: `No. You choose the applications your team needs, and you can add more applications or activate ${aiName} at any time on the same company database.`,
+		a: `Start with the apps you need and add others later. Enabling ${aiName} requires approval from an authorized representative.`,
 		show: true,
 	},
 	{
@@ -125,13 +125,13 @@ const faqs = [
 			? `How do WhatsApp and TikTok connect with ${platform}?`
 			: `How does WhatsApp connect with ${platform}?`,
 		a: hasTiktok
-			? 'Directly through official APIs inside your workspace (Meta Cloud API and TikTok Business OAuth). Meta bills WhatsApp marketing messages directly to your account.'
+			? 'Connect through official APIs. Meta bills you directly for WhatsApp marketing messages.'
 			: 'Directly through the official Meta Cloud API inside your workspace. Meta bills WhatsApp marketing messages directly to your account.',
 		show: hasWhatsapp,
 	},
 	{
 		q: 'Where is our company data hosted?',
-		a: 'Your data is hosted on servers inside Saudi Arabia, and every company runs on its own isolated database shared with no other organization.',
+		a: 'In a dedicated database in Saudi Arabia.',
 		show: hasSaudiHosting,
 	},
 ].filter((item) => item.show);
@@ -139,7 +139,7 @@ const faqs = [
 
 <Base
 	locale="en"
-	title={t('en', 'home.title')}
+	title={t('en', 'brand.tagline')}
 	description={t('en', 'site.description')}
 	path="/"
 >
@@ -148,11 +148,11 @@ const faqs = [
 		<HeroMesh variant="brand" />
 		<div class="container hero-head">
 			<span class="eyebrow-pill" data-reveal>
-				<b>{appCount} apps</b> One unified platform + {aiName}
+				<b>{appCount} apps</b> plus {aiName}
 			</span>
-			<h1 data-reveal style="--i: 1">LiwanOS brings your entire business into one platform</h1>
+			<h1 data-reveal style="--i: 1">{t('en', 'brand.tagline')}</h1>
 			<p class="hero-lead" data-reveal style="--i: 2">
-				Unite sales, projects, finance, HR, customer messaging, and {aiName} on one shared company database, with unified permissions and no disconnected silos.
+				{t('en', 'site.description')}
 			</p>
 			<div class="hero-cta" data-reveal style="--i: 3">
 				<a class="button large" href={contact}>Contact sales</a>
@@ -195,9 +195,9 @@ const faqs = [
 		<div class="container">
 			<header class="sec-head" data-reveal>
 				<span class="eyebrow">All {appCount} applications</span>
-				<h2 class="sec">Every team on one connected platform</h2>
+				<h2 class="sec">Apps for your team</h2>
 				<p class="sec-lead">
-					Choose the applications your teams need on one shared company database, and support every employee with {aiName}.
+					Choose the apps your organization needs.
 				</p>
 			</header>
 
@@ -222,7 +222,6 @@ const faqs = [
 										{meta?.personaBadge && <span class="persona-tag">{meta.personaBadge}</span>}
 									</span>
 									<span class="app-name">{app.name.en}</span>
-									<strong class="app-headline">{app.headline.en}</strong>
 									<span class="app-summary">{app.summary.en}</span>
 									<span class="app-foot">
 										<span class="app-more">
@@ -268,7 +267,7 @@ const faqs = [
 
 			<div class="apps-cta" data-reveal>
 				<a class="button secondary" href={localePath('en', '/apps/')}>
-					Explore all applications in the directory <Icon name="arrow-right" size={16} />
+					View all apps <Icon name="arrow-right" size={16} />
 				</a>
 			</div>
 		</div>
@@ -288,9 +287,9 @@ const faqs = [
 						</span>
 						<span class="ai-label">{aiName}</span>
 					</div>
-					<h2 data-reveal style="--i: 1">Works with every employee, strictly within their permissions</h2>
+					<h2 data-reveal style="--i: 1">Answers from your business records</h2>
 					<p class="ai-lead" data-reveal style="--i: 2">
-						Ask questions across your enabled apps, confirm configuration updates before anything changes, and mask sensitive records automatically.
+						Ask about sales or overdue tasks in Arabic and check the sources.
 					</p>
 					<ul class="cap-grid">
 						{
@@ -356,12 +355,12 @@ const faqs = [
 		<div class="container">
 			<header class="sec-head" data-reveal>
 				<span class="eyebrow">Common questions</span>
-				<h2 class="sec">Clear answers before you begin</h2>
+				<h2 class="sec">Getting started</h2>
 			</header>
 			<div class="faq-wrap">
 				<FaqList items={faqs} group="en-home-faq" />
 				<div class="faq-help" data-reveal>
-					<p>Have a specific question for your company or IT team?</p>
+					<p>Have another question?</p>
 					<a class="button small secondary" href={contact}>Contact sales</a>
 				</div>
 			</div>
@@ -374,9 +373,9 @@ const faqs = [
 			<div class="closing-mark" data-reveal="fade">
 				<Mark size={96} inverted animated />
 			</div>
-			<h2 data-reveal style="--i: 1">Ready to bring your company into one platform?</h2>
+			<h2 data-reveal style="--i: 1">Request a demonstration</h2>
 			<p data-reveal style="--i: 2">
-				Contact our sales team to agree the right applications, users, storage, and price for your company.
+				Explore the apps that fit your organization.
 			</p>
 			<div class="closing-actions" data-reveal style="--i: 3">
 				<a class="button large white" href={contact}>Contact sales</a>
@@ -600,14 +599,6 @@ const faqs = [
 	}
 	.is-dark .app-name {
 		color: color-mix(in srgb, var(--on-accent) 76%, transparent);
-	}
-	.app-headline {
-		font-family: var(--font-display);
-		font-size: var(--text-lg);
-		line-height: 1.3;
-	}
-	.is-dark .app-headline {
-		color: var(--on-accent);
 	}
 	.app-summary {
 		font-size: var(--text-sm);

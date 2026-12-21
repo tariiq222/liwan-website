@@ -44,6 +44,7 @@ const ui = {
 		toc: 'فهرس البنود',
 		updated: 'آخر تحديث',
 		version: 'الإصدار',
+		draft: 'مسودة',
 		reading: readingAr,
 		question: 'سؤال عن هذه الوثيقة؟',
 		contact: 'تواصل معنا',
@@ -53,6 +54,7 @@ const ui = {
 		toc: 'Contents',
 		updated: 'Last updated',
 		version: 'Version',
+		draft: 'Draft',
 		reading: `${minutes} min read`,
 		question: 'A question about this document?',
 		contact: 'Contact us',
@@ -74,7 +76,7 @@ const iso = updated.toISOString().slice(0, 10);
 		<header class="head">
 			<h1>{title}</h1>
 			<p class="meta">
-				<span>{ui.version}: <bdi>{version}</bdi></span>
+				<span>{entry.data.status === 'draft' ? ui.draft : ui.version} <bdi>{version.replace(/-draft$/, '')}</bdi></span>
 				<span>{ui.updated}: <time datetime={iso}>{date}</time></span>
 				<span>{ui.reading}</span>
 			</p>
@@ -124,6 +126,10 @@ const iso = updated.toISOString().slice(0, 10);
 			}
 
 			<article class="body">
+				<section class="overview">
+					<strong>{locale === 'ar' ? 'ملخص الوثيقة' : 'Summary'}</strong>
+					<ul>{summary.map((point) => <li>{point}</li>)}</ul>
+				</section>
 				<Content />
 				<footer class="foot">
 					<p>{ui.question} <a href={localePath(locale, '/contact/')}>{ui.contact}</a></p>
@@ -361,6 +367,15 @@ const iso = updated.toISOString().slice(0, 10);
 		margin-inline: auto;
 		line-height: 1.85;
 		font-size: var(--text-base);
+	}
+	.overview {
+		padding: var(--space-4) var(--space-6);
+		background: var(--surface-muted);
+		border-inline-start: 3px solid var(--accent);
+		border-radius: var(--radius);
+	}
+	.overview ul {
+		margin-block: var(--space-2) 0;
 	}
 	.body :global(mark.legal-gap) {
 		background: var(--warning-bg);

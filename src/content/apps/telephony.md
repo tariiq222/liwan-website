@@ -9,9 +9,9 @@ name:
   ar: "تطبيق الاتصالات"
   en: "Telephony"
 headline:
-  ar: "سنترال شركتك ومكالمات عملائك داخل النظام نفسه"
-  en: "Your company PBX, call logs and queues inside LiwanOS"
+  ar: "إدارة مكالمات العملاء"
+  en: "Manage customer calls"
 summary:
-  ar: "خطوط وتحويلات، رد آلي IVR، طوابير انتظار، تسجيل مكالمات، وتقارير مشرفين."
-  en: "Lines, extensions, IVR, call queues, recordings and supervisor reports."
+  ar: "وجّه المكالمات إلى القسم المناسب وراجع أوقات الانتظار."
+  en: "Route calls to the right team and review wait times."
 ---

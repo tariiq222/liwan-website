@@ -5,7 +5,6 @@ import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import FaqList from '../components/FaqList.astro';
 import Pillars from '../components/security/Pillars.astro';
-import TopicList from '../components/security/TopicList.astro';
 import ClosingCta from '../components/home/ClosingCta.astro';
 import { getFaq, getSummaryMatrix, legalDocs } from '../components/security/topics';
 import { claim } from '../config/claims';
@@ -14,8 +13,8 @@ import { localePath, t } from '../i18n';
 const title = t('ar', 'page.security');
 const description =
 	claim('saudiHosting') === 'available'
-		? 'الأمان وحماية البيانات في منصة ليوان: استضافة داخل المملكة العربية السعودية، قاعدة بيانات معزولة لكل شركة، صلاحيات دقيقة، وحوكمة كاملة لـ ليوان AI.'
-		: 'الأمان وحماية البيانات في منصة ليوان: قاعدة بيانات معزولة لكل شركة، صلاحيات دقيقة، وحوكمة كاملة لـ ليوان AI.';
+		? 'الأمان وحماية البيانات في منصة ليوان: استضافة داخل المملكة العربية السعودية، قاعدة بيانات معزولة لكل شركة، صلاحيات دقيقة، وضوابط استخدام ليوان AI.'
+		: 'الأمان وحماية البيانات في منصة ليوان: قاعدة بيانات معزولة لكل شركة، صلاحيات دقيقة، وضوابط استخدام ليوان AI.';
 
 const summaryRows = await getSummaryMatrix();
 const faqItems = await getFaq();
@@ -34,8 +33,8 @@ const faqSchema = {
 	<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
 	<PageHero
-		title="بيانات شركتك لشركتك وحدها"
-		lead="عزل كامل، صلاحيات دقيقة، وحوكمة شفافة تمنح فريق التقنية والإدارة ثقة فورية."
+		title="الأمان وحماية البيانات"
+		lead="تحدّد منشأتك صلاحيات المستخدمين وتتحكم في تفعيل ليوان AI."
 	/>
 
 	<Section>
@@ -45,17 +44,15 @@ const faqSchema = {
 	<Section
 		id="it-summary"
 		tone="sunken"
-		eyebrow="ملخص مراجعة مدير التقنية"
-		title="نظرة سريعة على الضوابط المفعّلة"
-		lead="بطاقة مراجعة فورية لأهم معايير الأمان والامتثال في منصة ليوان."
+		title="ضوابط الحماية"
 	>
 		<div class="matrix" data-reveal>
 			<div class="matrix-bar">
 				<span class="matrix-bar-title">
 					<Icon name="shield-check" size={18} />
-					مصفوفة الضوابط التقنية
+					آليات الحماية
 				</span>
-				<span class="matrix-count">{summaryRows.length} مجالات موثّقة</span>
+				<span class="matrix-count">{summaryRows.length} مجالات</span>
 			</div>
 			<dl class="matrix-grid">
 				{
@@ -82,19 +79,9 @@ const faqSchema = {
 	</Section>
 
 	<Section
-		eyebrow="البنية والحوكمة"
-		title="تفاصيل الحماية والضوابط"
-		lead="الآليات المدمجة داخل المنصة لحماية بياناتك وعملياتك."
-	>
-		<TopicList />
-	</Section>
-
-	<Section
 		id="legal-docs"
 		tone="sunken"
-		eyebrow="الوثائق القانونية والامتثال"
 		title="الوثائق القانونية"
-		lead="الشروط والأحكام والخصوصية ومعالجة البيانات والاسترداد في مكان واحد. التفاصيل التجارية والتشغيلية في العقد الموقّع معك."
 	>
 		<ul class="legal-grid">
 			{
@@ -117,15 +104,11 @@ const faqSchema = {
 
 	<Section eyebrow="أسئلة تقنية وإدارية" title="أسئلة شائعة حول الأمان" align="center">
 		<FaqList items={faqItems} group="security-faq" />
-		<div class="faq-contact" data-reveal>
-			<span>لدى فريقك استفسار أمني خاص؟</span>
-			<a class="button small secondary" href={localePath('ar', '/contact/')}>تواصل مع المبيعات</a>
-		</div>
 	</Section>
 
 	<ClosingCta
-		title="لدى فريقك متطلبات أمان خاصة؟"
-		line="تواصل مع فريق المبيعات لمراجعة متطلبات الأمان والتفاصيل الخاصة بشركتك."
+		title="مراجعة متطلبات الأمان"
+		line="ناقش متطلبات منشأتك مع فريقنا."
 		button="تواصل مع المبيعات"
 	/>
 </Base>
@@ -287,17 +270,6 @@ const faqSchema = {
 		color: var(--accent);
 		font-size: var(--text-sm);
 		font-weight: 600;
-	}
-	.faq-contact {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-4);
-		margin-top: var(--space-8);
-		color: var(--text-mid);
-		font-size: var(--text-sm);
-		font-weight: 500;
 	}
 	@media (max-width: 1024px) {
 		.legal-grid {
