@@ -2,9 +2,9 @@
 page: privacy
 locale: en
 title: Privacy Policy
-version: 0.5-draft
+version: "1.0"
 updated: 2026-12-21
-status: draft
+status: final
 summary:
   - This policy explains how LiwanOS handles personal data about visitors, business representatives and users, and how individuals can exercise their rights.
   - Each organization determines why it processes customer and employee records in its workspace.
