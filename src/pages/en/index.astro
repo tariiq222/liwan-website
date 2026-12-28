@@ -12,6 +12,7 @@ import Mark from '../../components/Mark.astro';
 import Sectors from '../../components/home/Sectors.astro';
 import FaqList from '../../components/FaqList.astro';
 import { getAppPageEn } from '../../data/apps-en';
+import { DEMO_ENABLED } from '../../config/demo';
 import { claim } from '../../config/claims';
 import { appCardLightText, appColorStyle } from '../../lib/app-color';
 import { loginUrl } from '../../lib/links';
@@ -155,7 +156,8 @@ const faqs = [
 				{t('en', 'site.description')}
 			</p>
 			<div class="hero-cta" data-reveal style="--i: 3">
-				<a class="button large" href={contact}>Contact sales</a>
+				<a class="button large" data-campaign-link href={contact}>{t('en', 'demo.contact')}</a>
+				{DEMO_ENABLED && <a class="button large secondary" data-campaign-link href={localePath('en', '/demo/')}>{t('en', 'demo.try')}</a>}
 				<a class="button large secondary glass-btn" href={localePath('en', '/apps/')}>Explore apps</a>
 			</div>
 		</div>

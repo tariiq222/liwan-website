@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import DemoForm from '../components/demo/DemoForm.astro';
+import { t, localePath, type Locale } from '../i18n';
+import { DEMO_ENABLED } from '../config/demo';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<Base locale={locale} title={t(locale, 'demo.title')} description={t(locale, 'demo.lead')} path="/demo/" noindex>
+  <section class="demo-page">
+    <div class="container">
+      <div class="demo-heading"><p class="demo-eyebrow">{t(locale, 'demo.eyebrow')}</p><h1>{t(locale, 'demo.title')}</h1><p class="demo-lead">{t(locale, 'demo.lead')}</p></div>
+      {DEMO_ENABLED ? <div class="demo-layout">
+        <aside class="demo-aside"><h2>{t(locale, 'demo.introTitle')}</h2><p>{t(locale, 'demo.introBody')}</p><ol class="demo-steps">{([1,2,3] as const).map(number => <li><span class="demo-step-number" aria-hidden="true">{number}</span><div><h3>{t(locale, `demo.step${number}`)}</h3><p>{t(locale, `demo.step${number}Body`)}</p></div></li>)}</ol><a class="demo-meeting" data-campaign-link href={localePath(locale, '/contact/')}><Icon name="calendar" size={20} />{t(locale, 'demo.schedule')}</a></aside>
+        <DemoForm locale={locale} />
+      </div> : <div class="demo-fallback demo-card"><h2>{t(locale, 'demo.unavailableTitle')}</h2><p>{t(locale, 'demo.unavailable')}</p><a class="button large" data-campaign-link href={localePath(locale, '/contact/')}>{t(locale, 'demo.contact')}</a></div>}
+    </div>
+  </section>
+</Base>
+<style>
+.demo-page { padding-block: clamp(3rem, 6vw, 6rem); background: var(--hero-sky); }
+.demo-heading { max-width: 760px; margin-inline: auto; margin-bottom: clamp(2rem, 5vw, 4rem); text-align: center; display: grid; gap: var(--space-4); }
+.demo-eyebrow { color: var(--text-mid); font-weight: 600; font-size: var(--text-sm); }
+.demo-heading h1 { font-family: var(--font-display); font-size: clamp(2rem, 1.3rem + 2.7vw, 3.5rem); line-height: 1.35; }
+.demo-lead { color: var(--text-mid); font-size: var(--text-lg); line-height: 1.8; }
+.demo-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr); align-items: start; gap: clamp(2rem, 5vw, 4rem); }
+.demo-aside { padding-block: var(--space-6); }
+.demo-aside h2 { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.5; }
+.demo-aside > p { margin-top: var(--space-3); color: var(--text-mid); line-height: 1.9; }
+.demo-steps { margin: var(--space-8) 0; padding: 0; list-style: none; display: grid; gap: var(--space-6); }
+.demo-steps li { display: flex; gap: var(--space-4); align-items: flex-start; }
+.demo-step-number { display: grid; place-items: center; flex: none; width: 40px; height: 40px; background: var(--accent); color: var(--on-accent); border-radius: var(--radius); font-weight: 600; }
+.demo-steps h3 { font-size: var(--text-base); font-weight: 600; margin-bottom: var(--space-1); }
+.demo-steps p { color: var(--text-muted); line-height: 1.8; font-size: var(--text-sm); }
+.demo-meeting { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text); font-weight: 600; text-underline-offset: 5px; }
+.demo-fallback { max-width: 680px; margin-inline: auto; display: grid; gap: var(--space-6); justify-items: start; }
+@media (max-width: 850px) { .demo-layout { grid-template-columns: minmax(0, 1fr); } .demo-aside { order: 2; } }
+</style>

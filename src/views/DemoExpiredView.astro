@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import QuoteForm from '../components/demo/QuoteForm.astro';
+import { t, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<Base locale={locale} title={t(locale, 'demo.quoteTitle')} description={t(locale, 'demo.quoteLead')} path="/demo-expired/" noindex>
+  <section class="expired-page container">
+    <header><p class="eyebrow">{t(locale, 'demo.eyebrow')}</p><h1>{t(locale, 'demo.quoteTitle')}</h1><p>{t(locale, 'demo.quoteLead')}</p></header>
+    <div class="expiry-notice" data-expiry-notice hidden><h2>{t(locale, 'demo.expiredTitle')}</h2><p>{t(locale, 'demo.expired')}</p></div>
+    <QuoteForm locale={locale} />
+  </section>
+</Base>
+<style>
+.expired-page { max-width: 840px; padding-block: clamp(3rem, 6vw, 6rem); }
+header { display: grid; gap: var(--space-4); text-align: center; margin-bottom: var(--space-8); }
+.eyebrow { font-size: var(--text-sm); font-weight: 600; }
+header h1 { font-family: var(--font-display); font-size: clamp(2rem, 1.3rem + 2.7vw, 3rem); line-height: 1.4; }
+header > p:last-child { color: var(--text-mid); font-size: var(--text-lg); line-height: 1.8; }
+.expiry-notice { padding: var(--space-6) var(--space-6); margin-bottom: var(--space-6); background: var(--surface-muted); border-radius: var(--radius-card); }
+.expiry-notice h2 { font-size: var(--text-lg); margin-bottom: var(--space-2); }
+.expiry-notice p { color: var(--text-mid); line-height: 1.8; }
+.expiry-notice[hidden] { display: none; }
+</style>

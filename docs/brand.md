@@ -139,7 +139,7 @@ These come from `.mocks/home-v4.html` and apply to the site only, not the produc
 ## Currency
 
 The site shows no prices. Sales are led by contact or demo (owner decision 2026-12-19), so no
-page carries an amount or a currency sign. If an amount ever returns, it uses the new Saudi
+page carries an amount or a currency sign. The owner’s 2026-12-28 exception allows a configured “Try now” / «جرّب الآن» button alongside contact; the duration belongs on the code stage after email and mobile submission, never on that button. If an amount ever returns, it uses the new Saudi
 riyal sign (SAMA, 2025; Unicode U+20C1), never «ر.س.» or «SAR», and that change needs its own
 decision.
 

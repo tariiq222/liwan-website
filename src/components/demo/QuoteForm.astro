@@ -1,0 +1,33 @@
+---
+import { t, localePath, type Locale } from '../../i18n';
+import { DEMO_QUOTE_CONFIG } from '../../config/demo';
+import DetailsFields from './DetailsFields.astro';
+import Icon from '../Icon.astro';
+import { demoCopy } from './copy';
+import '../../styles/demo.css';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const ready = Boolean(DEMO_QUOTE_CONFIG && siteKey);
+---
+<div class="demo-card" id="quote" data-quote data-quote-origin={ready ? DEMO_QUOTE_CONFIG?.origin : ''} data-publishable-key={ready ? DEMO_QUOTE_CONFIG?.key : ''} data-sitekey={siteKey} data-locale={locale} data-strings={JSON.stringify(demoCopy(locale))}>
+  {ready ? <>
+    <div data-quote-content>
+      <h2>{t(locale, 'demo.quote')}</h2>
+      <form data-quote-form novalidate method="post">
+        <fieldset disabled>
+          <DetailsFields locale={locale} prefix="quote" />
+          <div class="demo-field"><label for="quote-message">{t(locale, 'demo.messageLabel')}</label><textarea id="quote-message" name="message" rows="4" maxlength="2000" aria-describedby="quote-message-error"></textarea><p class="demo-error" id="quote-message-error" data-error="message" role="alert"></p></div>
+          <p class="demo-small">{t(locale, 'demo.quoteRetention')} <a href={localePath(locale, '/privacy/')}>{t(locale, 'demo.privacy')}</a></p>
+          <div><div data-turnstile></div><p class="demo-error" data-error="turnstile_token" role="alert"></p></div>
+          <button type="submit" class="button large" disabled>{t(locale, 'demo.quoteSubmit')}</button>
+        </fieldset>
+      </form>
+    </div>
+    <div class="demo-success" data-quote-success hidden tabindex="-1"><span class="demo-success-mark"><Icon name="check" size={28} /></span><h2>{t(locale, 'demo.quoteSuccessTitle')}</h2><p>{t(locale, 'demo.quoteSuccess')}</p></div>
+    <p class="demo-status" data-status role="status" aria-live="polite"></p>
+    <p class="demo-small"><a data-campaign-link href={localePath(locale, '/contact/')}>{t(locale, 'demo.contact')}</a></p>
+    <noscript><p class="demo-notice">{t(locale, 'contact.noscript')}</p></noscript>
+  </> : <><h2>{t(locale, 'demo.quote')}</h2><p>{t(locale, 'demo.quoteUnavailable')}</p><div class="demo-actions"><a class="button large" data-campaign-link href={localePath(locale, '/contact/')}>{t(locale, 'demo.contact')}</a></div></>}
+</div>
+<script>import '../../scripts/demo-form';</script>

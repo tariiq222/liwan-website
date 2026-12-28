@@ -24,7 +24,7 @@ Consult these guides before working on related tasks:
 ## Project rules
 
 - Arabic is the default locale and the layout is RTL-first. English is complete under `/en`.
-- The site shows no prices, plans, free tier or trial, and has no sign-up link (owner decision 2026-12-19). Every main call to action goes to the contact page; sales agree the applications, users, storage and price with each customer.
+- The site shows no prices, plans or free tier. Sales agree the applications, users, storage and price with each customer (owner decision 2026-12-19). The bounded owner exception of 2026-12-28 adds «جرّب الآن» / “Try now” beside «تواصل معنا» / “Contact us” on the home hero only when demo access is configured and enabled. The button has no duration; the code stage after submitting email and mobile explains the 24-hour disposable demo. This does not add self-service subscriptions. Contact and arranged demonstrations remain available.
 - Naming (owner, 2026-11-07), the single rule for every page:
   - The product is «منصة ليوان» everywhere it is named: the header, the footer, page titles,
     sharing cards and sentences (`brand.platform` in `src/i18n`). Only the copyright line keeps
@@ -39,9 +39,7 @@ Consult these guides before working on related tasks:
   digits (٠–٩) into copy.
 - Never claim anything that is not `available` in `src/config/claims.ts`. A `soon` claim carries the
   word "soon" (قريبًا); a `hidden` claim appears nowhere. States change only when the product's claims register changes.
-- No personal data is stored on this site and no third-party form service is used. The only form
-  posts to the product's contact endpoint at `PUBLIC_APP_URL` (default
-  `https://app.liwanos.com/api/commercial/public/contact`).
+- No personal data is stored on this site and no third-party form service is used. Contact posts to the product endpoint at `PUBLIC_APP_URL` (default `https://app.liwanos.com/api/commercial/public/contact`). Demo registration posts to the same origin’s `/api/commercial/demo/*` relay without cookies. Only temporary challenge or status follow-up data lives in sessionStorage, and it is cleared at completion or expiry. Quote requests post without cookies to one configured HTTPS CRM origin using a web_form publishable key and Turnstile. Server keys never enter this project.
 - The site is light only and uses no Sadu pattern (owner, 2026-11-08); see `docs/brand.md`.
 - Brand assets (`public/brand/sadu`, `src/brand/mark.ts`) are copies from the product repository.
   Never redraw or edit them here; see `src/brand/SOURCE.md`.

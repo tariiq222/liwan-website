@@ -115,7 +115,7 @@ const dirArrow = isAr ? 'arrow-left' : 'arrow-right';
 
 		<div class="actions">
 			{hasTranslation(path) && (
-				<a class="lang" href={localePath(other, path)} hreflang={other} lang={other}>
+				<a class="lang" data-campaign-link href={localePath(other, path)} hreflang={other} lang={other}>
 					<Icon name="globe" size={16} />
 					{t(locale, 'nav.language')}
 				</a>
@@ -143,7 +143,7 @@ const dirArrow = isAr ? 'arrow-left' : 'arrow-right';
 			{links.map((l) => <a href={l.href}>{l.label}</a>)}
 			<a href={loginUrl(locale)} data-app-link>{t(locale, 'cta.login')}</a>
 			{hasTranslation(path) && (
-				<a href={localePath(other, path)} hreflang={other} lang={other}>{t(locale, 'nav.language')}</a>
+				<a data-campaign-link href={localePath(other, path)} hreflang={other} lang={other}>{t(locale, 'nav.language')}</a>
 			)}
 			<a class="button large" href={contactHref}>{t(locale, 'cta.start')}</a>
 		</nav>

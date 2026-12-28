@@ -6,6 +6,7 @@ import HeroMesh from '../HeroMesh.astro';
 import Icon from '../Icon.astro';
 import SystemFrame from '../apps/SystemFrame.astro';
 import type { IconName } from '../../brand/icons';
+import { DEMO_ENABLED } from '../../config/demo';
 import { claim } from '../../config/claims';
 import { localePath, t } from '../../i18n';
 
@@ -58,7 +59,8 @@ const trustItems: TrustItem[] = [
 			{t('ar', 'site.description')}
 		</p>
 		<div class="cta">
-			<a class="button large" href={localePath('ar', '/contact/')}>تواصل مع المبيعات</a>
+			<a class="button large" data-campaign-link href={localePath('ar', '/contact/')}>{t('ar', 'demo.contact')}</a>
+			{DEMO_ENABLED && <a class="button large secondary glass-btn" data-campaign-link href={localePath('ar', '/demo/')}>{t('ar', 'demo.try')}</a>}
 			<a class="button large secondary glass-btn" href={localePath('ar', '/apps/')}>استكشف التطبيقات</a>
 		</div>
 	</div>

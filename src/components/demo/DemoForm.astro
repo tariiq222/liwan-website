@@ -1,0 +1,61 @@
+---
+import { t, localePath, type Locale } from '../../i18n';
+import { APP_URL } from '../../config/site';
+import { DEMO_ENABLED, DEMO_QUOTE_CONFIG } from '../../config/demo';
+import DetailsFields from './DetailsFields.astro';
+import { demoCopy } from './copy';
+import '../../styles/demo.css';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const quote = DEMO_QUOTE_CONFIG ? localePath(locale, '/demo-expired/') + '?request=quote#quote' : localePath(locale, '/contact/');
+---
+<div class="demo-card" data-demo data-app-origin={APP_URL} data-enabled={String(DEMO_ENABLED)} data-sitekey={siteKey} data-locale={locale} data-strings={JSON.stringify(demoCopy(locale))}>
+  <div data-stage="details">
+    <h2 tabindex="-1">{t(locale, 'demo.formTitle')}</h2>
+    <p>{t(locale, 'demo.formLead')}</p>
+    <form data-details novalidate method="post">
+      <fieldset disabled>
+        <DetailsFields locale={locale} prefix="demo" />
+        <p class="demo-small">{t(locale, 'demo.retention')} <a data-campaign-link href={localePath(locale, '/privacy/')}>{t(locale, 'demo.privacy')}</a> · <a data-campaign-link href={localePath(locale, '/terms/')}>{t(locale, 'demo.terms')}</a></p>
+        <div><div data-turnstile></div><p class="demo-error" data-error="turnstile_token" role="alert"></p></div>
+        <button class="button large" type="submit" disabled>{t(locale, 'demo.sendCode')}</button>
+      </fieldset>
+    </form>
+  </div>
+  <div data-stage="code" data-code-channel="email" hidden>
+    <h2 tabindex="-1" data-code-copy="codeTitle">{t(locale, 'demo.codeTitle')}</h2>
+    <p data-code-copy="codeLead">{t(locale, 'demo.codeLead')}</p>
+    <form data-code novalidate method="post">
+      <fieldset>
+        <p class="demo-notice">{t(locale, 'demo.duration')}</p>
+        <div class="demo-field demo-code">
+          <label for="demo-code" data-code-copy="codeLabel">{t(locale, 'demo.codeLabel')}</label>
+          <input id="demo-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" pattern="[0-9٠-٩۰-۹]{6}" required aria-describedby="demo-code-hint demo-code-error" />
+          <p id="demo-code-hint" data-code-copy="codeHint" class="demo-small">{t(locale, 'demo.codeHint')}</p>
+          <p id="demo-code-error" class="demo-error" data-error="code" role="alert"></p>
+        </div>
+        <button class="button large" type="submit" data-code-copy="verify">{t(locale, 'demo.verify')}</button>
+        <div class="demo-actions"><button class="button secondary" type="button" data-resend disabled>{t(locale, 'demo.resend')}</button><button type="button" class="button ghost" data-restart>{t(locale, 'demo.restart')}</button></div>
+        <p class="demo-small" data-resend-countdown role="status"></p>
+      </fieldset>
+    </form>
+  </div>
+  <div class="demo-state" data-stage="preparing" hidden tabindex="-1">
+    <span class="demo-spinner" aria-hidden="true"></span>
+    <h2>{t(locale, 'demo.preparingTitle')}</h2>
+    <p>{t(locale, 'demo.preparing')}</p>
+    <p class="demo-notice">{t(locale, 'demo.duration')} {t(locale, 'demo.waitingNote')}</p>
+    <button type="button" class="button secondary" data-retry-status hidden>{t(locale, 'demo.retryStatus')}</button>
+    <a class="button" data-entry hidden rel="noreferrer">{t(locale, 'demo.enter')}</a>
+  </div>
+  {(['busy', 'cooldown', 'failed', 'expired'] as const).map(state => <div class="demo-state" data-stage={state} tabindex="-1" hidden>
+    <h2>{t(locale, state === 'expired' ? 'demo.entryExpiredTitle' : `demo.${state}Title`)}</h2><p>{t(locale, state === 'expired' ? 'demo.entryExpired' : `demo.${state}`)}</p>
+    <div class="demo-actions"><a class="button large" data-campaign-link href={quote}>{t(locale, 'demo.quote')}</a><a class="button secondary" data-campaign-link href={localePath(locale, '/contact/')}>{t(locale, 'demo.contact')}</a></div>
+    <button type="button" class="button ghost" data-restart>{t(locale, 'demo.restart')}</button>
+  </div>)}
+  <p class="demo-status" data-status role="status" aria-live="polite"></p>
+  <p class="demo-small" data-quote-shortcut><a data-campaign-link href={quote}>{t(locale, 'demo.quote')}</a></p>
+  <noscript><p class="demo-notice">{t(locale, 'contact.noscript')}</p><a class="button" href={localePath(locale, '/contact/')}>{t(locale, 'demo.contact')}</a></noscript>
+</div>
+<script>import '../../scripts/demo-form';</script>

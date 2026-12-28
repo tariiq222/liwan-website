@@ -1,0 +1,21 @@
+---
+import { t, type Locale } from '../../i18n';
+interface Props { locale: Locale; prefix: string }
+const { locale, prefix } = Astro.props;
+const fields = [
+  { name: 'name', type: 'text', autocomplete: 'name', max: 120 },
+  { name: 'company', type: 'text', autocomplete: 'organization', max: 120 },
+  { name: 'email', type: 'email', autocomplete: 'email', max: 254 },
+  { name: 'mobile', type: 'tel', autocomplete: 'tel', max: 40 },
+] as const;
+---
+<div class="demo-fields">
+  {fields.map(field => <div class="demo-field">
+    <label for={`${prefix}-${field.name}`}>{t(locale, `contact.label.${field.name}`)}</label>
+    <input id={`${prefix}-${field.name}`} name={field.name} type={field.type} autocomplete={field.autocomplete} maxlength={field.max}
+      inputmode={field.name === 'mobile' ? 'tel' : field.name === 'email' ? 'email' : 'text'}
+      dir={field.name === 'email' || field.name === 'mobile' ? 'ltr' : undefined}
+      placeholder={field.name === 'mobile' ? '+966 50 123 4567' : undefined} required aria-describedby={`${prefix}-error-${field.name}`} />
+    <p id={`${prefix}-error-${field.name}`} class="demo-error" data-error={field.name} role="alert"></p>
+  </div>)}
+</div>

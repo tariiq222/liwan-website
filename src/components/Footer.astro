@@ -78,7 +78,7 @@ const columns: { title: DictKey; links: FooterLink[]; twoCol?: boolean }[] = [
 		<div class="bottom-links">
 			{WHATSAPP_URL && <a href={WHATSAPP_URL} rel="noopener">{t(locale, 'footer.whatsapp')}</a>}
 			{hasTranslation(path) && (
-				<a href={localePath(other, path)} hreflang={other} lang={other}>{t(locale, 'nav.language')}</a>
+				<a data-campaign-link href={localePath(other, path)} hreflang={other} lang={other}>{t(locale, 'nav.language')}</a>
 			)}
 		</div>
 	</div>
