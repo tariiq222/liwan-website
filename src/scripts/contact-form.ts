@@ -37,6 +37,7 @@ function init(form: HTMLFormElement): void {
 
 	const siteKey = form.dataset.sitekey ?? '';
 	const status = form.querySelector<HTMLElement>('[data-status]')!;
+	const pendingLoader = form.querySelector<HTMLElement>('[data-pending-loader]')!;
 	const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 	const widget = form.querySelector<HTMLElement>('[data-turnstile]');
 	const success =
@@ -228,6 +229,7 @@ function init(form: HTMLFormElement): void {
 		}
 
 		submit.disabled = true;
+		pendingLoader.hidden = false;
 		status.textContent = strings.sending;
 		status.dataset.kind = 'info';
 		try {
@@ -260,6 +262,7 @@ function init(form: HTMLFormElement): void {
 			const failure = mapContactFailure({ kind: 'network' });
 			setStatusError(strings.errors[failure.messageKey], failure.showFallback);
 		} finally {
+			pendingLoader.hidden = true;
 			submit.disabled = false;
 			// A Turnstile token is single-use.
 			token = '';

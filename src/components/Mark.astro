@@ -8,11 +8,12 @@ interface Props {
 	size?: number;
 	inverted?: boolean;
 	animated?: boolean;
+	loading?: boolean;
 	class?: string;
 }
 
-const { size = 28, inverted = false, animated = false, class: className } = Astro.props;
-const heavy = size < 24;
+const { size = 28, inverted = false, animated = false, loading = false, class: className } = Astro.props;
+const heavy = loading || size < 24;
 const color = inverted ? '#ffffff' : 'var(--accent)';
 ---
 
@@ -30,10 +31,19 @@ const color = inverted ? '#ffffff' : 'var(--accent)';
 		pathLength="1"
 		fill="none"
 		stroke="currentColor"
-		stroke-width={heavy ? 7.5 : 4.6}
+		stroke-width={loading ? 6 : heavy ? 7.5 : 4.6}
 		stroke-linejoin="round"
 		stroke-linecap="round"
 	/>
-	{MARK_TRIANGLES.map((d, i) => <path class="mark-triangle" d={d} fill="currentColor" style={`--t: ${i}`} />)}
 	<path class="mark-diamond" d={heavy ? MARK_DIAMOND_SOLID : MARK_DIAMOND_OUTLINE} fill="currentColor" />
+	{MARK_TRIANGLES.map((d, i) => <path class:list={['mark-triangle', { 'liwan-sadu-lit': loading }]} d={d} fill="currentColor" style={loading ? `animation-delay: ${i * 400}ms` : `--t: ${i}`} />)}
 </svg>
+
+<style>
+	/* SharedSaduLoader motion from the product: clockwise triangles, no rotating logo. */
+	.liwan-sadu-lit { opacity: 0.2; animation: liwan-sadu-lit 1.6s ease-in-out infinite; }
+	@keyframes liwan-sadu-lit { 0%, 100% { opacity: 0.2; } 12%, 30% { opacity: 1; } }
+	@media (prefers-reduced-motion: reduce) {
+		.liwan-sadu-lit { animation: none; opacity: 1; }
+	}
+</style>

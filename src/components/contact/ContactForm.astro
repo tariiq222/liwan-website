@@ -3,6 +3,7 @@
 // (src/scripts/contact-form.ts); the Turnstile site key comes from PUBLIC_TURNSTILE_SITE_KEY.
 // Without a key the form is shown disabled.
 import Icon from '../Icon.astro';
+import SaduLoader from '../SaduLoader.astro';
 import { localePath, t, type DictKey, type Locale } from '../../i18n';
 import { CONTACT_LIMITS } from '../../scripts/contact-limits.ts';
 import type { ContactClientStrings } from '../../scripts/contact-response.ts';
@@ -187,7 +188,7 @@ const clientStrings: ContactClientStrings = {
 				<p class="error" data-error="turnstile" role="alert"></p>
 			</div>
 
-			<p class="status" data-status role="status" aria-live="polite"></p>
+			<div class="status-feedback"><span data-pending-loader hidden><SaduLoader size={24} /></span><p class="status" data-status role="status" aria-live="polite"></p></div>
 			<button class="button large" type="submit">
 				{t(locale, 'contact.submit')}
 				<Icon name="send" size={18} />
@@ -343,6 +344,11 @@ const clientStrings: ContactClientStrings = {
 	.status {
 		font-size: var(--text-sm);
 	}
+	.status-feedback { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+	.status-feedback [data-pending-loader] { display: inline-flex; flex-shrink: 0; }
+	.status-feedback [hidden] { display: none !important; }
+	.status-feedback .status { overflow-wrap: anywhere; }
+	.status-feedback:has([data-pending-loader][hidden]):has(.status:empty) { display: none; }
 	.status:empty {
 		display: none;
 	}

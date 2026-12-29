@@ -1,6 +1,7 @@
 import { buildStartPayload, campaignPage, DemoError, normalizeCode, postDemo, validateDetails, type DetailsInput } from './demo-client.ts';
 import { canResend, canStart, clearProgress, CODE_TTL, createRequestGate, pollDelay, PROGRESS_KEY, PROGRESS_TTL, restoreProgress, saveProgress, type Progress, type ProgressStore } from './demo-flow.ts';
 import { postQuote, resolveQuoteConfig } from './demo-quote.ts';
+import { demoPresentation } from './demo-presentation.ts';
 
 declare global { interface Window { liwanDemoTurnstileReady?: () => void; turnstile?: { render(el: HTMLElement, options: Record<string, unknown>): string; reset(id?: string): void; }; } }
 const roots = [...document.querySelectorAll<HTMLElement>('[data-demo], [data-quote]')];
@@ -46,8 +47,7 @@ function initialize(root: HTMLElement): void {
   function terminal(next: string): void { progress = null; clearProgress(storage); showStage(next); }
   function showStage(next: string, focus = true): void {
     stage = next;
-    const quoteShortcut = root.querySelector<HTMLElement>('[data-quote-shortcut]');
-    if (quoteShortcut) quoteShortcut.hidden = !['details', 'code', 'preparing'].includes(next);
+    root.dataset.stage = next;
     root.querySelectorAll<HTMLElement>('[data-stage]').forEach(element => { element.hidden = element.dataset.stage !== next; });
     announce();
     if (next === 'code' && progress?.stage === 'code') {
@@ -66,6 +66,11 @@ function initialize(root: HTMLElement): void {
     updateButtons();
   }
   function updateButtons(): void {
+    const presentation = demoPresentation(stage, pending);
+    const quoteShortcut = root.querySelector<HTMLElement>('[data-quote-shortcut]');
+    if (quoteShortcut) quoteShortcut.hidden = !presentation.showQuoteShortcut;
+    const pendingLoader = root.querySelector<HTMLElement>('[data-pending-loader]');
+    if (pendingLoader) pendingLoader.hidden = !presentation.showPendingLoader;
     submit.disabled = !canStart(configured, token, pending);
     const codeSubmit = root.querySelector<HTMLButtonElement>('[data-code] button[type="submit"]');
     if (codeSubmit) codeSubmit.disabled = pending || progress?.stage !== 'code' || !progress.sent;

@@ -1,0 +1,12 @@
+---
+import Mark from './Mark.astro';
+
+interface Props { size?: number }
+const { size = 40 } = Astro.props;
+---
+<!-- The adjacent live status supplies the localized announcement. -->
+<span class="sadu-loader" aria-hidden="true" data-slot="sadu-loader" data-variant="mark"><Mark size={size} loading /></span>
+
+<style>
+  .sadu-loader { display: inline-flex; align-items: center; flex-shrink: 0; line-height: 0; }
+</style>

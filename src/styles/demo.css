@@ -18,14 +18,21 @@
 .demo-small a { color: var(--text); text-underline-offset: 3px; }
 .demo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .demo-status { margin-block: var(--space-4); line-height: 1.8; }
+.demo-feedback { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.demo-feedback [data-pending-loader] { display: inline-flex; flex-shrink: 0; }
+.demo-feedback .demo-status { overflow-wrap: anywhere; }
+.demo-card[data-stage='preparing'] { text-align: center; }
+.demo-card[data-stage='preparing'] .demo-feedback { justify-content: center; }
+.demo-state[data-stage='preparing'] { justify-items: center; padding-block: var(--space-4); gap: var(--space-4); }
+.demo-state[data-stage='preparing'] > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.demo-state[data-stage='preparing'] h2 + p { margin-top: 0; }
+.demo-state[data-stage='preparing'] .demo-notice { width: 100%; margin-block: var(--space-2); }
+.demo-state[data-stage='preparing'] .button { justify-content: center; white-space: normal; text-align: center; }
 .demo-card button:disabled { opacity: .55; cursor: default; }
 .demo-state { display: grid; gap: var(--space-6); }
 .demo-state p { color: var(--text-mid); line-height: 1.8; }
 .demo-state:focus, .demo-success:focus { outline: none; }
 .demo-code input { font-size: var(--text-2xl); letter-spacing: .35em; text-align: center; font-variant-numeric: tabular-nums; max-width: 100%; }
-.demo-spinner { width: 48px; height: 48px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: demo-spin 1s linear infinite; }
 .demo-success { display: grid; gap: var(--space-4); padding-block: var(--space-6); }
 .demo-success-mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-card); background: var(--success-bg); color: var(--success-text); }
-@keyframes demo-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .demo-spinner { animation: none; } }
 @media (max-width: 560px) { .demo-fields { grid-template-columns: minmax(0, 1fr); } .demo-actions .button { width: 100%; } }

@@ -3,6 +3,7 @@ import { t, localePath, type Locale } from '../../i18n';
 import { APP_URL } from '../../config/site';
 import { DEMO_ENABLED, DEMO_QUOTE_CONFIG } from '../../config/demo';
 import DetailsFields from './DetailsFields.astro';
+import SaduLoader from '../SaduLoader.astro';
 import { demoCopy } from './copy';
 import '../../styles/demo.css';
 interface Props { locale: Locale }
@@ -42,7 +43,7 @@ const quote = DEMO_QUOTE_CONFIG ? localePath(locale, '/demo-expired/') + '?reque
     </form>
   </div>
   <div class="demo-state" data-stage="preparing" hidden tabindex="-1">
-    <span class="demo-spinner" aria-hidden="true"></span>
+    <SaduLoader />
     <h2>{t(locale, 'demo.preparingTitle')}</h2>
     <p>{t(locale, 'demo.preparing')}</p>
     <p class="demo-notice">{t(locale, 'demo.duration')} {t(locale, 'demo.waitingNote')}</p>
@@ -54,7 +55,7 @@ const quote = DEMO_QUOTE_CONFIG ? localePath(locale, '/demo-expired/') + '?reque
     <div class="demo-actions"><a class="button large" data-campaign-link href={quote}>{t(locale, 'demo.quote')}</a><a class="button secondary" data-campaign-link href={localePath(locale, '/contact/')}>{t(locale, 'demo.contact')}</a></div>
     <button type="button" class="button ghost" data-restart>{t(locale, 'demo.restart')}</button>
   </div>)}
-  <p class="demo-status" data-status role="status" aria-live="polite"></p>
+  <div class="demo-feedback"><span data-pending-loader hidden><SaduLoader size={24} /></span><p class="demo-status" data-status role="status" aria-live="polite"></p></div>
   <p class="demo-small" data-quote-shortcut><a data-campaign-link href={quote}>{t(locale, 'demo.quote')}</a></p>
   <noscript><p class="demo-notice">{t(locale, 'contact.noscript')}</p><a class="button" href={localePath(locale, '/contact/')}>{t(locale, 'demo.contact')}</a></noscript>
 </div>

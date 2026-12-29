@@ -3,6 +3,7 @@ import { t, localePath, type Locale } from '../../i18n';
 import { DEMO_QUOTE_CONFIG } from '../../config/demo';
 import DetailsFields from './DetailsFields.astro';
 import Icon from '../Icon.astro';
+import SaduLoader from '../SaduLoader.astro';
 import { demoCopy } from './copy';
 import '../../styles/demo.css';
 interface Props { locale: Locale }
@@ -25,7 +26,7 @@ const ready = Boolean(DEMO_QUOTE_CONFIG && siteKey);
       </form>
     </div>
     <div class="demo-success" data-quote-success hidden tabindex="-1"><span class="demo-success-mark"><Icon name="check" size={28} /></span><h2>{t(locale, 'demo.quoteSuccessTitle')}</h2><p>{t(locale, 'demo.quoteSuccess')}</p></div>
-    <p class="demo-status" data-status role="status" aria-live="polite"></p>
+    <div class="demo-feedback"><span data-pending-loader hidden><SaduLoader size={24} /></span><p class="demo-status" data-status role="status" aria-live="polite"></p></div>
     <p class="demo-small"><a data-campaign-link href={localePath(locale, '/contact/')}>{t(locale, 'demo.contact')}</a></p>
     <noscript><p class="demo-notice">{t(locale, 'contact.noscript')}</p></noscript>
   </> : <><h2>{t(locale, 'demo.quote')}</h2><p>{t(locale, 'demo.quoteUnavailable')}</p><div class="demo-actions"><a class="button large" data-campaign-link href={localePath(locale, '/contact/')}>{t(locale, 'demo.contact')}</a></div></>}
